@@ -1,0 +1,26 @@
+# Design system
+
+The overview leads with one action and a working instrument. Turning the range changes both the numerical estimate and the length indicator. The circular ticks represent position within the slider range. The numerical readout describes theoretical entropy. The diagram carries no unique information for a screen reader.
+
+| Token     | Light   | Dark    | Use                               |
+| --------- | ------- | ------- | --------------------------------- |
+| Canvas    | #FAFBF7 | #101D19 | Page background                   |
+| Surface   | #FFFFFF | #192A23 | Cards and inputs                  |
+| Text      | #172C23 | #EDF6EB | Primary copy                      |
+| Secondary | #4E6257 | #B4C7B9 | Supporting copy                   |
+| Brand     | #275B42 | #ABE2AC | Actions and navigation            |
+| Focus     | #087B87 | #89E6DF | Three-pixel visible focus outline |
+
+Manrope is self-hosted. Georgia and a system monospace face distinguish the tagline and measurements. A system sans-serif fallback remains immediately available. Cards group one choice, its explanation and a single link. Browser-native semantics underpin the custom visuals.
+
+## Interaction patterns
+
+- Keep the range label separate from its live numeric value. Zero-length settings show an explanation and withhold results.
+- Use labeled native checkboxes, radios, selects and switches for options. Use a native dialog for expanded explanatory text, including Escape dismissal and focus restoration.
+- The narrow header uses a disclosure button with an expanded state. Following a route moves focus to main. The skip button bypasses navigation.
+- Use a labeled progress element with an adjacent textual stage when strength analysis is integrated. Use a live status for loading, copy feedback and errors. Never place a secret in a live announcement.
+- Keep dismissible feedback available long enough to read. Disable unavailable operations and provide the reason beside the control. The initial support page provides information while no recipient is configured.
+
+Spacing adapts through CSS custom properties and clamp expressions. The page uses a single column on phones. At 700px the header and main content can share rows. At 1000px the four model cards share one row. Test 320, 360, 390, 430, 768, 1024, 1280 and 1440px. Body text wraps and cards shrink without requiring horizontal scroll. Reduced motion suppresses animation and transitions. Print styles exclude designated sensitive content.
+
+The application follows the system theme until the visitor chooses a theme. Changing routes must preserve that choice even if browser storage is blocked. The first-visit notice is inline so it neither traps focus nor covers the controls.

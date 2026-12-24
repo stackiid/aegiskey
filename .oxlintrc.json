@@ -1,0 +1,19 @@
+{
+  "plugins": ["react", "typescript"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "no-eval": "error",
+    "no-console": "error",
+    "react/react-in-jsx-scope": "off"
+  },
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "coverage",
+    "test-results",
+    "playwright-report",
+    "public/notices",
+    "release"
+  ]
+}

@@ -1,0 +1,18 @@
+# Deployment and maintenance
+
+This checkpoint is a local, static build. No remote repository, Pages site, custom domain, Formspree recipient or production operator has been configured. Source and a prebuilt dist directory are included. Keep the externally facing project private until name, licensing and legal details are decided.
+
+## Preview
+
+Run npm ci followed by npm run dev for development. For a production rehearsal run npm run build and npm run preview. To inspect the packaged build without Node dependencies, serve dist with python -m http.server 4173 --directory dist and open http://localhost:4173/. Double-clicking index.html is unsuitable for a split ES module build.
+
+Vite uses relative asset paths. A project site can serve the same dist under a repository prefix. A link such as /project/#/generator/pin fetches /project/ before the browser renders the PIN planner. Test root, direct fragments, back/forward navigation, assets and invalid fragments at the real destination before release. Do not invent a canonical URL for an unknown host.
+
+## Release workflow
+
+1. Review a feature branch and lockfile diff. Use npm ci on Node 24. Verify type checking, formatting, lint, all test layers, the dependency audit and a clean production build.
+2. In Phase 4, configure a reviewed Pages workflow for the selected repository. Pin actions, grant read-only build permissions and grant Pages/identity deployment permissions only to the release job.
+3. Preserve the artifact and source revision for each release. Check real HTTPS, deep links, mobile rendering and policy text after deploying. Verify word API behavior and contact submissions against the approved providers before enabling them.
+4. To roll back, redeploy the last verified artifact or revert the release change and rerun checks. Retain enough build information to distinguish content bugs from host configuration problems.
+
+Review package advisories and wordlist provenance on upgrades. Reassess the word service and Formspree terms when providers change. In an incident, stop publication, isolate the affected version, review dependencies and workflow history and prepare a secret-free notice. Operator contact and an escalation channel must exist before release. Monitoring should use synthetic availability checks that never submit user passwords or capture private form text.

@@ -1,0 +1,52 @@
+// Export the verified client bundle for viewing without a local server.
+import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+const dist = new URL("../dist/", import.meta.url);
+const output = new URL("../release/", import.meta.url);
+const read = (name) => readFile(new URL(name, dist), "utf8");
+const embed = async (name, mime) => {
+  const bytes = await readFile(new URL(name, dist));
+  return "data:" + mime + ";base64," + bytes.toString("base64");
+};
+let html = await read("index.html");
+const scriptTag = html.match(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/);
+const styleTag = html.match(
+  /<link\b[^>]*rel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/,
+);
+if (!scriptTag || !styleTag)
+  throw new Error("Expected the static build's script and stylesheet.");
+const icon = await embed("favicon.svg", "image/svg+xml");
+const script = (await read(scriptTag[1]))
+  .replaceAll("./favicon.svg", icon)
+  .replace(/<\/script/gi, "<\\/script");
+const scriptHash = createHash("sha256").update(script).digest("base64");
+let css = await read(styleTag[1]);
+const fontURLs = [...css.matchAll(/url\(\s*["']?([^"')]+\.woff2)["']?\s*\)/g)];
+for (const match of fontURLs) {
+  const path = new URL(match[1], new URL(styleTag[1], dist));
+  const bytes = await readFile(path);
+  css = css.replace(
+    match[0],
+    `url("data:font/woff2;base64,${bytes.toString("base64")}")`,
+  );
+}
+const policy = `default-src 'none'; script-src 'sha256-${scriptHash}'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
+html = html
+  .replace(
+    /<meta http-equiv="Content-Security-Policy"[^>]*>/,
+    () => `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
+  )
+  .replace('href="./favicon.svg"', () => `href="${icon}"`)
+  .replace(scriptTag[0], () => `<script type="module">${script}</script>`)
+  .replace(styleTag[0], () => `<style>${css}</style>`);
+const licenses = {};
+for (const name of await readdir(new URL("notices/", dist)))
+  licenses[name] = await read("notices/" + name);
+const attribution = JSON.stringify(licenses).replaceAll("<", "\\u003c");
+html = html.replace(
+  "</body>",
+  () =>
+    `<script type="application/json" id="third-party-notices">${attribution}</script></body>`,
+);
+await mkdir(output, { recursive: true });
+await writeFile(new URL("AegisKey-Preview.html", output), html);
