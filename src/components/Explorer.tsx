@@ -28,11 +28,14 @@ export function Explorer() {
         </InfoDialog>
       </div>
       <div className="instrument">
-        <Dial fraction={length / 32} />
+        <Dial value={length} max={32} />
         <div className="readout">
           <span className="instrument-label">THEORETICAL ENTROPY</span>
           <p aria-live="polite" aria-atomic="true">
-            <strong>{bits?.toFixed(1)}</strong> <span>bits</span>
+            <strong className="value-change" key={length}>
+              {bits?.toFixed(1)}
+            </strong>{" "}
+            <span>bits</span>
           </p>
           <span className="instrument-pool">62 possible characters</span>
         </div>

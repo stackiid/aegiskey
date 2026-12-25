@@ -65,7 +65,7 @@
   background: var(--brand);
 }
 .control-switch:checked::after {
-  justify-self: end;
+  transform: translateX(16px);
   background: var(--card);
 }
 .control-progress {

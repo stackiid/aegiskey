@@ -35,3 +35,25 @@ References: [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Crypto
 The bounded sampler draws 32 bits up to a bound of 2^32. Larger safe integer bounds use 21 high bits plus 32 low bits. In both cases the retained interval has a size divisible by the bound. The last incomplete interval is retried. The sampler stops after 128 unsuccessful draws and returns a generic error if the native source fails. This cap changes availability under a faulty source while preserving the distribution of returned values.
 
 An unconstrained PIN of length L has 10^L possibilities. The first digit can be zero. For the no-adjacent-repeat option, draw the first digit from ten choices and map each later index uniformly onto the nine remaining digits. The space is 10 × 9^(L-1). For a ban on all-identical results alone, resample the complete PIN, leaving 10^L - 10 possibilities. Length one is invalid under that restriction. The engine returns log2 of the appropriate count. There is no automatic clipboard write, history, logging or network operation.
+
+## Character and custom alphabets
+
+The isolated generators treat each input as a literal set. They reject whitespace, non-ASCII input, control characters and oversized lists. Each distinct eligible character has a single slot. An explicit exclusion wins over any permission. Empty pools, duplicate or unavailable required groups, insufficient positions and rules with only one possible output fail before the first draw. Error messages omit user data.
+
+Capitalize draws the first character from the filtered uppercase set. The remaining positions can use lowercase letters, digits and symbols as enabled. An uppercase requirement is then already satisfied. Only the remaining positions participate in shuffling. The mixed, lowercase, uppercase and no-letter policies use the full length for the selected pool.
+
+### Probability model
+
+The engine reports **min-entropy** in bits, the negative base-two logarithm of the probability of the most likely string. Independent uniform draws give the familiar length times log2(pool size). The planner uses only this independent case.
+
+For the remaining n slots, let N be the pool size and k the number of required, disjoint groups. First draw one character from each required group of size sᵢ, then fill the other n - k slots independently from N choices. Shuffle these n tagged draws with Fisher-Yates.
+
+In a particular valid string, let cᵢ count the occurrences of required group i. The k tagged positions have n × (n - 1) × ... × (n - k + 1) possible ordered placements. Exactly the product of the cᵢ values can yield that string. Its probability therefore equals
+
+```text
+product(cᵢ) / (ordered placements × product(sᵢ) × N^(n - k))
+```
+
+With k positive, that probability is largest when all n positions are in required groups and the k counts differ by at most one. Moving a unit from a larger count to a smaller one increases their product whenever they differ by two or more. The implementation sums the corresponding logarithms. A separately chosen initial letter contributes log2 of the eligible uppercase count. An empty tail contributes zero.
+
+This calculation assumes unbiased independent selections, a uniform shuffle and disjoint groups. A change to grouping, ordering or repetition rules requires a new probability analysis. The calculation describes the generator distribution and cannot measure a human-chosen password.

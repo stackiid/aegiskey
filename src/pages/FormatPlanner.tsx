@@ -2,22 +2,34 @@ import { useState } from "react";
 import { faArrowLeft, faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 import { Range } from "../components/Range";
 import { Icon } from "../components/Icon";
-import { formats, groups, searchBits } from "../features/formats";
+import { formats, searchBits } from "../features/formats";
+import { Dial } from "../components/Dial";
+import {
+  groups,
+  similarCharacters,
+  standardSymbols,
+  filterAlphabet,
+  type Group,
+} from "../core/engine/alphabet";
 import type { Format } from "../features/formats";
 export function FormatPlanner({ format }: { format: Format }) {
   const [length, setLength] = useState<number>(format.length);
-  const [selected, setSelected] = useState<readonly string[]>([
-    "Lowercase",
-    "Uppercase",
-    "Digits",
+  const [selected, setSelected] = useState<readonly Group[]>([
+    "lowercase",
+    "uppercase",
+    "digits",
   ]);
   const [poolText, setPoolText] = useState(String(format.pool));
+  const [excludeSimilar, setExcludeSimilar] = useState(false);
+  const counts = groups.map((group) => ({
+    ...group,
+    size: selected.includes(group.id)
+      ? filterAlphabet(group.characters, excludeSimilar).length
+      : 0,
+  }));
   const pool =
     format.id === "character"
-      ? groups.reduce(
-          (sum, g) => sum + (selected.includes(g.label) ? g.size : 0),
-          0,
-        )
+      ? counts.reduce((sum, g) => sum + g.size, 0)
       : format.id === "pin"
         ? 10
         : Number(poolText);
@@ -57,12 +69,12 @@ export function FormatPlanner({ format }: { format: Format }) {
                   <label className="check" key={g.label}>
                     <input
                       type="checkbox"
-                      checked={selected.includes(g.label)}
+                      checked={selected.includes(g.id)}
                       onChange={(e) =>
                         setSelected(
                           e.currentTarget.checked
-                            ? [...selected, g.label]
-                            : selected.filter((x) => x !== g.label),
+                            ? [...selected, g.id]
+                            : selected.filter((x) => x !== g.id),
                         )
                       }
                     />
@@ -71,9 +83,21 @@ export function FormatPlanner({ format }: { format: Format }) {
                 ))}
               </div>
               <p className="hint">
-                The symbol group contains 12 distinct marks{" "}
-                <code>!$%^&amp;*@~#-_?</code>.
+                The 12 symbols are <code>{standardSymbols}</code>.
               </p>
+              <label className="similar-option">
+                <span>
+                  Exclude similar characters{" "}
+                  <code>{similarCharacters.split("").join(" ")}</code>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  className="control-switch"
+                  checked={excludeSimilar}
+                  onChange={(e) => setExcludeSimilar(e.currentTarget.checked)}
+                />
+              </label>
             </fieldset>
           )}
           {(format.id === "passphrase" || format.id === "custom") && (
@@ -109,23 +133,57 @@ export function FormatPlanner({ format }: { format: Format }) {
           )}
         </section>
         <section className="model-result" aria-label="Model result">
-          <p className="overline">THEORETICAL ENTROPY</p>
-          <p className="result-number" aria-live="polite">
-            {bits === null ? (
-              "Unavailable"
-            ) : (
-              <>
-                {bits.toFixed(1)} <small>bits</small>
-              </>
-            )}
-          </p>
+          <div className="model-reading">
+            <div>
+              <p className="overline">THEORETICAL ENTROPY</p>
+              <p
+                className="result-number"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {bits === null ? (
+                  <span className="unavailable">Unavailable</span>
+                ) : (
+                  <>
+                    <span key={bits} className="value-change">
+                      {bits.toFixed(1)}
+                    </span>{" "}
+                    <small>bits</small>
+                  </>
+                )}
+              </p>
+            </div>
+            <Dial value={length} max={format.max} showCount />
+          </div>
           {problem ? (
             <p role="status">{problem}</p>
           ) : (
             <p>
-              {length} {format.unit} selected independently from{" "}
-              {pool.toLocaleString("en-US")} choices per position.
+              {length} {length === 1 ? format.unit.slice(0, -1) : format.unit}{" "}
+              selected independently from {pool.toLocaleString("en-US")} choices
+              per position.
             </p>
+          )}
+          {format.id === "character" && (
+            <div className="breakdown">
+              <div className="pool-bar" aria-hidden="true">
+                {counts.map((group) => (
+                  <span
+                    className={group.id}
+                    key={group.id}
+                    style={{ flexGrow: group.size }}
+                  />
+                ))}
+              </div>
+              <ul aria-label="Eligible characters by group">
+                {counts.map((group) => (
+                  <li key={group.id}>
+                    <span className={group.id} aria-hidden="true" />
+                    {group.label} <b>{group.size}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <div className="result-note">
             <Icon icon={faCircleInfo} />
@@ -140,8 +198,8 @@ export function FormatPlanner({ format }: { format: Format }) {
         <h2>How this format works</h2>
         <p>{format.details}</p>
         <p>
-          This development version lets you explore settings. Password
-          generation is scheduled for the tested engine integration.
+          This planner estimates the number of possible combinations. Password
+          generation is still in development.
         </p>
       </section>
       <nav className="related" aria-label="Other formats">

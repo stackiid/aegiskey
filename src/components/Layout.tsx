@@ -71,7 +71,10 @@ export function Header({
             onClick={toggle}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
           >
-            <Icon icon={theme === "light" ? faMoon : faSun} />
+            <Icon
+              className="theme-icon"
+              icon={theme === "light" ? faMoon : faSun}
+            />
           </button>
           <button
             ref={menuButton}

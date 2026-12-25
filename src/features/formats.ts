@@ -53,12 +53,6 @@ export const formats = [
   },
 ] as const;
 export type Format = (typeof formats)[number];
-export const groups = [
-  { label: "Lowercase", size: 26 },
-  { label: "Uppercase", size: 26 },
-  { label: "Digits", size: 10 },
-  { label: "Symbols", size: 12 },
-] as const;
 export function searchBits(length: number, pool: number) {
   if (
     !Number.isSafeInteger(length) ||

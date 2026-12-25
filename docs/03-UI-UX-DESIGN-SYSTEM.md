@@ -24,3 +24,11 @@ Manrope is self-hosted. Georgia and a system monospace face distinguish the tagl
 Spacing adapts through CSS custom properties and clamp expressions. The page uses a single column on phones. At 700px the header and main content can share rows. At 1000px the four model cards share one row. Test 320, 360, 390, 430, 768, 1024, 1280 and 1440px. Body text wraps and cards shrink without requiring horizontal scroll. Reduced motion suppresses animation and transitions. Print styles exclude designated sensitive content.
 
 The application follows the system theme until the visitor chooses a theme. Changing routes must preserve that choice even if browser storage is blocked. The first-visit notice is inline so it neither traps focus nor covers the controls.
+
+## Motion
+
+The overview dial sweeps to the selected length in 820 ms and the lock closes once. A single SVG mask reveals both scales. The pointer tracks the outer edge of the lit arc. The four format dials show the selected count and maximum in their centers. These indicators encode length only. The adjacent result gives the entropy estimate.
+
+The dial follows slider changes in 190 ms. A change during the first sweep redirects it immediately. Only the number inside a stable live region is replaced. The input stays focused and the new value is available throughout. The character bar redistributes its four segments within a fixed footprint over 260 ms, alongside labeled counts.
+
+Page entry uses translation to keep text legible. Navigation, cards, switches, the theme button, dialog and FAQ use brief one-time responses. The motion rules in **src/styles/motion.css** apply only when the device allows animation. No operation waits for an animation to finish. The final drawing and text work without animation, including when the device preference changes mid-session.

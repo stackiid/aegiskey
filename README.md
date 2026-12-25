@@ -4,7 +4,11 @@ A local-first password toolkit in development. This checkpoint includes a workin
 
 ## Open the preview
 
-Open the companion **AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy keeps the production restriction on network connections.
+Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy keeps the production restriction on network connections.
+
+## Try the animated planner
+
+Move the password length slider on the overview, then choose **Character password**. Toggle **Exclude similar characters** to see the available choices drop from 62 to 56. Add **Symbols** to bring the total to 68. At 16 positions, the estimate moves from 95.3 to 92.9 to 97.4 bits. Every number updates immediately. The dial, option controls, menu, theme and dialogs follow the device's reduced-motion preference.
 
 ## Open the included build
 
@@ -47,6 +51,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 - **src/app** handles routes, titles, focus and theme changes.
 - **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, checker introduction and 404.
+- **src/core** contains the shared alphabet and the independently tested sampling, PIN, character and custom generator modules.
 - **src/features** contains the model and the narrow preference API.
 - **src/components** and **src/styles** contain shared presentation and native-control styling.
 - **public/notices** carries acknowledgements for the bundled local assets and code.
@@ -58,4 +63,4 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 The project owner has not supplied a GitHub repository URL, license decision or Formspree recipient. The in-app checker and contact routes explain current availability. No public deployment or production approval has taken place.
 
-The first Phase 2 engine increment is included under **src/core**. It implements Web Crypto bounded sampling, secure selection, shuffling and a PIN engine with optional repeat restrictions. The planner remains an educational interface while the other engines and the strength estimator are developed.
+Version 0.2.0 is a Phase 2 checkpoint. The planner shares the alphabet definitions and filtering rules with the character engine. The browser interface does not generate or check secrets. Passphrase generation, wordlist management, offline strength analysis and engine review remain open. See **docs/04-SECURITY-AND-THREAT-MODEL.md** for the difference between the planner's independent-choice model and constrained generation.

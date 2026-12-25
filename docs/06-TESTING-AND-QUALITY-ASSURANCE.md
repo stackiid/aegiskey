@@ -18,4 +18,10 @@ A production budget for this foundation is 120 KiB gzip of JavaScript, 12 KiB gz
 
 Check keyboard workflows, modal focus, response to system theme changes and denial of storage. Inspect mobile and desktop rendering as well as automated overflow assertions. Browser automation and axe rules do not establish screen-reader or cross-browser conformance. Firefox, WebKit, assistive-technology sessions, deployed HTTPS behavior and provider-specific checks are release gates.
 
-Later add property-oriented tests for constrained generation, mock only the random byte source in deterministic boundary tests, and verify the public secure path separately. A failed API refresh, invalid word pool, unavailable secure context or clipboard refusal must never show a false success. Do not record secrets in fixtures, screenshots or failure output.
+The character tests use deterministic byte sources for boundary cases and native Web Crypto for repeated constraint checks. The browser test loads the isolated engines through the local development server. It returns only a boolean to the test runner. A failed API refresh, invalid word pool, unavailable secure context or clipboard refusal must never show a false success. Do not record secrets in fixtures, screenshots or failure output.
+
+## Animation and character regressions
+
+**tests/e2e/motion.spec.ts** checks actual CSS events, rapid keyboard changes, the final dial position, dialog and route focus, history, mobile navigation and theme changes. It exercises reduced motion at load and while the dial is moving. It also checks that the exclusion switch and group counts reset when the user returns to a planner.
+
+**tests/unit/character.test.ts** covers the limits of both generators, filtered pools, capitalization, literal punctuation, exact group constraints, secure-source failures and probability estimates. One deterministic test enumerates the 18 possible draw and shuffle paths for a three-position example. The 12 distinct outputs have different frequencies. The most frequent output probability provides an independent check of the min-entropy calculation.

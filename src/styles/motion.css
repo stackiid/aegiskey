@@ -1,0 +1,244 @@
+/* Leave controls, route focus and live values independent of animation timing. */
+.dial-pointer {
+  transform-origin: 88px 88px;
+  transform: rotate(var(--angle));
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+    --settle: cubic-bezier(0.2, 0.9, 0.34, 1.18);
+    --colors:
+      background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  body,
+  .header,
+  .notice-wrap,
+  .trust-strip,
+  .learning-band,
+  footer,
+  .panel,
+  .check,
+  .nav a,
+  .control-switch,
+  .check input,
+  .field input {
+    transition: var(--colors);
+  }
+  .theme-icon {
+    transition: transform 360ms var(--settle);
+  }
+  :root[data-theme="dark"] .theme-icon {
+    transform: rotate(90deg);
+  }
+  .control-switch::after {
+    transition:
+      transform 210ms var(--settle),
+      background-color 150ms;
+  }
+  .check input:checked::after {
+    animation: check-in 180ms var(--settle);
+  }
+  .page,
+  .hero-copy {
+    animation: page-enter 340ms var(--ease-out);
+  }
+  .short-rule {
+    transform-origin: left;
+    animation: rule-in 460ms var(--ease-out);
+  }
+  .explorer {
+    animation: instrument-enter 460ms var(--ease-out);
+  }
+  .faq details[open] p {
+    animation: answer-enter 200ms var(--ease-out);
+  }
+  .faq details[open] summary::after {
+    animation: minus-in 200ms var(--ease-out);
+  }
+  dialog[open] {
+    animation: dialog-enter 220ms var(--ease-out);
+  }
+  dialog[open]::backdrop {
+    animation: dim 160ms ease-out;
+  }
+  .nav a[aria-current] {
+    animation: nav-select 210ms var(--ease-out);
+  }
+
+  /* Keep the endpoint and the revealed part of the scale in sync. */
+  .explorer:has(.range input:is(:focus, :active)),
+  .planner-layout:has(.range input:is(:focus, :active)) {
+    --sweep-time: 190ms;
+  }
+  .dial-progress {
+    transition: stroke-dashoffset var(--sweep-time, 820ms) var(--ease-out);
+  }
+  .dial-pointer {
+    transition: transform var(--sweep-time, 820ms) var(--ease-out);
+  }
+  @starting-style {
+    .dial-progress {
+      stroke-dashoffset: 100;
+    }
+    .dial-pointer {
+      transform: rotate(0turn);
+    }
+  }
+  .lock-shackle {
+    animation: lock-close 400ms 260ms var(--ease-out) backwards;
+  }
+  .lock-ring {
+    transform-origin: 88px 88px;
+    animation: lock-pulse 510ms 460ms ease-out;
+  }
+  .explorer,
+  .model-result {
+    --value-start: #c0f795;
+  }
+  .value-change {
+    display: inline-block;
+    animation: value-change 190ms var(--ease-out);
+  }
+  .pool-bar span {
+    transition: flex-grow 260ms var(--ease-out);
+  }
+  .range input::-webkit-slider-thumb {
+    transition:
+      transform 160ms var(--settle),
+      box-shadow 160ms;
+  }
+  .range input::-moz-range-thumb {
+    transition:
+      transform 160ms var(--settle),
+      box-shadow 160ms;
+  }
+  .range input:is(:hover, :focus-visible, :active)::-webkit-slider-thumb {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--thumb) 18%, transparent);
+  }
+  .range input:is(:hover, :focus-visible, :active)::-moz-range-thumb {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--thumb) 18%, transparent);
+  }
+  .action-link,
+  .icon-btn,
+  .quiet-btn,
+  .format-card {
+    transition:
+      var(--colors),
+      transform 180ms var(--ease-out);
+  }
+  :is(.action-link, .icon-btn, .quiet-btn, .format-card):active {
+    transform: scale(0.975);
+  }
+  .action-link .icon,
+  .text-link .icon,
+  .back-link .icon,
+  .card-arrow,
+  .format-icon {
+    transition: transform 220ms var(--ease-out);
+  }
+  :is(.action-link, .text-link):is(:hover, :focus-visible) .icon {
+    transform: translateX(4px);
+  }
+  .back-link:is(:hover, :focus-visible) .icon {
+    transform: translateX(-3px);
+  }
+  .format-card:is(:hover, :focus-visible) .card-arrow {
+    transform: translate(3px, -3px) rotate(-40deg);
+  }
+  .format-card:is(:hover, :focus-visible) .format-icon {
+    transform: scale(1.07);
+  }
+  @media (hover: hover) {
+    .format-card:hover:not(:active) {
+      transform: translateY(-3px);
+    }
+  }
+  @media (max-width: 699px) {
+    .nav.open {
+      animation: menu-enter 210ms var(--ease-out);
+    }
+  }
+}
+
+@keyframes page-enter {
+  from {
+    transform: translateY(9px);
+  }
+}
+@keyframes instrument-enter {
+  from {
+    transform: translateY(12px) scale(0.985);
+  }
+}
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes nav-select {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes answer-enter {
+  from {
+    transform: translateY(-4px);
+  }
+}
+@keyframes minus-in {
+  from {
+    transform: rotate(90deg);
+  }
+}
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lock-close {
+  0% {
+    transform: translateY(-9px);
+  }
+  52% {
+    transform: translateY(2px);
+  }
+  75% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes lock-pulse {
+  from {
+    opacity: 0.74;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+@keyframes value-change {
+  from {
+    transform: translateY(2px);
+    color: var(--value-start, var(--ink));
+  }
+}
+@keyframes check-in {
+  from {
+    transform: translateY(-1px) rotate(-45deg) scale(0.4);
+  }
+}

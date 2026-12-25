@@ -6,7 +6,7 @@ export function About() {
       title="About AegisKey"
       intro="A browser-based toolkit for understanding and choosing password formats."
     >
-      <h2>The first build</h2>
+      <h2>The format planner</h2>
       <p>
         Explore how length and the size of an alphabet change a random
         password's search space. Character passwords, passphrases, PINs and
@@ -14,9 +14,8 @@ export function About() {
       </p>
       <h2>Project direction</h2>
       <p>
-        The next phase builds and tests local generators and an offline strength
-        estimator. This release already lets you use the planner without an
-        account or an external word service.
+        You can use the planner without an account or an external word service.
+        Local generation and strength checking are still in development.
       </p>
       <ActionLink to="/formats">Open the format guide</ActionLink>
     </Article>

@@ -8,6 +8,7 @@ The application is a static React client. Node 24 and npm install the pinned dep
 | -------------- | --------------------------------------------------------------------------------------------- |
 | src/app        | URL subscription, title and focus updates, route dispatch and system theme changes            |
 | src/pages      | Page content, settings, derived results and validation messages                               |
+| src/core       | Pure alphabet filtering, secure sampling and standalone generator functions                   |
 | src/features   | Format definitions, the entropy model and the two allowed preference operations               |
 | src/components | Shell, notice, navigation, instrument, labels, accessible dialog and range                    |
 | src/styles     | Palette, component CSS, motion preferences, breakpoints and print suppression                 |
@@ -28,3 +29,13 @@ Modern Chromium, Firefox and Safari are intended targets. Native dialog, Web Cry
 ## First independent engine increment
 
 The source under src/core now includes a secure bounded sampler, selection, copy-on-shuffle Fisher-Yates and the PIN engine. They depend only on the platform Web Crypto API and have no dependency on React, storage or networking. The public planner bundle does not import these modules. A separate browser test loads the engine on localhost and uses native Web Crypto to verify its output contract without recording the secret.
+
+## Character engine and planner
+
+The planner and the character engine use the same group definitions and literal set operations from **src/core/engine/alphabet.ts**. Only the engine imports the random sampler. The planner continues to model independent draws from selected groups, so checking a group makes it available without requiring its presence.
+
+The isolated **src/core/engine/character.ts** exports two functions that return the value and its distribution's min-entropy. Both validate restrictions before requesting randomness. Their output is owned by the caller. Neither needs React, a network, storage or the clipboard.
+
+- `generateCharacter(length, options)` supports capitalize, mixed, lowercase, uppercase and no letters. Digits default on and symbols default off. An optional allowlist intersects the enabled groups.
+- `generateCustom(length, options)` takes a literal allowed alphabet. Its symbol category includes all eligible ASCII punctuation, even outside the standard 12 marks.
+- Either function accepts literal exclusions, removal of the six lookalikes and a list of required groups. Length is an integer from 1 to 74. Each alphabet input accepts up to 256 visible ASCII characters before deduplication.

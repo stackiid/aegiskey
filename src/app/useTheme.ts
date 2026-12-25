@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { savedTheme, saveTheme } from "../features/preferences";
 const query = "(prefers-color-scheme: dark)";
 export function useTheme() {
@@ -14,7 +14,7 @@ export function useTheme() {
     return () => media.removeEventListener("change", update);
   }, []);
   const theme = choice ?? (systemDark ? "dark" : "light");
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
   return {

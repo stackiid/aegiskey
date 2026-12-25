@@ -1,6 +1,6 @@
 # Product requirements
 
-AegisKey helps people choose and eventually generate credentials privately. This first delivery is a working format planner. It lets an account holder compare formats, a developer model an alphabet restriction, and a privacy-conscious user see what their browser stores. The planner accepts numbers and fixed options. It never needs a real password.
+AegisKey helps people choose and eventually generate credentials privately. The current interface is a working format planner. It lets an account holder compare formats, a developer model an alphabet restriction, and a privacy-conscious user see what their browser stores. The planner accepts numbers and fixed options. It never needs a real password.
 
 ## Delivered acceptance cases
 
@@ -9,6 +9,8 @@ AegisKey helps people choose and eventually generate credentials privately. This
 | Compare formats for a site      | Four linked models and a comparison table explain the intended use and length unit.                                 |
 | Explore character length        | The home instrument recalculates theoretical entropy immediately. Its information dialog explains every assumption. |
 | Model site restrictions         | Character groups contribute 26, 26, 10 and 12 distinct choices. The custom model accepts an explicit alphabet size. |
+| Exclude lookalikes              | A switch removes I, l, 1, O, 0 and o from eligible groups. Text counts accompany the color segments.                |
+| Reduce animation                | Changes to the device motion preference take effect while preserving the current length and selection.              |
 | Explore memorable passwords     | Word count and eligible wordlist size are separate inputs. A fixed separator contributes zero independent choices.  |
 | Enter an invalid model          | Zero length, an empty pool or an invalid custom size remove the estimate and show a correction.                     |
 | Use the app on a shared browser | Model settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.            |
@@ -22,4 +24,4 @@ AegisKey helps people choose and eventually generate credentials privately. This
 
 The intended ranges are 0 to 74 for characters, 0 to 20 for words and 0 to 64 for PIN digits. Zero never creates a result. The application must degrade safely when browser APIs or storage are unavailable. A password vault, credential sync, tracking and server-side password generation are outside the product scope.
 
-The working name is provisional. The owner must select the public repository, license, support recipient and operator details before release. The initial character planner uses mixed-case letters and digits. A future generator must label its actual capitalization policy and account for deterministic positions in its entropy model.
+The working name is provisional. The owner must select the public repository, license, support recipient and operator details before release. The initial character planner uses mixed-case letters and digits. The separate character engine defaults to an uppercase initial followed by lowercase letters or digits. Any future generation interface must state the selected capitalization policy and display the matching estimate.

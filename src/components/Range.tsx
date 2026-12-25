@@ -16,12 +16,13 @@ export function Range({
   onChange: (value: number) => void;
 }) {
   const id = useId();
+  const count = `${value} ${value === 1 ? unit.slice(0, -1) : unit}`;
   return (
     <div className="range">
       <div className="range-label">
         <label htmlFor={id}>{label}</label>
-        <span>
-          {value} {unit}
+        <span className="value-change" key={value}>
+          {count}
         </span>
       </div>
       <input
@@ -30,7 +31,7 @@ export function Range({
         min={min}
         max={max}
         value={value}
-        aria-valuetext={`${value} ${unit}`}
+        aria-valuetext={count}
         style={
           {
             "--position": `${(100 * (value - min)) / (max - min)}%`,

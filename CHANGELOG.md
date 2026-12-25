@@ -1,5 +1,22 @@
 # Development record
 
+## 0.2.0 | 12 December 2026
+
+### Animated planner and Phase 2 character engines
+
+- Added a one-time lock animation, length sweep and moving pointer in **src/components/Dial.tsx**. Updated Explorer, Range, Layout, useTheme, About and FormatPlanner to keep interactions immediate. The animated distribution and labeled counts show the effect of deselecting groups and excluding six similar characters.
+- Added **src/styles/motion.css** and updated site and control styles. Page text now slides at full opacity after an early accessibility scan caught low contrast during the original fade. Interruptible transitions let rapid slider input take over during the opening sweep. Reduced motion works at load and when changed while the page is open.
+- Moved shared group data from **src/features/formats.ts** to **src/core/engine/alphabet.ts**. Added standalone character and custom generators in **src/core/engine/character.ts**. Both use the existing bounded Web Crypto sampler. The engine returns min-entropy based on the actual policy. The public planner uses the independent-choice formula and has no generator or credential input.
+- Updated README, specifications 01 to 04 and 06, and the package version. No application dependencies changed.
+
+### Checks and next work
+
+The tests in **tests/unit/character.test.ts**, **tests/integration/planner.test.tsx**, **tests/e2e/engine.spec.ts** and **tests/e2e/motion.spec.ts** cover constraints, actual browser randomness, planner behavior and motion. The full run passed 66 Vitest checks and 22 Playwright checks in Chromium 158. The checks include automated accessibility scans of every registered route and the unknown page in both themes. V8 measured 68.18% line coverage across src, excluding browser tests.
+
+Commands run include `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:coverage`, `npm run audit`, `npm run preview:export` and `CHROMIUM_PATH=/tmp/chromium npm run test:e2e`. The export builds the production site first. npm audit reported zero known vulnerabilities during this run. The preview was also exercised offline, including navigation and invalidation.
+
+The next Phase 2 task is a passphrase assembler with a validated in-memory vocabulary. Test word count, capitalization, separators and extra characters independently before integrating vocabulary refresh. Wordlist provenance, offline strength estimation, independent review and cross-browser verification remain open. No public deployment took place.
+
 ## 0.1.0 | 11 December 2026
 
 ### Foundation cycle
