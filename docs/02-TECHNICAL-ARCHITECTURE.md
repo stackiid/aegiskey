@@ -20,7 +20,7 @@ The four format routes share one typed planner with mode-specific settings. Chan
 
 ## Engine and integration sequence
 
-The future wordlist service will request only a fixed vocabulary URL on demand. It must bound bytes before decoding, validate before use, deduplicate eligible normalized words, coordinate concurrent refreshes, count each successful passphrase and refresh before result eight. Cancellation, a finite timeout and a licensed bundled fallback are release requirements. Character and PIN generation must remain independent of that service. The browser origin, response terms, word quality and fallback provenance still require verification.
+The current build uses the passphrase formatting rules and local list metadata. It excludes the list contents, network client, worker and all generators from the public application. Standalone engine modules and the browser harness exercise both the local and remote paths. The current content policy stays closed to external connections.
 
 The planned strength engine and dictionaries will load locally on the checker route. The engine must be measured, audited and tested against patterns before a password field is enabled. Contact submissions will go only to an owner-configured public Formspree endpoint after deliberate submission. No server or privileged credentials are needed.
 
@@ -39,3 +39,23 @@ The isolated **src/core/engine/character.ts** exports two functions that return 
 - `generateCharacter(length, options)` supports capitalize, mixed, lowercase, uppercase and no letters. Digits default on and symbols default off. An optional allowlist intersects the enabled groups.
 - `generateCustom(length, options)` takes a literal allowed alphabet. Its symbol category includes all eligible ASCII punctuation, even outside the standard 12 marks.
 - Either function accepts literal exclusions, removal of the six lookalikes and a list of required groups. Length is an integer from 1 to 74. Each alphabet input accepts up to 256 visible ASCII characters before deduplication.
+
+## Passphrase paths
+
+**src/core/engine/phraseRules.ts** validates settings and computes the distribution and fixed character overhead. **src/core/engine/passphrase.ts** samples a private copy of a validated alphabetic word pool. Each call returns a value, exact word and character counts, eligible pool size and theoretical entropy. The calling code owns the result.
+
+- For offline use, call `generatePassphrase(localPool, count, options)`. Import the pool from **src/core/wordlist/local.ts**. This path cannot initiate a vocabulary request.
+- For the refresh policy, call `passphrases.generate(count, options, signal)` on the shared instance from **src/core/wordlist/service.ts**. The result also identifies the local or remote source. Read `passphrases.status` for the state, remaining remote uses and retry delay. Construct a separate service only for isolated sessions or tests.
+- Options include `mode` (capitalize, lowercase or uppercase), `separator` (one space or ASCII punctuation mark), `digit`, `symbol` and `placement` (end or between). Defaults are capitalize, a hyphen, no additions and end placement. The validated snapshot remains stable during asynchronous work.
+
+The first valid service call requests a batch. While loading, callers share the same task. Canceling one caller releases only its wait. Canceling all waits aborts the transport and invalidates the job. Each resumed caller checks the current pool again before drawing. The draw and success count run synchronously. The seventh successful result releases the batch. The next call must refresh, including when more than seven requests arrived together. A policy can shorten the limit to 1 through 7 results.
+
+The default 10-second timeout covers both download and worker processing. A failed request activates the local list and a 30-second cooldown. Further failures double that delay up to five minutes. Only a new generation request after cooldown retries. A successful refresh resets the delay. No recurring task or page-load request runs.
+
+## Source and reproducibility
+
+The engine uses the [EFF Long Wordlist](https://www.eff.org/dice) by Joseph Bonneau for the Electronic Frontier Foundation. See [EFF's copyright policy](https://www.eff.org/copyright) and the [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). The project retains attribution in **public/notices/wordlist.txt**. The filtered edition **eff-long-en-v1** keeps 7,772 unique lowercase entries of three through nine letters. Removing four hyphenated entries keeps word boundaries independent of the selected separator.
+
+To reproduce it, download the [July 2016 source](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt) and run `node scripts/prepare-wordlist.mjs /path/to/eff_large_wordlist.txt`. The script checks the original SHA-256 before writing. Tests verify the filtered SHA-256 recorded in **edition.ts**, effective count and length bounds. A change in either digest requires a vocabulary review.
+
+The [Random Word API](https://random-word-api.herokuapp.com/home) is a third-party vocabulary provider. Its request count is a ceiling. The exact number of eligible entries is measured for each batch. A single 12 December 2026 development request produced HTTP 200, JSON, 100,000 entries and 1,186,410 bytes. The filtered intersection had 4,288 words. The server returned a wildcard CORS header. That observation does not establish a production quota, redistribution rights, service availability or permission for sustained traffic. Verify provider terms and origin behavior before enabling external connections in the product.

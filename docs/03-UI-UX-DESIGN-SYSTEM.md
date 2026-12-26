@@ -32,3 +32,9 @@ The overview dial sweeps to the selected length in 820 ms and the lock closes on
 The dial follows slider changes in 190 ms. A change during the first sweep redirects it immediately. Only the number inside a stable live region is replaced. The input stays focused and the new value is available throughout. The character bar redistributes its four segments within a fixed footprint over 260 ms, alongside labeled counts.
 
 Page entry uses translation to keep text legible. Navigation, cards, switches, the theme button, dialog and FAQ use brief one-time responses. The motion rules in **src/styles/motion.css** apply only when the device allows animation. No operation waits for an animation to finish. The final drawing and text work without animation, including when the device preference changes mid-session.
+
+## Passphrase planner
+
+The left panel controls word count, list size, case, separators and optional additions. The right panel uses the common length dial and shows separate contributions from words and random additions. Fixed formatting never increases the estimate. The colored word pattern uses constant examples and an accessible text description. Beyond six words it summarizes the middle positions to keep small screens readable. The dial and estimates still use the selected count.
+
+Zero words and invalid sizes remove the pattern and estimates. With one word the separator is disabled and additions appear at the end. Moving back above one word restores the previous placement. The hypothetical model withholds the character range because a list size alone gives no information about word length.

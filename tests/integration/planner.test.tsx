@@ -19,6 +19,10 @@ it("invalidates and recovers a blank character pool", async () => {
 it("rejects oversized or absent wordlists and clears stale analysis", async () => {
   const user = userEvent.setup();
   render(<FormatPlanner format={formats[1]} />);
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Wordlist" }),
+    "custom",
+  );
   const input = screen.getByRole("spinbutton");
   await user.clear(input);
   expect(screen.getByText("Unavailable")).toBeDefined();
@@ -46,4 +50,39 @@ it("recomputes group counts after similar characters are excluded, even on an em
   expect(screen.getByText("48.0")).toBeDefined();
   await user.click(toggle);
   expect(screen.getByText(/10 choices per position/)).toBeDefined();
+});
+
+it("models actual wordlist lengths and distinguishes fixed formatting from independent additions", async () => {
+  const user = userEvent.setup();
+  render(<FormatPlanner format={formats[1]} />);
+  expect(screen.getByText("64.6")).toBeDefined();
+  expect(screen.getByText("19–49 characters")).toBeDefined();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Separator" }),
+    "_",
+  );
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Letter case" }),
+    "uppercase",
+  );
+  expect(screen.getByText("64.6")).toBeDefined();
+  expect(screen.getByRole("img", { name: /Format example/ }).textContent).toBe(
+    "WORD_WORD_WORD_WORD_WORD",
+  );
+  await user.click(screen.getByRole("checkbox", { name: "Digit" }));
+  await user.click(screen.getByRole("checkbox", { name: "Symbol" }));
+  expect(screen.getByText("71.5")).toBeDefined();
+  expect(screen.getByText("21–51 characters")).toBeDefined();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Placement" }),
+    "between",
+  );
+  expect(screen.getByText("92.2")).toBeDefined();
+  expect(screen.getByText("27–57 characters")).toBeDefined();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Wordlist" }),
+    "custom",
+  );
+  expect(screen.queryByText("27–57 characters")).toBeNull();
+  expect(screen.getByText("Depends on word lengths")).toBeDefined();
 });

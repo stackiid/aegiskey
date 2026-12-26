@@ -25,3 +25,11 @@ The character tests use deterministic byte sources for boundary cases and native
 **tests/e2e/motion.spec.ts** checks actual CSS events, rapid keyboard changes, the final dial position, dialog and route focus, history, mobile navigation and theme changes. It exercises reduced motion at load and while the dial is moving. It also checks that the exclusion switch and group counts reset when the user returns to a planner.
 
 **tests/unit/character.test.ts** covers the limits of both generators, filtered pools, capitalization, literal punctuation, exact group constraints, secure-source failures and probability estimates. One deterministic test enumerates the 18 possible draw and shuffle paths for a three-position example. The 12 distinct outputs have different frequencies. The most frequent output probability provides an independent check of the min-entropy calculation.
+
+## Passphrase and refresh checks
+
+- **passphrase.test.ts** checks invalid counts and values, drawing with replacement, case changes, separators, end and gap additions, output lengths, entropy and secure-source failures.
+- **wordlist.test.ts** checks the pinned local data, request privacy, byte and count bounds, UTF-8, JSON, eligibility, duplicate handling and worker cleanup.
+- **refresh.test.ts** covers invalid, canceled and failed requests, concurrent refreshes, the seventh-use boundary, expiry, timeout, backoff and recovery with a controlled clock.
+- **wordlist.spec.ts** uses browser Web Crypto and a real worker with intercepted HTTP responses. The tests check valid 100,000-entry input, offline fallback, malformed data, undersized batches and the production planner at 320px. No generated value is returned to the test runner.
+- The production preview uses no external vocabulary connection. Keep release verification of the actual provider separate from routine automated tests.

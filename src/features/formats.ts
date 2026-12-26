@@ -1,3 +1,5 @@
+import { edition } from "../core/wordlist/edition";
+import { maxWords } from "../core/engine/phraseRules";
 export const formats = [
   {
     id: "character",
@@ -19,10 +21,10 @@ export const formats = [
     description:
       "Combine randomly selected words into a longer password that's easier to type.",
     details:
-      "Select words independently with replacement. A fixed separator makes words easier to read and adds no random choices. Use the size of the actual eligible list when estimating a generated phrase.",
+      "Each word is drawn independently, so the same word can appear more than once. Capitalization and fixed separators change how a phrase looks. Only random choices add bits.",
     length: 5,
-    max: 20,
-    pool: 2048,
+    max: maxWords,
+    pool: edition.count,
     unit: "words",
   },
   {

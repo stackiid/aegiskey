@@ -1,0 +1,130 @@
+.phrase-planner {
+  grid-template-columns: minmax(0, 1fr);
+}
+.phrase-planner .panel,
+.phrase-planner .model-result {
+  min-width: 0;
+}
+.phrase-planner .field select {
+  min-height: 44px;
+  font-size: 0.88rem;
+  border-color: var(--line);
+  background-color: var(--bg);
+}
+.phrase-planner .field select:disabled {
+  border-style: dashed;
+}
+.phrase-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.35rem), 1fr));
+  column-gap: 0.85rem;
+}
+.example-block {
+  margin-block: 1.4rem;
+  padding: 1.05rem;
+  background: #113326;
+  border: 1px solid #416650;
+  border-radius: 10px;
+}
+.pattern {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.6rem;
+  margin-top: 0.85rem;
+  font: 600 0.85rem/1.5 var(--mono);
+}
+.pattern-part {
+  display: inline-flex;
+  align-items: center;
+}
+.pattern-word,
+.pattern-symbol,
+.pattern-digit {
+  padding: 0.27rem 0.52rem;
+  border-radius: 5px;
+  color: #e9f8de;
+  background-color: #2e5643;
+}
+.pattern-symbol,
+.pattern-digit {
+  margin-left: 0.18rem;
+  padding-inline: 0.32rem;
+  color: #103529;
+  background-color: #83dcca;
+}
+.pattern-digit {
+  background-color: #ffcf82;
+}
+.pattern-separator {
+  color: #c8dfc6;
+  text-align: center;
+  width: 1.1rem;
+}
+.pattern-key {
+  font-size: 0.8rem;
+  margin-top: 0.8rem;
+  color: #cde5cf;
+}
+.phrase-stats {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: #cde5cf;
+}
+.phrase-stats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.phrase-stats dd {
+  color: #f1faee;
+  font: 600 0.86rem/1.6 var(--mono);
+  text-align: right;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pattern-part,
+  .pattern-digit,
+  .pattern-symbol {
+    animation: add-part 180ms var(--ease-out);
+  }
+  .phrase-planner select {
+    transition: var(--colors);
+  }
+}
+@keyframes add-part {
+  from {
+    transform: translateY(3px) scale(0.96);
+  }
+}
+@media (min-width: 700px) {
+  .planner-layout.phrase-planner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
+
+.pattern-omitted {
+  font-size: 0.76rem;
+  letter-spacing: -0.02em;
+  border: 1px dashed #6d917b;
+  color: #cde5cf;
+  border-radius: 5px;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  margin-right: 0.55rem;
+}
+.example-block h2.overline {
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+}
+@media (max-width: 374px) {
+  .pattern-word {
+    padding-inline: 0.36rem;
+  }
+  .pattern-separator {
+    width: 0.86rem;
+  }
+  .phrase-stats dd {
+    font-size: 0.79rem;
+  }
+}

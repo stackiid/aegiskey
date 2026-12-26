@@ -8,6 +8,8 @@ Open **release/AegisKey-Preview.html** directly in a modern browser. It contains
 
 ## Try the animated planner
 
+Choose **Passphrase**. Five words from the offline list model 64.6 bits. Select **Digit** and **Symbol** to model 71.5 bits with both additions at the end. Set **Placement** to **Between every pair of words** and compare the new estimate of 92.2 bits. Changing case or the separator keeps the estimate unchanged. The colored example illustrates positions and never contains a generated secret.
+
 Move the password length slider on the overview, then choose **Character password**. Toggle **Exclude similar characters** to see the available choices drop from 62 to 56. Add **Symbols** to bring the total to 68. At 16 positions, the estimate moves from 95.3 to 92.9 to 97.4 bits. Every number updates immediately. The dial, option controls, menu, theme and dialogs follow the device's reduced-motion preference.
 
 ## Open the included build
@@ -51,7 +53,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 - **src/app** handles routes, titles, focus and theme changes.
 - **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, checker introduction and 404.
-- **src/core** contains the shared alphabet and the independently tested sampling, PIN, character and custom generator modules.
+- **src/core** contains the shared alphabet and the independently tested sampling, PIN, character, custom and passphrase modules. **src/core/wordlist** contains the offline vocabulary and refresh service.
 - **src/features** contains the model and the narrow preference API.
 - **src/components** and **src/styles** contain shared presentation and native-control styling.
 - **public/notices** carries acknowledgements for the bundled local assets and code.
@@ -63,4 +65,15 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 The project owner has not supplied a GitHub repository URL, license decision or Formspree recipient. The in-app checker and contact routes explain current availability. No public deployment or production approval has taken place.
 
-Version 0.2.0 is a Phase 2 checkpoint. The planner shares the alphabet definitions and filtering rules with the character engine. The browser interface does not generate or check secrets. Passphrase generation, wordlist management, offline strength analysis and engine review remain open. See **docs/04-SECURITY-AND-THREAT-MODEL.md** for the difference between the planner's independent-choice model and constrained generation.
+Version 0.3.0 is a Phase 2 checkpoint. The planner shares formatting and calculation rules with the engine. Its production policy still blocks application connections. It does not generate passwords or accept secrets. The remaining engine work includes a reviewed offline strength estimator, six display stages and an independent review before integration.
+
+## Running the passphrase checks
+
+The passphrase functions are source modules. Use the normal test commands above, or run these focused checks after a build. The browser tests intercept provider requests and check the engine separately from the public planner. They never need service credentials.
+
+```sh
+npm test -- tests/unit/passphrase.test.ts tests/unit/wordlist.test.ts tests/unit/refresh.test.ts tests/integration/planner.test.tsx
+npm run test:e2e -- wordlist.spec.ts
+```
+
+**docs/02-TECHNICAL-ARCHITECTURE.md** describes the in-memory service and the offline-only path. See **docs/04-SECURITY-AND-THREAT-MODEL.md** for the probability model and trust boundaries. The filtered wordlist is committed as source data. Its attribution and license link are in **public/notices/wordlist.txt**.

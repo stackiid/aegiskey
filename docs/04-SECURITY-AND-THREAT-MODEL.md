@@ -7,7 +7,7 @@ Current assets are application code, the integrity of calculations and two low-s
 | Compromised CDN script                                       | Browser state                 | Medium / high       | Ship local assets. A compromised first-party build could still execute code.                                                |
 | Injected markup through input or route                       | DOM and visitor trust         | Medium / high       | Use React text rendering, fixed route titles and fixed links. Recheck all future API and contact fields.                    |
 | Package publisher or compromised dependency                  | Build, client code            | Medium / high       | Exact versions, lockfile, audit and license notices. Advisories cannot detect all compromised releases.                     |
-| Malformed or hostile word provider                           | CPU, vocabulary, availability | Medium / high       | No word integration ships yet. Gate it on byte limits, validation, quality and a local fallback.                            |
+| Malformed or hostile word provider                           | CPU, vocabulary, availability | Medium / high       | Bound the response, isolate JSON parsing, allow only known words, require a minimum count and fall back locally.            |
 | Network interception                                         | Application integrity         | Medium / high       | Require HTTPS in production and secure context for generation. A compromised origin remains trusted by the browser.         |
 | Clipboard reader or OS clipboard sync                        | Copied result                 | Medium / high       | Future copy must be explicit. A site cannot control clipboard history.                                                      |
 | Bystander, camera or screen capture                          | Visible secret                | Medium / high       | Mask future results initially, support clear and suppress print. Websites cannot prevent capture.                           |
@@ -20,13 +20,13 @@ Current assets are application code, the integrity of calculations and two low-s
 
 Use Web Crypto in a secure context. For a bound N, reject samples in the incomplete upper interval before applying modulo N. Use uniform bounded draws for selection and Fisher-Yates indices. Never substitute a time-based or non-cryptographic source. When generation cannot proceed, return a non-sensitive failure.
 
-The planner computes L × log2(N) for independent, equiprobable draws with replacement. A model requires a positive length and at least two eligible choices. Wordlist sizes in the planner are hypothetical. Required groups, repeated-digit restrictions, deterministic formatting and language patterns alter the distribution. Never copy the planner formula blindly into a constrained generator or a checker.
+The planner computes L × log2(N) for independent, equiprobable draws with replacement. A model requires a positive length and at least two eligible choices. The passphrase planner defaults to the local edition and offers a separate hypothetical size. Required groups, repeated-digit restrictions, deterministic formatting and language patterns alter the distribution. Never copy the planner formula blindly into a constrained generator or a checker.
 
 Keep future secrets in ephemeral state, outside telemetry, persisted data and URL construction. Clear a displayed secret and its derived result together. Immutable strings limit guarantees about erasure. Strength stages require an independently tested offline estimator.
 
 ## Verification
 
-Source checks restrict persistence and dangerous rendering sinks. Browser tests monitor requests during planner interactions, allowed storage and route state. Later verify bounded-integer rejection, impossible constraints, word-source concurrency and byte limits, and absence of secret material in requests, logs and application storage. All are development checks. The product has no certification or independent security assessment.
+Source checks restrict persistence and dangerous rendering sinks. Browser tests monitor requests during planner interactions, allowed storage and route state. The engine tests cover bounded-integer rejection, impossible constraints, refresh concurrency and byte limits. Recheck requests, logs and application storage when wiring generators into the UI. All are development checks. The product has no certification or independent security assessment.
 
 References: [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues), [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/b/4/final).
 
@@ -57,3 +57,11 @@ product(cᵢ) / (ordered placements × product(sᵢ) × N^(n - k))
 With k positive, that probability is largest when all n positions are in required groups and the k counts differ by at most one. Moving a unit from a larger count to a smaller one increases their product whenever they differ by two or more. The implementation sums the corresponding logarithms. A separately chosen initial letter contributes log2 of the eligible uppercase count. An empty tail contributes zero.
 
 This calculation assumes unbiased independent selections, a uniform shuffle and disjoint groups. A change to grouping, ordering or repetition rules requires a new probability analysis. The calculation describes the generator distribution and cannot measure a human-chosen password.
+
+## Passphrase distribution and provider controls
+
+The client accepts HTTP 200 and JSON from one fixed endpoint. Both the declared and streamed response sizes must fit within 2 MiB, which allowed headroom above the observed 1,186,410-byte response. The worker decodes strict UTF-8 and checks for a nonempty array of up to 100,000 strings. A non-string invalidates the batch. Entries outside three to nine ASCII letters are discarded before lowercasing. Whitespace is never trimmed from provider words. Each approved entry sets one membership flag. Order, duplicates, case variants and unknown entries cannot weight draws. The worker returns only flags indexed by local vocabulary order.
+
+A remote membership set needs at least 2,048 eligible entries, a project floor of 11 bits per independent word. Smaller pools, missing worker support, transport errors, failed validation and timeouts select the local vocabulary. A provider can still choose a subset or observe refresh timing. Review both tradeoffs before activation. The generator fails closed when Web Crypto is unavailable. Provider availability never changes the randomness source.
+
+For W independent word selections with replacement from N eligible words, the word contribution is W × log2(N). Case is deterministic. The separator is one non-letter and non-digit, so word boundaries are recoverable. For each addition position there are 10 choices for an enabled digit and 12 for an enabled symbol. If both are chosen, the digit comes first. End placement adds one position. Between placement adds W - 1 positions, each immediately before a fixed separator. Thus both options together add log2(120) per position. Even a symbol equal to the separator is distinguishable by position. No entropy credit is assigned to fixed characters, API request size or provider ordering.

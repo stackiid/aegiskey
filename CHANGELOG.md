@@ -1,5 +1,21 @@
 # Development record
 
+## 0.3.0 | 12 December 2026
+
+### Passphrases and vocabulary
+
+- Added **src/core/engine/passphrase.ts** and **phraseRules.ts**. The assembly code draws 1 to 20 words with replacement and handles three case policies, one fixed separator and optional independent digits and symbols. It measures entropy using the actual pool size. The shared Web Crypto guard runs before a service request.
+- Added **src/core/wordlist/** with a filtered local edition, bounded HTTP reader, validation worker and shared refresh service. The service retires a batch after seven successful results, deduplicates concurrent downloads and supports cancellation, timeout and local fallback with bounded backoff. A local-only function is available independently.
+- Added **scripts/prepare-wordlist.mjs**, source attribution and digest checks. A live 100,000-entry response yielded 4,288 approved words. A separate browser check replayed that response through the compiled worker and verified the timeout path with the 7,772-word local list. The raw response is excluded from the project.
+- Added **PassphrasePlanner**, **ModelReading** and passphrase styles. The pattern, length range and bit contributions update as options change. Long patterns summarize middle positions. The educational UI has no secret output and makes no vocabulary requests. The source modules handle generation separately.
+- Updated README and specifications 01 through 06. Added unit suites for the assembler, refresh logic and wordlist, integration coverage for planner changes and a browser suite for the worker and public planner. No dependency changes.
+
+### Verification and handoff
+
+Ran `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:coverage`, `npm run audit`, `npm run preview:export` and `CHROMIUM_PATH=/tmp/chromium npm run test:e2e`. The export includes the production build. All 104 unit and integration checks and 27 Chromium checks passed. V8 line coverage across src reached 81.32% without browser tests. The dependency audit reported zero known vulnerabilities. The preview was exercised offline from 320px to 1440px. Both themes passed automated accessibility checks.
+
+The next Phase 2 task is to review an offline strength estimator and its dictionaries for licensing, maintenance, size and security, then test six-stage mapping. The project still needs provider approval for production usage, origin and browser verification, engine review and Phase 3 integration. No public deployment took place.
+
 ## 0.2.0 | 12 December 2026
 
 ### Animated planner and Phase 2 character engines

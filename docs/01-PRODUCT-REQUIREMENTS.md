@@ -4,16 +4,17 @@ AegisKey helps people choose and eventually generate credentials privately. The 
 
 ## Delivered acceptance cases
 
-| User story                      | Observable result                                                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Compare formats for a site      | Four linked models and a comparison table explain the intended use and length unit.                                 |
-| Explore character length        | The home instrument recalculates theoretical entropy immediately. Its information dialog explains every assumption. |
-| Model site restrictions         | Character groups contribute 26, 26, 10 and 12 distinct choices. The custom model accepts an explicit alphabet size. |
-| Exclude lookalikes              | A switch removes I, l, 1, O, 0 and o from eligible groups. Text counts accompany the color segments.                |
-| Reduce animation                | Changes to the device motion preference take effect while preserving the current length and selection.              |
-| Explore memorable passwords     | Word count and eligible wordlist size are separate inputs. A fixed separator contributes zero independent choices.  |
-| Enter an invalid model          | Zero length, an empty pool or an invalid custom size remove the estimate and show a correction.                     |
-| Use the app on a shared browser | Model settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.            |
+| User story                      | Observable result                                                                                                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compare formats for a site      | Four linked models and a comparison table explain the intended use and length unit.                                                                         |
+| Explore character length        | The home instrument recalculates theoretical entropy immediately. Its information dialog explains every assumption.                                         |
+| Model site restrictions         | Character groups contribute 26, 26, 10 and 12 distinct choices. The custom model accepts an explicit alphabet size.                                         |
+| Exclude lookalikes              | A switch removes I, l, 1, O, 0 and o from eligible groups. Text counts accompany the color segments.                                                        |
+| Reduce animation                | Changes to the device motion preference take effect while preserving the current length and selection.                                                      |
+| Explore memorable passwords     | Choose the offline model or a hypothetical list size. Case, separators, extra digits, symbols and their placement update a non-secret pattern and estimate. |
+| Check word and character counts | A single word has no gaps. The offline model shows the possible character range. Hypothetical pools do not assume word lengths.                             |
+| Enter an invalid model          | Zero length, an empty pool or an invalid custom size remove the estimate and show a correction.                                                             |
+| Use the app on a shared browser | Model settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.                                                    |
 
 ## Four delivery phases
 

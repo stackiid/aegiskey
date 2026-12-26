@@ -12,8 +12,14 @@ The two storage keys are private implementation details behind a narrow preferen
 
 The notice explains local processing and links to the full policy. Acknowledging it records that the message was seen. It grants no tracking permission. Normal host access logs are outside the application's control. Production operator identity, retention, deletion requests and rights contact depend on the chosen operator and jurisdiction.
 
+## Passphrase data
+
+The public planner has no remote vocabulary connection. It reads the filtered list's count and length bounds from static metadata. Its display tokens show positions only. Case, separator, placement and wordlist settings reset on leaving the planner.
+
+The separate engine offers an offline-only path and a service with remote refresh. The service sends a GET request with no user input to the one fixed URL in **src/core/wordlist/client.ts**. It omits credentials and referrer, disables caching and rejects redirects. Network metadata can still reach the provider. The worker receives vocabulary bytes only. Its membership flags, the active pool and usage counters stay in memory. The service returns a result to the caller without retaining the phrase. The application has no history or automatic clipboard path.
+
 ## Future data flows
 
-A vocabulary fetch may reveal a request time, IP address and browser metadata to its provider. The URL must be fixed, carry no secret or settings, and remain independent of the generated words. The eligible list is memory-only. Contact data requires a configured recipient, explicit user action, disclosed provider/retention information and a verified working opt-in for any optional follow-up.
+Contact data requires a configured recipient, explicit user action, disclosed provider/retention information and a verified working opt-in for any optional follow-up.
 
 The checker will process entered passwords locally. The generator will write to the clipboard only on request. No automatic breach lookups or password history are planned. An extension, compromised device or browser-managed clipboard may exist outside application control. Review these boundaries again when either feature becomes interactive.

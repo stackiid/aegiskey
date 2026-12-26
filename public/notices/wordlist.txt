@@ -1,0 +1,7 @@
+EFF's Long Wordlist, Joseph Bonneau for the Electronic Frontier Foundation, July 2016
+Source https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt
+Project https://www.eff.org/dice
+EFF copyright policy https://www.eff.org/copyright
+Creative Commons Attribution 4.0 International https://creativecommons.org/licenses/by/4.0/
+
+AegisKey's English list, edition 1, removes the dice codes and four hyphenated entries. It retains 7,772 lowercase words of three to nine letters in source order. The preview uses the list's count and length bounds. The separate generator uses the filtered list in memory. The attribution does not imply EFF endorsement.

@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "./controls.css";
 @import "./motion.css";
+@import "./passphrase.css";
 @source "../";
+@source not "../core/wordlist/fallback.txt";
 @font-face {
   font-family: Manrope;
   src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2")
