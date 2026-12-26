@@ -15,7 +15,8 @@ export function About() {
       <h2>Project direction</h2>
       <p>
         You can use the planner without an account or an external word service.
-        Local generation and strength checking are still in development.
+        The <a href="#/strength-checker">strength checker</a> looks for patterns
+        on your device. Password generation is still in development.
       </p>
       <ActionLink to="/formats">Open the format guide</ActionLink>
     </Article>

@@ -1,5 +1,23 @@
 # Development record
 
+## 0.4.0 | 12 December 2026
+
+### Offline strength checker
+
+- **src/core/strength/model.ts**, **analyze.ts** and **strength.worker.ts** implement the six display bands and a local estimator. The worker returns the level, character count and category and pattern labels. The app discards raw matches and reports no precise crack time. The checker rejects entries above 256 UTF-16 units without scoring a prefix.
+- **src/features/checker.ts** and **src/pages/Strength.tsx** handle delayed analysis, stale events, worker failure and timeout, Show, Hide, Clear, safe disposal and suggestions. **src/styles/strength.css** and **site.css** provide an animated, labeled six-part meter, reduced motion and narrow layouts.
+- **src/components/Layout.tsx**, **src/pages/Home.tsx**, **About.tsx**, **Privacy.tsx**, **Security.tsx**, **Terms.tsx** and **index.html** update navigation, privacy explanations and the estimation method.
+- **package.json**, **package-lock.json**, **vite.config.ts**, **scripts/standalone.mjs**, **public/notices/README.txt** and **strength.txt** pin dependencies and package the worker, policies and attributions. The site loads dictionaries on opening the checker. The offline HTML carries its own copy.
+- **tests/unit/strength.test.ts**, **tests/unit/source-policy.test.ts**, **tests/integration/strength.test.tsx**, **tests/e2e/strength.spec.ts** and **tests/e2e/foundation.spec.ts** cover real estimates, failure paths, privacy, accessibility and motion. Updated **README.md**, specifications **01** through **07** and this development record.
+
+### Verification and handoff
+
+Ran `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:coverage`, `npm run audit -- --fetch-retries=1`, `npm run preview:export` and `CHROMIUM_PATH=/tmp/chromium npm run test:e2e`. The exporter also runs the production build. All 121 unit and integration tests and 33 Chromium checks passed. V8 line coverage was 84.11% across src before browser tests. The dependency audit reported zero known vulnerabilities. Light and dark automated accessibility checks included empty and populated checker views. A separate offline Chromium run opened the single-file preview, checked widths from 320px to 1440px, reached all six stages and observed no HTTP requests or page errors.
+
+The common and English dictionaries may miss unfamiliar words or personal references. The separate worker module triggers Vite's large-chunk warning at about 854 kB gzip. The initial app script is about 87 kB gzip. Independent security review, licensing sign-off, other browsers and assistive-technology checks remain open. No public deployment took place.
+
+The next task is a Phase 2 engine review. Trace each randomness, validation and worker boundary and verify how failures discard pending results. Record findings and resolve blockers before integrating the generator interfaces.
+
 ## 0.3.0 | 12 December 2026
 
 ### Passphrases and vocabulary

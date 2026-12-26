@@ -1,10 +1,16 @@
 # AegisKey
 
-A local-first password toolkit in development. This checkpoint includes a working educational planner for character passwords, passphrases, numeric PINs and custom alphabets. Adjust length and eligible choices to see how the theoretical search space changes. The interface deliberately keeps real credentials out of these models.
+A local-first password toolkit in development. This checkpoint includes a local strength checker and an educational planner for character passwords, passphrases, numeric PINs and custom alphabets. Adjust length and eligible choices to see how the theoretical search space changes. The interface deliberately keeps real credentials out of these models.
 
 ## Open the preview
 
 Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy keeps the production restriction on network connections.
+
+## Try the strength checker
+
+Open **Strength checker** in the navigation. On a phone, open the menu first. Enter a made-up sample and try repeating a short group of letters. Compare the estimate with a longer set of unrelated words. **Show** reveals the entry. **Clear** discards the entry and report, hides the field contents again and returns focus to it. Use samples throughout this development preview.
+
+The six levels describe estimated guessability. The checker can miss patterns in other languages and cannot detect reuse or an account breach. It never reports an exact crack time or a measured entropy for human input. Both the app and the single-file preview run the estimator on your device. The hosted build loads its static dictionary bundle when the checker opens.
 
 ## Try the animated planner
 
@@ -52,9 +58,9 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 ## Source map
 
 - **src/app** handles routes, titles, focus and theme changes.
-- **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, checker introduction and 404.
-- **src/core** contains the shared alphabet and the independently tested sampling, PIN, character, custom and passphrase modules. **src/core/wordlist** contains the offline vocabulary and refresh service.
-- **src/features** contains the model and the narrow preference API.
+- **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, strength checker and 404.
+- **src/core** contains the shared alphabet and the independently tested sampling, PIN, character, custom and passphrase modules. **src/core/wordlist** contains the offline vocabulary and refresh service. **src/core/strength** holds the estimator adapter, worker and display thresholds.
+- **src/features** contains the checker session, planner model and preference API.
 - **src/components** and **src/styles** contain shared presentation and native-control styling.
 - **public/notices** carries acknowledgements for the bundled local assets and code.
 - **tests** contains unit, integration, privacy and built-site browser tests.
@@ -63,9 +69,21 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 ## Release status
 
-The project owner has not supplied a GitHub repository URL, license decision or Formspree recipient. The in-app checker and contact routes explain current availability. No public deployment or production approval has taken place.
+The project owner has not supplied a GitHub repository URL, license decision or Formspree recipient. The contact page explains current availability. No public deployment or production approval has taken place.
 
-Version 0.3.0 is a Phase 2 checkpoint. The planner shares formatting and calculation rules with the engine. Its production policy still blocks application connections. It does not generate passwords or accept secrets. The remaining engine work includes a reviewed offline strength estimator, six display stages and an independent review before integration.
+Version 0.4.0 is a Phase 2 development checkpoint. The checker is available for testing. Generator engines remain separate from the planner. Independent engine review is still pending before broader integration. The preview blocks application connections and form submission.
+
+## Running the strength checks
+
+Run these after installing dependencies. The browser suite uses the production build. The standalone preview also supports offline testing by opening the HTML file directly.
+
+```sh
+npm test -- tests/unit/strength.test.ts tests/integration/strength.test.tsx tests/unit/source-policy.test.ts
+npm run preview:export
+npm run test:e2e -- strength.spec.ts
+```
+
+See **docs/02-TECHNICAL-ARCHITECTURE.md** for the display bands and **docs/04-SECURITY-AND-THREAT-MODEL.md** for the review and limitations. Code and dictionary notices are in **public/notices/strength.txt**.
 
 ## Running the passphrase checks
 

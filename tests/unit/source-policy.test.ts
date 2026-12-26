@@ -20,3 +20,11 @@ it("uses local production assets and keeps the entry free of third-party scripts
   const html = readFileSync("index.html", "utf8");
   expect(html).not.toMatch(/(?:src|href)="https?:/i);
 });
+it("isolates the estimator from application services and network sinks", () => {
+  for (const filename of sourceFiles("src/core/strength")) {
+    const code = readFileSync(filename, "utf8");
+    expect(code, filename).not.toMatch(
+      /fetch\b|XMLHttpRequest|WebSocket|navigator|document|location|\.\.\//,
+    );
+  }
+});

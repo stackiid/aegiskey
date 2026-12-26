@@ -1,5 +1,6 @@
 // Export the verified client bundle for viewing without a local server.
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
+import { build } from "vite";
 import { createHash } from "node:crypto";
 const dist = new URL("../dist/", import.meta.url);
 const output = new URL("../release/", import.meta.url);
@@ -16,7 +17,18 @@ const styleTag = html.match(
 if (!scriptTag || !styleTag)
   throw new Error("Expected the static build's script and stylesheet.");
 const icon = await embed("favicon.svg", "image/svg+xml");
-const script = (await read(scriptTag[1]))
+// The site loads the dedicated estimator only on its route. Bundle that
+// import into the hashed script for file:// use, without a second request.
+const single = await build({
+  build: {
+    write: false,
+    rolldownOptions: { output: { codeSplitting: false } },
+  },
+});
+const chunks = single.output.filter((item) => item.type === "chunk");
+if (chunks.length !== 1 || !chunks[0].isEntry)
+  throw new Error("Expected one self-contained preview entry.");
+const script = chunks[0].code
   .replaceAll("./favicon.svg", icon)
   .replace(/<\/script/gi, "<\\/script");
 const scriptHash = createHash("sha256").update(script).digest("base64");
@@ -30,7 +42,7 @@ for (const match of fontURLs) {
     `url("data:font/woff2;base64,${bytes.toString("base64")}")`,
   );
 }
-const policy = `default-src 'none'; script-src 'sha256-${scriptHash}'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
+const policy = `default-src 'none'; script-src 'sha256-${scriptHash}'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
 html = html
   .replace(
     /<meta http-equiv="Content-Security-Policy"[^>]*>/,

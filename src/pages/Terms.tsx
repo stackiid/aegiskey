@@ -3,13 +3,14 @@ export function Terms() {
   return (
     <Article
       title="Terms of use"
-      intro="Development preview dated 11 December 2026."
+      intro="Development preview dated 12 December 2026."
     >
       <h2>Intended use</h2>
       <p>
         The planner illustrates mathematical properties of random choices. Its
-        output estimates possibilities under the displayed assumptions. It does
-        not predict account compromise or guarantee protection.
+        output estimates possibilities under the displayed assumptions. The
+        strength checker estimates guessability using common patterns. Neither
+        tool predicts account compromise or guarantees protection.
       </p>
       <h2>Your responsibilities</h2>
       <p>

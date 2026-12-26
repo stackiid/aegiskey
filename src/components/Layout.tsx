@@ -13,6 +13,7 @@ import { acknowledge, acknowledged } from "../features/preferences";
 const nav = [
   ["/", "Overview"],
   ["/formats", "Format guide"],
+  ["/strength-checker", "Strength checker"],
   ["/security", "Security"],
 ];
 export function Brand() {
@@ -126,8 +127,8 @@ export function PrivacyNotice() {
         <div>
           <strong>Your privacy here</strong>
           <p>
-            The planner runs in your browser. Only your theme and this
-            acknowledgement can be saved. No analytics run.{" "}
+            The planner and checker run in your browser. Only your theme and
+            this acknowledgement can be saved. No analytics run.{" "}
             <a href="#/privacy-policy">Privacy details</a>
           </p>
         </div>

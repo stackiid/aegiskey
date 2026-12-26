@@ -90,7 +90,7 @@ export function Home() {
               shortcuts a guesser might take.
             </p>
             <a className="text-link" href="#/strength-checker">
-              Understand strength estimates <Icon icon={faArrowRight} />
+              Try the strength checker <Icon icon={faArrowRight} />
             </a>
           </div>
           <div className="faq">
@@ -105,7 +105,7 @@ export function Home() {
               ],
               [
                 "What does AegisKey save?",
-                "The format planner keeps its controls in memory. The browser can remember your theme and whether you acknowledged the privacy notice.",
+                "Planner settings and strength checks stay in memory. The browser can remember your theme and whether you acknowledged the privacy notice.",
               ],
               [
                 "Can a website prevent screenshots?",

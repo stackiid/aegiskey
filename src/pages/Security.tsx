@@ -3,7 +3,7 @@ export function Security() {
   return (
     <Article
       title="Security methodology"
-      intro="A search-space calculation is only as good as its assumptions."
+      intro="The planner counts possibilities. The checker estimates how predictable an entry looks."
     >
       <h2>Counting independent choices</h2>
       <p>
@@ -20,12 +20,24 @@ export function Security() {
         into an alphabet. Generation will stop if secure randomness is
         unavailable.
       </p>
+      <h2>How the checker works</h2>
+      <p>
+        The <a href="#/strength-checker">strength checker</a> uses zxcvbn-ts
+        with common and English dictionaries. It looks for shortcuts such as
+        familiar words, dates and repetition. AegisKey maps the estimated number
+        of guesses to six levels. The character types are descriptive and earn
+        no points by themselves.
+      </p>
+      <p>
+        A high estimate can miss personal details, unfamiliar languages and
+        reused passwords. The checker does no breach lookup. An entry alone
+        cannot tell us how it was chosen or how long it would take to guess.
+      </p>
       <h2>Keeping secrets local</h2>
       <p>
-        This build accepts lengths and pool sizes. It never asks for an existing
-        password. Future secret-handling controls must keep values in temporary
-        memory and copy only on request. A browser cannot guarantee erasure of
-        JavaScript strings, control clipboard history or prevent screen capture.
+        Try a made-up sample. Clear removes the field and its report and stops
+        the analysis worker. A browser cannot guarantee erasure of JavaScript
+        strings, control clipboard history or prevent screen capture.
       </p>
       <h2>Account protection</h2>
       <p>

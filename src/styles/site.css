@@ -2,6 +2,7 @@
 @import "./controls.css";
 @import "./motion.css";
 @import "./passphrase.css";
+@import "./strength.css";
 @source "../";
 @source not "../core/wordlist/fallback.txt";
 @font-face {
@@ -1011,6 +1012,15 @@ dialog p {
   }
   .breakdown ul {
     column-gap: 0.9rem;
+  }
+}
+@media (700px <= width < 850px) {
+  .header-row {
+    gap: 0.65rem;
+  }
+  .nav a {
+    padding-inline: 0.5rem;
+    font-size: 0.81rem;
   }
 }
 @media (min-width: 700px) {

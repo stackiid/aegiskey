@@ -4,15 +4,15 @@ The application is a static React client. Node 24 and npm install the pinned dep
 
 ## Module boundaries
 
-| Module         | Responsibility                                                                                |
-| -------------- | --------------------------------------------------------------------------------------------- |
-| src/app        | URL subscription, title and focus updates, route dispatch and system theme changes            |
-| src/pages      | Page content, settings, derived results and validation messages                               |
-| src/core       | Pure alphabet filtering, secure sampling and standalone generator functions                   |
-| src/features   | Format definitions, the entropy model and the two allowed preference operations               |
-| src/components | Shell, notice, navigation, instrument, labels, accessible dialog and range                    |
-| src/styles     | Palette, component CSS, motion preferences, breakpoints and print suppression                 |
-| tests          | Pure arithmetic, storage, component interactions, source policy and production browser checks |
+| Module         | Responsibility                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| src/app        | URL subscription, title and focus updates, route dispatch and system theme changes             |
+| src/pages      | Page content, settings, derived results and validation messages                                |
+| src/core       | Pure alphabet filtering, secure sampling, strength analysis and standalone generator functions |
+| src/features   | Format definitions, the entropy model, checker lifecycle and two preference operations         |
+| src/components | Shell, notice, navigation, instrument, labels, accessible dialog and range                     |
+| src/styles     | Palette, component CSS, motion preferences, breakpoints and print suppression                  |
+| tests          | Pure arithmetic, storage, component interactions, source policy and production browser checks  |
 
 The hash contains the route only. Browser back, forward and refresh reuse the same entry HTML. A relative asset base works under a repository prefix. Unknown fragments reach the custom 404 screen. An arbitrary server path is still controlled by the host. Canonical public URLs and crawler metadata depend on the deployment origin.
 
@@ -20,9 +20,9 @@ The four format routes share one typed planner with mode-specific settings. Chan
 
 ## Engine and integration sequence
 
-The current build uses the passphrase formatting rules and local list metadata. It excludes the list contents, network client, worker and all generators from the public application. Standalone engine modules and the browser harness exercise both the local and remote paths. The current content policy stays closed to external connections.
+The current build uses the passphrase formatting rules and local list metadata. It excludes the passphrase list contents, vocabulary network client, vocabulary worker and all generators from the public application. Standalone engine modules and the browser harness exercise both the local and remote paths. The current content policy stays closed to external connections.
 
-The planned strength engine and dictionaries will load locally on the checker route. The engine must be measured, audited and tested against patterns before a password field is enabled. Contact submissions will go only to an owner-configured public Formspree endpoint after deliberate submission. No server or privileged credentials are needed.
+The strength engine is isolated from the generators and the vocabulary service. Contact submissions will go only to an owner-configured public Formspree endpoint after deliberate submission. No server or privileged credentials are needed.
 
 Modern Chromium, Firefox and Safari are intended targets. Native dialog, Web Crypto, CSS custom properties and modern JavaScript are prerequisites for their respective features. This checkpoint's browser evidence covers Chromium only.
 
@@ -59,3 +59,22 @@ The engine uses the [EFF Long Wordlist](https://www.eff.org/dice) by Joseph Bonn
 To reproduce it, download the [July 2016 source](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt) and run `node scripts/prepare-wordlist.mjs /path/to/eff_large_wordlist.txt`. The script checks the original SHA-256 before writing. Tests verify the filtered SHA-256 recorded in **edition.ts**, effective count and length bounds. A change in either digest requires a vocabulary review.
 
 The [Random Word API](https://random-word-api.herokuapp.com/home) is a third-party vocabulary provider. Its request count is a ceiling. The exact number of eligible entries is measured for each batch. A single 12 December 2026 development request produced HTTP 200, JSON, 100,000 entries and 1,186,410 bytes. The filtered intersection had 4,288 words. The server returned a wildcard CORS header. That observation does not establish a production quota, redistribution rights, service availability or permission for sustained traffic. Verify provider terms and origin behavior before enabling external connections in the product.
+
+## Local strength analysis
+
+**src/core/strength/analyze.ts** configures zxcvbn-ts with common and English dictionaries and adjacency graphs. The checker uses the estimated guess count directly. The following thresholds are AegisKey presentation choices. The adapter does not convert the library's five labels to six by rounding.
+
+| Estimated guesses, lower bound inclusive | Level | Text        |
+| ---------------------------------------- | ----- | ----------- |
+| 1 to under 1,000                         | 1     | Very Weak   |
+| 1,000 to under 1,000,000                 | 2     | Weak        |
+| 1,000,000 to under 100,000,000           | 3     | Fair        |
+| 100,000,000 to under 10 billion          | 4     | Good        |
+| 10 billion to under 100 trillion         | 5     | Strong      |
+| 100 trillion and above                   | 6     | Very Strong |
+
+Zero represents an unavailable or pending reading. The adapter rejects nonfinite numbers, values below one, empty input and entries longer than 256 UTF-16 code units. It leaves spaces and case intact. The visible count uses Unicode code points, so a combined glyph can contribute more than one. Supplemental checks identify overlapping sequences, keyboard rows and repeats. Neither those hints nor category counts adjust the level.
+
+**src/features/checker.ts** loads the worker module when the route opens. It reads the uncontrolled input after a 200 ms pause and waits for text composition to end. It terminates unfinished work when the entry changes and rejects stale replies by worker identity and request number. An eight-second deadline applies after the debounce. Worker errors and timeouts produce a generic failure with retry, never a fallback grade.
+
+The production site contains a lazy, same-origin JavaScript module with the worker code and dictionaries. Opening the standalone file requires no server. **scripts/standalone.mjs** uses Vite's single-chunk output for that version, hashes the entry and embeds the typeface, icon, styles and notices. Both builds allow a local blob worker while blocking connections and form submissions. The worker receives plain text temporarily and returns only the request number, level, character count and closed sets of category and pattern labels.

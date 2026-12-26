@@ -117,6 +117,7 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
       "/generator/character",
       "/generator/passphrase",
       "/privacy-policy",
+      "/strength-checker",
     ]) {
       await page.goto(`./#${path}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
