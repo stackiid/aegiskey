@@ -3,6 +3,7 @@
 @import "./motion.css";
 @import "./passphrase.css";
 @import "./strength.css";
+@import "./generators.css";
 @source "../";
 @source not "../core/wordlist/fallback.txt";
 @font-face {

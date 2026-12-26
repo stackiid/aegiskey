@@ -8,13 +8,24 @@ export interface PhraseOptions {
   separator?: string;
   digit?: boolean;
   symbol?: boolean;
-  placement?: "end" | "between";
+  digits?: number;
+  symbols?: number;
+  unique?: boolean;
+  placement?: "end" | "between" | "random";
 }
 export type PhrasePlan = Readonly<
   Required<PhraseOptions> & { wordCount: number }
 >;
 
-// Keep the plan immutable while a vocabulary request is in flight.
+export function validSeparator(value: string) {
+  return (
+    typeof value === "string" &&
+    value.length <= 8 &&
+    !/[^ -~]|[a-z0-9]/i.test(value)
+  );
+}
+
+// Resolve the old single-addition flags and the new counts before any sampling.
 export function planPhrase(
   wordCount: number,
   options: PhraseOptions = {},
@@ -28,51 +39,59 @@ export function planPhrase(
     separator = "-",
     digit = false,
     symbol = false,
+    digits = Number(digit),
+    symbols = Number(symbol),
+    unique = false,
     placement = "end",
   } = options;
   if (
     !caseModes.includes(mode) ||
     typeof digit !== "boolean" ||
     typeof symbol !== "boolean" ||
-    (placement !== "end" && placement !== "between")
+    typeof unique !== "boolean" ||
+    ![digits, symbols].every((n) => Number.isInteger(n) && n >= 0 && n <= 4) ||
+    !["end", "between", "random"].includes(placement)
   )
     throw new TypeError("Invalid passphrase options.");
-  // Every word contains letters only. A fixed, non-alphanumeric boundary
-  // preserves a unique decoding even if an extra symbol equals the separator.
-  if (
-    typeof separator !== "string" ||
-    separator.length !== 1 ||
-    !/^[ -~]$/.test(separator) ||
-    /[A-Za-z0-9]/.test(separator)
-  )
-    throw new RangeError("Use one space or ASCII punctuation mark.");
-  if (placement === "between" && (digit || symbol) && wordCount < 2)
+  if (!validSeparator(separator))
+    throw new RangeError("Use up to eight spaces or ASCII punctuation marks.");
+  if (placement !== "end" && (digits || symbols) && wordCount < 2)
     throw new RangeError("Between-word additions require at least two words.");
   return Object.freeze({
     wordCount,
     mode,
     separator,
-    digit,
-    symbol,
+    digit: digits > 0,
+    symbol: symbols > 0,
+    digits,
+    symbols,
+    unique,
     placement,
   });
 }
 
 export function measurePhrase(plan: PhrasePlan, poolSize: number) {
-  if (!Number.isInteger(poolSize) || poolSize < 2 || poolSize > maxPoolSize)
+  if (
+    !Number.isInteger(poolSize) ||
+    poolSize < 2 ||
+    poolSize > maxPoolSize ||
+    (plan.unique && poolSize < plan.wordCount)
+  )
     throw new RangeError("Invalid word pool size.");
-  const { wordCount, digit, symbol, placement } = plan;
+  const { wordCount, placement, digits, symbols, separator } = plan;
   const slots = placement === "between" ? wordCount - 1 : 1;
-  const wordBits = wordCount * Math.log2(poolSize);
+  let wordBits = 0;
+  for (let i = 0; i < wordCount; i++)
+    wordBits += Math.log2(poolSize - (plan.unique ? i : 0));
   const extraBits =
-    slots * Math.log2((digit ? 10 : 1) * (symbol ? standardSymbols.length : 1));
-  const fixedLength = wordCount - 1 + slots * (Number(digit) + Number(symbol));
-  return {
-    wordBits,
-    extraBits,
-    entropyBits: wordBits + extraBits,
-    fixedLength,
-  };
+    slots *
+    (digits * Math.log2(10) + symbols * Math.log2(standardSymbols.length));
+  const fixedLength =
+    (wordCount - 1) * separator.length + slots * (digits + symbols);
+  // Unknown boundaries can give multiple word tuples the same visible output.
+  // With fixed non-letter delimiters we conservatively ignore random gap choice.
+  const entropyBits = wordCount > 1 && !separator ? null : wordBits + extraBits;
+  return { wordBits, extraBits, entropyBits, fixedLength };
 }
 
 export function styleWord(word: string, mode: PhrasePlan["mode"]) {
@@ -81,8 +100,8 @@ export function styleWord(word: string, mode: PhrasePlan["mode"]) {
     return word.charAt(0).toUpperCase() + word.slice(1);
   return word;
 }
-
-export function addsAfter(plan: PhrasePlan, index: number) {
+export function addsAfter(plan: PhrasePlan, index: number, gap = 0) {
+  if (plan.placement === "random") return index === gap;
   return plan.placement === "end"
     ? index === plan.wordCount - 1
     : index < plan.wordCount - 1;

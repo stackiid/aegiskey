@@ -4,21 +4,21 @@ export function About() {
   return (
     <Article
       title="About AegisKey"
-      intro="A browser-based toolkit for understanding and choosing password formats."
+      intro="A browser-based toolkit for creating passwords and checking their strength."
     >
-      <h2>The format planner</h2>
+      <h2>Four local generators</h2>
       <p>
-        Explore how length and the size of an alphabet change a random
-        password's search space. Character passwords, passphrases, PINs and
-        custom alphabets each have a working model.
+        Make a character password, passphrase, numeric PIN or custom password.
+        Choose the rules for your account, generate a result and reveal or copy
+        it when ready.
       </p>
-      <h2>Project direction</h2>
+      <h2>On your device</h2>
       <p>
-        You can use the planner without an account or an external word service.
-        The <a href="#/strength-checker">strength checker</a> looks for patterns
-        on your device. Password generation is still in development.
+        You can use all four tools without an account or an external word
+        service. The <a href="#/strength-checker">strength checker</a> looks for
+        patterns on your device.
       </p>
-      <ActionLink to="/formats">Open the format guide</ActionLink>
+      <ActionLink to="/formats">Open the generators</ActionLink>
     </Article>
   );
 }

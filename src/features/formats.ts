@@ -1,3 +1,4 @@
+import { customMax } from "../core/engine/character";
 import { edition } from "../core/wordlist/edition";
 import { maxWords } from "../core/engine/phraseRules";
 export const formats = [
@@ -8,7 +9,7 @@ export const formats = [
     description:
       "Mix letters, numbers and symbols for accounts you keep in a password manager.",
     details:
-      "Each position draws independently from the same alphabet. Adding a character multiplies the possible combinations by the size of that alphabet.",
+      "Choose which groups are eligible. To guarantee one character from each group, select Include every selected group. Capitalize reserves the first position for an uppercase letter. Turn it off to mix uppercase and lowercase throughout.",
     length: 16,
     max: 74,
     pool: 62,
@@ -21,7 +22,7 @@ export const formats = [
     description:
       "Combine randomly selected words into a longer password that's easier to type.",
     details:
-      "Each word is drawn independently, so the same word can appear more than once. Capitalization and fixed separators change how a phrase looks. Only random choices add bits.",
+      "Each word is selected locally. You can prevent repeated words, change the separator and add random digits or symbols. A fixed separator and capitalization add no randomness.",
     length: 5,
     max: maxWords,
     pool: edition.count,
@@ -34,7 +35,7 @@ export const formats = [
     description:
       "Use digits for a device or service that requires a numeric code.",
     details:
-      "Each position can contain any digit, including zero at the start. A PIN fits number-only fields. Its small alphabet makes length and the service's attempt limits especially important.",
+      "Each position can contain any digit, including zero at the start. A numeric PIN has fewer possible combinations than a password of the same length using letters and digits.",
     length: 6,
     max: 64,
     pool: 10,
@@ -45,12 +46,12 @@ export const formats = [
     name: "Custom password",
     title: "Site-specific rules",
     description:
-      "Model an allowed alphabet when a service limits the characters it accepts.",
+      "Generate from your own list of characters and apply site-specific rules.",
     details:
-      "Enter the number of distinct eligible characters after all exclusions. This model assumes independent draws and permits repeats. Required groups or fixed positions need a different calculation.",
+      "Your lists are read as literal characters. Duplicate characters are removed after Unicode normalization. Exclusions take priority. The Other category includes symbols and letters without upper or lower case. Check which characters your service accepts.",
     length: 20,
-    max: 74,
-    pool: 32,
+    max: customMax,
+    pool: 62,
     unit: "characters",
   },
 ] as const;

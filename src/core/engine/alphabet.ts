@@ -1,4 +1,4 @@
-// Public alphabet definitions are shared with the planner. No generation here.
+// Public alphabet definitions are shared with the settings panel. No generation here.
 export const uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 export const standardSymbols = "!$%^&*@~#-_?";
 export const groups = [

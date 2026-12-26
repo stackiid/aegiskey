@@ -1,17 +1,31 @@
-import { useSyncExternalStore } from "react";
-function subscribe(notify: () => void) {
-  window.addEventListener("hashchange", notify);
-  return () => window.removeEventListener("hashchange", notify);
-}
-export function usePath() {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.location.hash.slice(1) || "/",
-  );
+import { useLayoutEffect, useState } from "react";
+
+const currentPath = () => window.location.hash.slice(1) || "/";
+
+export function useRoute() {
+  const [route, setRoute] = useState(() => ({ path: currentPath(), visit: 0 }));
+  useLayoutEffect(() => {
+    function navigate() {
+      // On a fast round trip both deferred hashchange events can see the
+      // original fragment. Capture each visit at popstate, and use its number
+      // as the private view's key even if React batches both changes.
+      const path = currentPath();
+      setRoute((previous) =>
+        previous.path === path ? previous : { path, visit: previous.visit + 1 },
+      );
+    }
+    window.addEventListener("popstate", navigate);
+    window.addEventListener("hashchange", navigate);
+    return () => {
+      window.removeEventListener("popstate", navigate);
+      window.removeEventListener("hashchange", navigate);
+    };
+  }, []);
+  return route;
 }
 export const pages = {
   "/": "Overview",
-  "/formats": "Format guide",
+  "/formats": "Generators",
   "/generator/character": "Character password",
   "/generator/passphrase": "Passphrase",
   "/generator/pin": "Numeric PIN",

@@ -33,6 +33,7 @@ test("mobile navigation, keyboard focus, history and masked storage failures", a
     });
   });
   await page.goto("./");
+  await page.locator("button.skip").waitFor({ state: "attached" });
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Skip to content" }),
@@ -48,7 +49,7 @@ test("mobile navigation, keyboard focus, history and masked storage failures", a
   await menu.click();
   await page
     .getByRole("navigation", { name: "Primary" })
-    .getByText("Format guide")
+    .getByText("Generators")
     .click();
   await expect(page.locator("main")).toBeFocused();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -77,7 +78,7 @@ test("calculator, native range, FAQ and modal work by keyboard", async ({
     page.getByText("Use a distinct password", { exact: false }),
   ).toBeVisible();
 });
-test("only preferences persist and planner interactions make no requests", async ({
+test("only preferences persist and changing settings make no requests", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
@@ -116,6 +117,8 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
       "/formats",
       "/generator/character",
       "/generator/passphrase",
+      "/generator/custom",
+      "/generator/pin",
       "/privacy-policy",
       "/strength-checker",
     ]) {

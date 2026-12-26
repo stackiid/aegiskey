@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 test("PIN core runs with native browser Web Crypto in a secure context", async ({
   page,
 }) => {
-  // Load only the isolated engine during this test. The public planner does not import it.
+  // Load only the isolated engine during this test. Exercise the module independently of its UI.
   await page.goto("http://127.0.0.1:4188/");
   const verified = await page.evaluate(async (modulePath) => {
     const { generatePin }: typeof import("../../src/core/engine/pin") =

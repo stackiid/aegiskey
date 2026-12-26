@@ -111,7 +111,7 @@ for (const failure of ["malformed", "unavailable", "undersized"] as const) {
   );
 }
 
-test("the production planner models 0, 1 and 20 words offline without retaining settings", async ({
+test("the production generator handles 0, 1 and 20 words offline without retaining settings", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 760 });
@@ -145,9 +145,9 @@ test("the production planner models 0, 1 and 20 words offline without retaining 
   await expect(
     page.getByRole("img", { name: /Format example, 20/ }),
   ).toBeVisible();
-  await page.getByRole("combobox", { name: "Wordlist" }).selectOption("custom");
-  await page.getByRole("spinbutton").fill("100000");
-  await expect(page.getByText("463.4")).toBeVisible();
+  await page.getByRole("button", { name: "Generate passphrase" }).click();
+  await expect(page.locator(".output-mask")).toHaveCount(1);
+  await expect(page.locator(".result-content small")).toContainText("20 words");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

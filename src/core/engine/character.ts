@@ -23,6 +23,19 @@ export interface CustomOptions extends Restrictions {
   allowed: string;
 }
 
+export const customMax = 128;
+export function customAlphabet(input: string) {
+  if (typeof input !== "string" || input.length > 1024)
+    throw new TypeError("Invalid character alphabet.");
+  const text = input.normalize("NFC");
+  if (
+    [...text].length > 512 ||
+    /[\p{C}\p{M}\p{Z}\p{Default_Ignorable_Code_Point}]/u.test(text)
+  )
+    throw new TypeError("Invalid character alphabet.");
+  return text;
+}
+
 function validateAlphabet(characters: string) {
   if (
     typeof characters !== "string" ||
@@ -32,13 +45,14 @@ function validateAlphabet(characters: string) {
     throw new TypeError("Invalid character alphabet.");
 }
 
-function validate(length: number, options: Restrictions) {
-  if (!Number.isInteger(length) || length < 1 || length > 74)
-    throw new RangeError("Character length must be from 1 to 74.");
+function validate(length: number, options: Restrictions, custom = false) {
+  const max = custom ? customMax : 74;
+  if (!Number.isInteger(length) || length < 1 || length > max)
+    throw new RangeError(`Character length must be from 1 to ${max}.`);
   if (!options || typeof options !== "object" || Array.isArray(options))
     throw new TypeError("Invalid character options.");
   const { excluded = "", excludeSimilar = false, required = [] } = options;
-  validateAlphabet(excluded);
+  if (!custom) validateAlphabet(excluded);
   if (typeof excludeSimilar !== "boolean")
     throw new TypeError("Exclusion must be a boolean.");
   if (
@@ -51,14 +65,18 @@ function validate(length: number, options: Restrictions) {
     if (!groups.some((group) => group.id === id))
       throw new RangeError("Unknown character group.");
   }
-  return { excluded, excludeSimilar, required };
+  return {
+    excluded: custom ? customAlphabet(excluded) : excluded,
+    excludeSimilar,
+    required,
+  };
 }
 
 /** Group membership is disjoint, including punctuation outside the standard set. */
-function category(c: string): Group {
-  if (c >= "a" && c <= "z") return "lowercase";
-  if (c >= "A" && c <= "Z") return "uppercase";
-  if (c >= "0" && c <= "9") return "digits";
+export function category(c: string): Group {
+  if (/\p{Ll}/u.test(c)) return "lowercase";
+  if (/\p{Lu}/u.test(c)) return "uppercase";
+  if (/\p{Nd}/u.test(c)) return "digits";
   return "symbols";
 }
 
@@ -78,7 +96,7 @@ function minEntropy(length: number, size: number, required: string[][]) {
   return bits;
 }
 
-function draw(
+function plan(
   length: number,
   pool: string[],
   required: readonly Group[],
@@ -102,6 +120,16 @@ function draw(
   if (minEntropyBits <= 0)
     throw new RangeError("At least two possible output choices are required.");
 
+  return { pool, prefix, requiredPools, slots, minEntropyBits };
+}
+
+function draw({
+  pool,
+  prefix,
+  requiredPools,
+  slots,
+  minEntropyBits,
+}: ReturnType<typeof plan>) {
   const first = prefix ? selectOne(prefix) : "";
   const chars = requiredPools.map((group) => selectOne(group));
   while (chars.length < slots) chars.push(selectOne(pool));
@@ -111,10 +139,7 @@ function draw(
 
 /** Capitalize draws an uppercase initial and allows only lowercase letters
  * in the rest of the string, alongside any enabled digits or symbols. */
-export function generateCharacter(
-  length: number,
-  options: CharacterOptions = {},
-) {
+export function planCharacter(length: number, options: CharacterOptions = {}) {
   const { excluded, excludeSimilar, required } = validate(length, options);
   const {
     mode = "capitalize",
@@ -143,16 +168,29 @@ export function generateCharacter(
   const eligible = (s: string) =>
     filterAlphabet(s, excludeSimilar, excluded, allowed);
   const prefix = mode === "capitalize" ? eligible(uppercaseLetters) : undefined;
-  return draw(length, eligible(characters), required, prefix);
+  return plan(length, eligible(characters), required, prefix);
 }
 
-export function generateCustom(length: number, options: CustomOptions) {
-  const { excluded, excludeSimilar, required } = validate(length, options);
-  const { allowed } = options;
-  validateAlphabet(allowed);
-  return draw(
+export function planCustom(length: number, options: CustomOptions) {
+  const { excluded, excludeSimilar, required } = validate(
+    length,
+    options,
+    true,
+  );
+  const allowed = customAlphabet(options.allowed);
+  return plan(
     length,
     filterAlphabet(allowed, excludeSimilar, excluded),
     required,
   );
+}
+
+export function generateCharacter(
+  length: number,
+  options: CharacterOptions = {},
+) {
+  return draw(planCharacter(length, options));
+}
+export function generateCustom(length: number, options: CustomOptions) {
+  return draw(planCustom(length, options));
 }

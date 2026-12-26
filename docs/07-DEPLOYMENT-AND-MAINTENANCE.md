@@ -6,9 +6,9 @@ This checkpoint is a local, static build. No remote repository, Pages site, cust
 
 Run npm ci followed by npm run dev for development. For a production rehearsal run npm run build and npm run preview. To inspect the packaged build without Node dependencies, serve dist with python -m http.server 4173 --directory dist and open http://localhost:4173/. Use **release/AegisKey-Preview.html** to open the single-file preview directly. Run `npm run preview:export` after changing source to regenerate both builds.
 
-Serve the full dist folder, including the hashed strength worker module and notices. The production policy requires script loading from the application origin and permits blob workers. Confirm that server headers allow the worker while preserving the prohibition on connections and form submission. Verify the checker after a fresh load and after Clear. The hosted route needs the static module before it can work offline.
+Serve the full dist folder, including the hashed strength worker module and notices. The production policy requires script loading from the application origin and permits blob and same-origin workers. Confirm that server headers allow the worker while preserving the document's prohibition on connections and form submission. The separate vocabulary worker needs the fixed provider URL only for explicit online refresh. Verify local fallback when blocked. Verify the checker after a fresh load and after Clear. The hosted route needs the static module before it can work offline.
 
-Vite uses relative asset paths. A project site can serve the same dist under a repository prefix. A link such as /project/#/generator/pin fetches /project/ before the browser renders the PIN planner. Test root, direct fragments, back/forward navigation, assets and invalid fragments at the real destination before release. Do not invent a canonical URL for an unknown host.
+Vite uses relative asset paths. A project site can serve the same dist under a repository prefix. A link such as /project/#/generator/pin fetches /project/ before the browser renders the PIN generator. Test root, direct fragments, back/forward navigation, assets and invalid fragments at the real destination before release. Do not invent a canonical URL for an unknown host.
 
 ## Release workflow
 

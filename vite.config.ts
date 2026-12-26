@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 const policy = [
   "default-src 'none'",
   "script-src 'self'",
-  "worker-src blob:",
+  "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self'",
   "font-src 'self'",

@@ -6,7 +6,7 @@ The foundation gate exercises a production build with a local static server moun
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | Vitest                               | Entropy arithmetic, invalid values, storage allowlist and blocked storage                                      |
 | React Testing Library and user-event | Empty pools, correction of invalid inputs and stale-result removal                                             |
-| Security regression checks           | Forbidden sinks, local entry assets, memory-only settings and network inactivity during planner use            |
+| Security regression checks           | Forbidden sinks, local entry assets, memory-only settings and network inactivity during local generation       |
 | Playwright                           | Navigation, back and refresh, keyboard focus and dialog dismissal, validation, preferences and viewport widths |
 | axe-core                             | WCAG A and AA automated rules on each registered route and the 404 page in light and dark themes               |
 
@@ -22,7 +22,7 @@ The character tests use deterministic byte sources for boundary cases and native
 
 ## Animation and character regressions
 
-**tests/e2e/motion.spec.ts** checks actual CSS events, rapid keyboard changes, the final dial position, dialog and route focus, history, mobile navigation and theme changes. It exercises reduced motion at load and while the dial is moving. It also checks that the exclusion switch and group counts reset when the user returns to a planner.
+**tests/e2e/motion.spec.ts** checks actual CSS events, rapid keyboard changes, the final dial position, dialog and route focus, history, mobile navigation and theme changes. It exercises reduced motion at load and while the dial is moving. It also checks that the exclusion switch and group counts reset when the user returns to a generator. It verifies that the theme icon rotates while text and backgrounds switch together to preserve contrast.
 
 **tests/unit/character.test.ts** covers the limits of both generators, filtered pools, capitalization, literal punctuation, exact group constraints, secure-source failures and probability estimates. One deterministic test enumerates the 18 possible draw and shuffle paths for a three-position example. The 12 distinct outputs have different frequencies. The most frequent output probability provides an independent check of the min-entropy calculation.
 
@@ -31,13 +31,19 @@ The character tests use deterministic byte sources for boundary cases and native
 - **passphrase.test.ts** checks invalid counts and values, drawing with replacement, case changes, separators, end and gap additions, output lengths, entropy and secure-source failures.
 - **wordlist.test.ts** checks the pinned local data, request privacy, byte and count bounds, UTF-8, JSON, eligibility, duplicate handling and worker cleanup.
 - **refresh.test.ts** covers invalid, canceled and failed requests, concurrent refreshes, the seventh-use boundary, expiry, timeout, backoff and recovery with a controlled clock.
-- **wordlist.spec.ts** uses browser Web Crypto and a real worker with intercepted HTTP responses. The tests check valid 100,000-entry input, offline fallback, malformed data, undersized batches and the production planner at 320px. No generated value is returned to the test runner.
-- The production preview uses no external vocabulary connection. Keep release verification of the actual provider separate from routine automated tests.
+- **wordlist.spec.ts** uses browser Web Crypto and a real worker with intercepted HTTP responses. The tests check valid 100,000-entry input, offline fallback, malformed data, undersized batches and the passphrase controls at 320px. No generated value is returned to the test runner.
+- The standalone preview uses no external vocabulary connection. Keep release verification of the actual provider separate from routine automated tests.
 
 ## Strength checks
 
 - **tests/unit/strength.test.ts** exercises both sides of every band, monotonicity, invalid numbers, character classes, word and keyboard matches, dates, repetition, empty and oversized entries, Unicode and generic failures.
 - **tests/integration/strength.test.tsx** uses a controlled worker and clock to test composition, debounce, replacement, stale replies, timeout, retry, clear, unmount and worker failures.
 - **tests/e2e/strength.spec.ts** uses the built client and real worker for offline checks, six levels, color distinctions, motion, masking, navigation, Clear, print and privacy checks. It also simulates worker startup failure. Synthetic entries are constructed inside the browser. Test assertions return aggregate information. Traces, video and screenshots are disabled for that suite.
-- For the single-file preview, open the local file offline. Check the built-in planner, then select Strength checker. Verify all six levels with synthetic samples, edit and clear, and check for unexpected browser requests or errors. Use the empty state for visual inspection captures.
+- For the single-file preview, open the local file offline. Generate each of the four formats, then select Strength checker. Verify all six levels with synthetic samples, edit and clear, and check for unexpected browser requests or errors. Use the empty state for visual inspection captures.
 - The first-view script, CSS and font remain inside their budgets. The separate checker module is about 854 kB gzip, dominated by the dictionaries. Vite's 500 kB chunk warning applies to this intentional lazy import. The HTML preview includes the same data up front. Recheck first-use cost on low-memory devices before release.
+
+## Generator integration
+
+**tests/integration/generation.test.tsx** verifies atomic batch failure, editing rules, canceling a pending request, clipboard race handling, Unicode sets, PIN limits, offline word generation and failure without secure randomness. **tests/e2e/generators.spec.ts** drives the production UI, including the quick generator, all four routes, 20-result batches, required groups, custom lengths, repeat constraints and maximum-size passphrases. The suite checks print suppression, storage, requests, copy denial, explicit plaintext confirmation, cancellation and fallback. The download test uses deterministic synthetic digits and deletes the temporary file.
+
+The routing regression changes tools and immediately goes Back. A second regression changes routes twice in one browser task while the checker is revealed. Neither is allowed to restore private content. Browser tests intercept provider requests and do not require a live external service.

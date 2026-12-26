@@ -1,22 +1,23 @@
 # Product requirements
 
-AegisKey helps people choose and eventually generate credentials privately. The current interface includes a format planner and a preview of the local strength checker. It lets an account holder compare formats, a developer model an alphabet restriction, and a privacy-conscious user see what their browser stores. The planner accepts numbers and fixed options. It never needs a real password.
+The application generates credentials in the browser. Users can select a format, set site-specific rules and create one local result or a batch. The overview also offers a simple random password. The separate strength checker takes a sample entered directly by the user.
 
 ## Delivered acceptance cases
 
 | User story                      | Observable result                                                                                                                                                            |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Compare formats for a site      | Four linked models and a comparison table explain the intended use and length unit.                                                                                          |
-| Explore character length        | The home instrument recalculates theoretical entropy immediately. Its information dialog explains every assumption.                                                          |
-| Model site restrictions         | Character groups contribute 26, 26, 10 and 12 distinct choices. The custom model accepts an explicit alphabet size.                                                          |
-| Exclude lookalikes              | A switch removes I, l, 1, O, 0 and o from eligible groups. Text counts accompany the color segments.                                                                         |
-| Reduce animation                | Changes to the device motion preference take effect while preserving the current length and selection.                                                                       |
-| Explore memorable passwords     | Choose the offline model or a hypothetical list size. Case, separators, extra digits, symbols and their placement update a non-secret pattern and estimate.                  |
-| Check word and character counts | A single word has no gaps. The offline model shows the possible character range. Hypothetical pools do not assume word lengths.                                              |
-| Enter an invalid model          | Zero length, an empty pool or an invalid custom size remove the estimate and show a correction.                                                                              |
+| Get started immediately         | The quick generator creates a mixed-case alphanumeric password at the selected length.                                                                                       |
+| Generate character passwords    | Four groups, initial capitalization, optional mandatory groups, lookalike exclusion and literal exclusions feed the same calculation and generation rules.                   |
+| Generate passphrases            | Real word pools supply 1 to 20 words. Separators and random additions have separate controls. A generated phrase reports its actual total character count.                   |
+| Generate a PIN                  | Length, leading zeroes and repeat constraints survive generation, reveal, copy and export.                                                                                   |
+| Meet custom requirements        | Literal allowed characters replace the hypothetical pool size. Exclusions, lookalike filtering and mandatory groups are validated before sampling.                           |
+| Generate a batch                | Quantity accepts 1 to 20. Every result is independently generated. Matching results are possible. An error drops the entire batch.                                           |
+| Understand a disabled action    | Zero length, an unusable pool, contradictory choices or missing secure randomness block the action with a reason.                                                            |
+| Keep results private            | Output starts masked. Copy requires a deliberate action. A text download requires confirmation. Edits, Clear, tool changes and page exit discard results.                    |
+| Reduce motion                   | Device preferences suppress motion while retaining all actions and current values.                                                                                           |
 | Test a sample locally           | The field starts masked. Six labeled stages, character count, categories, patterns and suggestions update after editing. Entries above 256 UTF-16 units produce no estimate. |
 | Discard a check                 | Clear removes the entry and analysis, masks the replacement field and restores focus. Leaving the route also discards the check.                                             |
-| Use the app on a shared browser | Model settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.                                                                     |
+| Use the app on a shared browser | Generator settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.                                                                 |
 
 ## Four delivery phases
 
@@ -25,6 +26,6 @@ AegisKey helps people choose and eventually generate credentials privately. The 
 3. **Product integration.** Wire tested engines into pages, mask results, handle explicit copy and clear, and configure the user-initiated support form.
 4. **Release.** Complete independent reviews, package and host checks, CI/CD, accessibility and browser verification, operator/legal details, and verified deployment.
 
-The intended ranges are 0 to 74 for characters, 0 to 20 for words and 0 to 64 for PIN digits. Zero never creates a result. The application must degrade safely when browser APIs or storage are unavailable. A password vault, credential sync, tracking and server-side password generation are outside the product scope.
+The intended ranges are 0 to 74 for standard characters, 0 to 128 for custom characters, 0 to 20 for words and 0 to 64 for PIN digits. Zero never creates a result. The application must degrade safely when browser APIs or storage are unavailable. A password vault, credential sync, tracking and server-side password generation are outside the product scope.
 
-The working name is provisional. The owner must select the public repository, license, support recipient and operator details before release. The initial character planner uses mixed-case letters and digits. The separate character engine defaults to an uppercase initial followed by lowercase letters or digits. Any future generation interface must state the selected capitalization policy and display the matching estimate.
+The working name is provisional. The owner must select the public repository, license, support recipient and operator details before release. Public release requires independent review and deployment verification.

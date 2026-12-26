@@ -7,8 +7,8 @@
   :root {
     --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
     --settle: cubic-bezier(0.2, 0.9, 0.34, 1.18);
-    --colors:
-      background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    /* Switch text and its surface together to preserve contrast in both themes. */
+    --edge-transition: border-color 160ms ease;
   }
 
   body,
@@ -23,7 +23,7 @@
   .control-switch,
   .check input,
   .field input {
-    transition: var(--colors);
+    transition: var(--edge-transition);
   }
   .theme-icon {
     transition: transform 360ms var(--settle);
@@ -126,7 +126,7 @@
   .quiet-btn,
   .format-card {
     transition:
-      var(--colors),
+      var(--edge-transition),
       transform 180ms var(--ease-out);
   }
   :is(.action-link, .icon-btn, .quiet-btn, .format-card):active {

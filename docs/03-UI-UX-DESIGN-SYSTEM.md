@@ -1,6 +1,6 @@
 # Design system
 
-The overview leads with one action and a working instrument. Turning the range changes both the numerical estimate and the length indicator. The circular ticks represent position within the slider range. The numerical readout describes theoretical entropy. The diagram carries no unique information for a screen reader.
+The overview offers quick generation and a link to custom settings. Turning the range changes both the numerical estimate and the length indicator. The circular ticks represent position within the slider range. The numerical readout describes theoretical entropy. The diagram carries no unique information for a screen reader.
 
 | Token     | Light   | Dark    | Use                               |
 | --------- | ------- | ------- | --------------------------------- |
@@ -33,11 +33,13 @@ The dial follows slider changes in 190 ms. A change during the first sweep redir
 
 Page entry uses translation to keep text legible. Navigation, cards, switches, the theme button, dialog and FAQ use brief one-time responses. The motion rules in **src/styles/motion.css** apply only when the device allows animation. No operation waits for an animation to finish. The final drawing and text work without animation, including when the device preference changes mid-session.
 
-## Passphrase planner
+## Generator workspace
 
-The left panel controls word count, list size, case, separators and optional additions. The right panel uses the common length dial and shows separate contributions from words and random additions. Fixed formatting never increases the estimate. The colored word pattern uses constant examples and an accessible text description. Beyond six words it summarizes the middle positions to keep small screens readable. The dial and estimates still use the selected count.
+Four tabs switch routes. On wide displays, the settings and output appear side by side. A narrow layout places Generate near the top so a visitor can use the defaults immediately. A blocked action has a visible explanation. Changing a setting invalidates the result.
 
-Zero words and invalid sizes remove the pattern and estimates. With one word the separator is disabled and additions appear at the end. Moving back above one word restores the previous placement. The hypothetical model withholds the character range because a list size alone gives no information about word length.
+The result panel keeps the batch masked and announces non-sensitive feedback. Show renders the requested text, allowing long results to wrap. Hide removes that text from the rendered page. Clear restores focus to Generate. Leaving the page clears the batch. Hiding the tab masks it. Saving plain text requires confirmation. Print styles suppress the whole panel.
+
+The animated dial tracks length. Group counts and the colored bar describe the eligible alphabet. The passphrase example uses fixed placeholders to illustrate case, separator and random additions. The actual words appear only after generation and reveal. Long examples summarize middle positions. The word count is distinct from the generated character count.
 
 ## Strength checker
 

@@ -128,7 +128,7 @@ it("rejects contradictory, ambiguous or untyped options even without a network",
     null,
     [],
     false,
-    { separator: "" },
+    { separator: "---------" },
     { separator: "ab" },
     { separator: "a" },
     { separator: "\n" },
@@ -164,4 +164,37 @@ it("requires a word pool and accepts exactly spaces and printable ASCII punctuat
     if (valid) expect(planPhrase(2, { separator }).separator).toBe(separator);
     else expect(() => planPhrase(2, { separator })).toThrow(/punctuation/i);
   }
+});
+
+it("draws distinct words without retries, even with a repeated source index", () => {
+  const draw = deterministic(2, 1, 0, 0);
+  const out = generatePassphrase(pool, 4, { unique: true, separator: "::" });
+  expect(new Set(out.value.split("::")).size).toBe(4);
+  expect(out.entropyBits).toBeCloseTo(Math.log2(24));
+  expect(out.value.length).toBe(out.characterCount);
+  expect(draw).toHaveBeenCalledTimes(4);
+  expect(() => generatePassphrase(pool, 5, { unique: true })).toThrow(/pool/);
+});
+it("places one group of additions in one random gap and accounts for it once", () => {
+  for (let i = 0; i < 20; i++) {
+    const out = generatePassphrase(pool, 4, {
+      placement: "random",
+      digits: 3,
+      symbols: 4,
+      unique: true,
+    });
+    expect(/\d{3}[!$%^&*@~#_?-]{4}-[A-Z]/.test(out.value)).toBe(true);
+    expect(out.entropyBits).toBeCloseTo(Math.log2(24 * 1000 * 12 ** 4));
+  }
+});
+it("withholds joined-word entropy and rejects invalid counts before drawing", () => {
+  const out = generatePassphrase(pool, 3, { separator: "" });
+  expect(out.entropyBits).toBeNull();
+  expect(/^[A-Za-z]+$/.test(out.value)).toBe(true);
+  const draw = deterministic();
+  for (const n of [NaN, 1.5, -1, 5, Infinity]) {
+    expect(() => generatePassphrase(pool, 2, { digits: n })).toThrow();
+    expect(() => generatePassphrase(pool, 2, { symbols: n })).toThrow();
+  }
+  expect(draw).not.toHaveBeenCalled();
 });

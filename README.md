@@ -1,22 +1,33 @@
 # AegisKey
 
-A local-first password toolkit in development. This checkpoint includes a local strength checker and an educational planner for character passwords, passphrases, numeric PINs and custom alphabets. Adjust length and eligible choices to see how the theoretical search space changes. The interface deliberately keeps real credentials out of these models.
+AegisKey 0.5.0 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
 
 ## Open the preview
 
 Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy keeps the production restriction on network connections.
+
+## Generate a result
+
+On the overview, adjust **Password length** and click **Generate password** to draw from 62 letters and digits. For more choices, open **Generators** and choose a tool. The four tabs let you switch directly between tools. Each page has a live estimate and a separate result panel.
+
+| Tool               | Set the rules                                                                            | What the engine does                                                                                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Character password | 1 to 74 characters, letter groups, digits, symbols, exclusions and required groups       | By default it draws a capital first, then lowercase letters or digits. Turn off **Capitalize first letter** for mixed case. **Include every selected group** guarantees coverage.                      |
+| Passphrase         | 1 to 20 words, case, separator, repeated words, extra digits and symbols                 | Draws from 7,772 built-in words by default. Choose up to four digits and four symbols per addition, at the end, in one random gap or in every gap. The result reports words and characters separately. |
+| Numeric PIN        | 1 to 64 digits, optional bans on adjacent repeats or an all-identical result             | Keeps leading zeroes. Generate at least two digits when banning all-identical results.                                                                                                                 |
+| Custom password    | 1 to 128 positions, literal allowed and excluded characters, presets and required groups | Normalizes and deduplicates the alphabet before drawing. Exclusions take priority. A pattern such as `[a-z]` supplies five literal characters.                                                         |
+
+Select **Quantity** from 1 to 20 and click **Generate**. **Show** reveals the current output. **Copy** works while masked. **Generate again** replaces the previous batch. Editing a rule or switching tools clears prior output. At zero length or with incompatible settings, the action stays disabled and explains why.
+
+**Clear** removes the app's current results. It cannot undo a clipboard write or delete a downloaded file. **Save .txt** offers a separate confirmation because the file is readable plain text. Keep results private.
+
+The standalone HTML contains everything needed for all four tools. The served build also offers an optional **Refresh online when generating** wordlist. This makes a fixed request to Random Word API for vocabulary only. The service can observe network metadata. The app validates the response, selects words locally, refreshes after seven results and falls back to the built-in list on failure. No generator sends results or settings to the provider.
 
 ## Try the strength checker
 
 Open **Strength checker** in the navigation. On a phone, open the menu first. Enter a made-up sample and try repeating a short group of letters. Compare the estimate with a longer set of unrelated words. **Show** reveals the entry. **Clear** discards the entry and report, hides the field contents again and returns focus to it. Use samples throughout this development preview.
 
 The six levels describe estimated guessability. The checker can miss patterns in other languages and cannot detect reuse or an account breach. It never reports an exact crack time or a measured entropy for human input. Both the app and the single-file preview run the estimator on your device. The hosted build loads its static dictionary bundle when the checker opens.
-
-## Try the animated planner
-
-Choose **Passphrase**. Five words from the offline list model 64.6 bits. Select **Digit** and **Symbol** to model 71.5 bits with both additions at the end. Set **Placement** to **Between every pair of words** and compare the new estimate of 92.2 bits. Changing case or the separator keeps the estimate unchanged. The colored example illustrates positions and never contains a generated secret.
-
-Move the password length slider on the overview, then choose **Character password**. Toggle **Exclude similar characters** to see the available choices drop from 62 to 56. Add **Symbols** to bring the total to 68. At 16 positions, the estimate moves from 95.3 to 92.9 to 97.4 bits. Every number updates immediately. The dial, option controls, menu, theme and dialogs follow the device's reduced-motion preference.
 
 ## Open the included build
 
@@ -60,7 +71,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 - **src/app** handles routes, titles, focus and theme changes.
 - **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, strength checker and 404.
 - **src/core** contains the shared alphabet and the independently tested sampling, PIN, character, custom and passphrase modules. **src/core/wordlist** contains the offline vocabulary and refresh service. **src/core/strength** holds the estimator adapter, worker and display thresholds.
-- **src/features** contains the checker session, planner model and preference API.
+- **src/features** contains the checker session, generator settings and preference API. **src/features/generators/ResultPanel.tsx** manages masking, batches, cancellation, copying, confirmed downloads and clearing.
 - **src/components** and **src/styles** contain shared presentation and native-control styling.
 - **public/notices** carries acknowledgements for the bundled local assets and code.
 - **tests** contains unit, integration, privacy and built-site browser tests.
@@ -71,7 +82,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 The project owner has not supplied a GitHub repository URL, license decision or Formspree recipient. The contact page explains current availability. No public deployment or production approval has taken place.
 
-Version 0.4.0 is a Phase 2 development checkpoint. The checker is available for testing. Generator engines remain separate from the planner. Independent engine review is still pending before broader integration. The preview blocks application connections and form submission.
+Version 0.5.0 is a generator integration checkpoint. Automated tests cover Chromium, including offline use. Independent security review, other browsers, live provider terms and deployed-origin tests are outstanding. Contact remains inactive and nothing has been published.
 
 ## Running the strength checks
 
@@ -87,11 +98,11 @@ See **docs/02-TECHNICAL-ARCHITECTURE.md** for the display bands and **docs/04-SE
 
 ## Running the passphrase checks
 
-The passphrase functions are source modules. Use the normal test commands above, or run these focused checks after a build. The browser tests intercept provider requests and check the engine separately from the public planner. They never need service credentials.
+The following focused checks exercise the real UI and individual engines. Browser tests use controlled vocabulary responses and require no provider credentials.
 
 ```sh
-npm test -- tests/unit/passphrase.test.ts tests/unit/wordlist.test.ts tests/unit/refresh.test.ts tests/integration/planner.test.tsx
-npm run test:e2e -- wordlist.spec.ts
+npm test -- tests/unit/passphrase.test.ts tests/unit/wordlist.test.ts tests/unit/refresh.test.ts tests/integration/planner.test.tsx tests/integration/generation.test.tsx
+npm run test:e2e -- wordlist.spec.ts generators.spec.ts
 ```
 
 **docs/02-TECHNICAL-ARCHITECTURE.md** describes the in-memory service and the offline-only path. See **docs/04-SECURITY-AND-THREAT-MODEL.md** for the probability model and trust boundaries. The filtered wordlist is committed as source data. Its attribution and license link are in **public/notices/wordlist.txt**.

@@ -1,3 +1,5 @@
+import { ResultPanel } from "../features/generators/ResultPanel";
+import { generateCharacter } from "../core/engine/character";
 import { useState } from "react";
 import { faSliders } from "@fortawesome/free-solid-svg-icons";
 import { searchBits } from "../features/formats";
@@ -13,7 +15,7 @@ export function Explorer() {
       <div className="explorer-heading">
         <div>
           <Icon icon={faSliders} />
-          <h2 id="explorer-title">Entropy explorer</h2>
+          <h2 id="explorer-title">Quick password</h2>
         </div>
         <InfoDialog title="How the explorer works">
           <p>
@@ -47,6 +49,19 @@ export function Explorer() {
         value={length}
         unit="characters"
         onChange={setLength}
+      />
+      <ResultPanel
+        compact
+        noun="password"
+        settings={length}
+        generate={() => ({
+          value: generateCharacter(length, {
+            mode: "mixed",
+            digits: true,
+            symbols: false,
+          }).value,
+          detail: `${length} ${length === 1 ? "character" : "characters"}`,
+        })}
       />
     </section>
   );

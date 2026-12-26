@@ -1,6 +1,6 @@
 # Security and threat model
 
-Current assets include checker input, derived results, application code, the integrity of calculations and two preferences. Later integration adds generated passwords, ephemeral wordlists and support messages. Trust boundaries separate the browser runtime, the hosting origin, dependency/build tooling, external vocabulary and the support processor.
+Current assets include generated results, checked samples, derived reports, word pools, application code, the integrity of calculations and two preferences. Support messages are outside this checkpoint. Trust boundaries separate the browser runtime, the hosting origin, dependency/build tooling, external vocabulary and the support processor.
 
 | Actor and path                                               | Asset                         | Likelihood / impact | Control and remaining exposure                                                                                              |
 | ------------------------------------------------------------ | ----------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -9,8 +9,8 @@ Current assets include checker input, derived results, application code, the int
 | Package publisher or compromised dependency                  | Build, client code            | Medium / high       | Exact versions, lockfile, audit and license notices. Advisories cannot detect all compromised releases.                     |
 | Malformed or hostile word provider                           | CPU, vocabulary, availability | Medium / high       | Bound the response, isolate JSON parsing, allow only known words, require a minimum count and fall back locally.            |
 | Network interception                                         | Application integrity         | Medium / high       | Require HTTPS in production and secure context for generation. A compromised origin remains trusted by the browser.         |
-| Clipboard reader or OS clipboard sync                        | Copied result                 | Medium / high       | Future copy must be explicit. A site cannot control clipboard history.                                                      |
-| Bystander, camera or screen capture                          | Visible secret                | Medium / high       | Mask checker input initially, support Clear and suppress print. Websites cannot prevent capture.                            |
+| Clipboard reader or OS clipboard sync                        | Copied result                 | Medium / high       | Copy requires an explicit action. A site cannot control clipboard history.                                                  |
+| Bystander, camera or screen capture                          | Visible secret                | Medium / high       | Mask results and checker input initially, support Clear and suppress print. Websites cannot prevent capture.                |
 | Malicious extension or compromised shared device             | DOM and memory                | Medium / high       | Minimize exposure and lifetime. A privileged observer may still read process or DOM data.                                   |
 | Accidental persistent settings, browser history or analytics | Secrets and metadata          | Medium / high       | Narrow storage API, route-only fragments, zero analytics and automated checks. Re-audit every new feature.                  |
 | Contact spam or secret included in a message                 | Operator inbox, user data     | Medium / medium     | Contact is inactive. Add constrained fields, explicit submit, provider anti-abuse settings and a warning before activation. |
@@ -20,13 +20,13 @@ Current assets include checker input, derived results, application code, the int
 
 Use Web Crypto in a secure context. For a bound N, reject samples in the incomplete upper interval before applying modulo N. Use uniform bounded draws for selection and Fisher-Yates indices. Never substitute a time-based or non-cryptographic source. When generation cannot proceed, return a non-sensitive failure.
 
-The planner computes L × log2(N) for independent, equiprobable draws with replacement. A model requires a positive length and at least two eligible choices. The passphrase planner defaults to the local edition and offers a separate hypothetical size. Required groups, repeated-digit restrictions, deterministic formatting and language patterns alter the distribution. Never copy the planner formula blindly into a constrained generator or a checker.
+The quick tool computes L × log2(N) for independent uniform choices with replacement. Each advanced tool uses its own distribution. Generation stops if there is only one possible result. The strength checker estimates a different property and receives no generated values automatically.
 
 Keep secrets in ephemeral state, outside telemetry, persisted data and URL construction. Clear a displayed secret and its derived result together. Immutable strings limit guarantees about erasure.
 
 ## Verification
 
-Source checks restrict persistence and dangerous rendering sinks. Browser tests monitor requests during planner interactions, allowed storage and route state. The engine tests cover bounded-integer rejection, impossible constraints, refresh concurrency and byte limits. Recheck requests, logs and application storage when wiring generators into the UI. All are development checks. The product has no certification or independent security assessment.
+Source checks restrict persistence and dangerous rendering sinks. Browser tests monitor requests during generator interactions, allowed storage and route state. The engine tests cover bounded-integer rejection, impossible constraints, refresh concurrency and byte limits. Recheck requests, logs and application storage after changes to generator UI or export behavior. All are development checks. The product has no certification or independent security assessment.
 
 References: [Web Crypto](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues), [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/b/4/final).
 
@@ -38,13 +38,13 @@ An unconstrained PIN of length L has 10^L possibilities. The first digit can be 
 
 ## Character and custom alphabets
 
-The isolated generators treat each input as a literal set. They reject whitespace, non-ASCII input, control characters and oversized lists. Each distinct eligible character has a single slot. An explicit exclusion wins over any permission. Empty pools, duplicate or unavailable required groups, insufficient positions and rules with only one possible output fail before the first draw. Error messages omit user data.
+The isolated generators treat each input as a literal set. The standard engine accepts visible ASCII. Custom alphabets use NFC and reject whitespace, control characters, combining marks left after normalization, default-ignorable code points and oversized lists. Each distinct eligible character has a single slot. An explicit exclusion wins over any permission. Empty pools, duplicate or unavailable required groups, insufficient positions and rules with only one possible output fail before the first draw. Error messages omit user data.
 
 Capitalize draws the first character from the filtered uppercase set. The remaining positions can use lowercase letters, digits and symbols as enabled. An uppercase requirement is then already satisfied. Only the remaining positions participate in shuffling. The mixed, lowercase, uppercase and no-letter policies use the full length for the selected pool.
 
 ### Probability model
 
-The engine reports **min-entropy** in bits, the negative base-two logarithm of the probability of the most likely string. Independent uniform draws give the familiar length times log2(pool size). The planner uses only this independent case.
+The engine reports **min-entropy** in bits, the negative base-two logarithm of the probability of the most likely string. Independent uniform draws give the familiar length times log2(pool size).
 
 For the remaining n slots, let N be the pool size and k the number of required, disjoint groups. First draw one character from each required group of size sᵢ, then fill the other n - k slots independently from N choices. Shuffle these n tagged draws with Fisher-Yates.
 
@@ -62,9 +62,15 @@ This calculation assumes unbiased independent selections, a uniform shuffle and 
 
 The client accepts HTTP 200 and JSON from one fixed endpoint. Both the declared and streamed response sizes must fit within 2 MiB, which allowed headroom above the observed 1,186,410-byte response. The worker decodes strict UTF-8 and checks for a nonempty array of up to 100,000 strings. A non-string invalidates the batch. Entries outside three to nine ASCII letters are discarded before lowercasing. Whitespace is never trimmed from provider words. Each approved entry sets one membership flag. Order, duplicates, case variants and unknown entries cannot weight draws. The worker returns only flags indexed by local vocabulary order.
 
-A remote membership set needs at least 2,048 eligible entries, a project floor of 11 bits per independent word. Smaller pools, missing worker support, transport errors, failed validation and timeouts select the local vocabulary. A provider can still choose a subset or observe refresh timing. Review both tradeoffs before activation. The generator fails closed when Web Crypto is unavailable. Provider availability never changes the randomness source.
+A remote membership set needs at least 2,048 eligible entries, a project floor of 11 bits per independent word. Smaller pools, missing worker support, transport errors, failed validation and timeouts select the local vocabulary. A provider can still choose a subset or observe refresh timing. The built-in list is the default. Review both tradeoffs again before public deployment. The generator fails closed when Web Crypto is unavailable. Provider availability never changes the randomness source.
 
-For W independent word selections with replacement from N eligible words, the word contribution is W × log2(N). Case is deterministic. The separator is one non-letter and non-digit, so word boundaries are recoverable. For each addition position there are 10 choices for an enabled digit and 12 for an enabled symbol. If both are chosen, the digit comes first. End placement adds one position. Between placement adds W - 1 positions, each immediately before a fixed separator. Thus both options together add log2(120) per position. Even a symbol equal to the separator is distinguishable by position. No entropy credit is assigned to fixed characters, API request size or provider ordering.
+For W independent word selections from N eligible words, the word contribution is W × log2(N). Without replacement, sum log2(N − i) for i from zero through W − 1. Case and separators are fixed. A group of d random digits and s random symbols contributes d × log2(10) + s × log2(12) bits. Placement adds one group at the end, one in a random gap, or W − 1 groups before the separators. The displayed bound ignores the random gap index. Without a separator the word boundaries can be ambiguous, so the app withholds the overall multiword estimate.
+
+## Generator integration review
+
+Review covered the sampler, validation plans, required-group draws, actual result lengths, cancellation, error handling, clipboard and download boundaries. Batch creation is all-or-nothing. Changing options invalidates outstanding work and its feedback. A rapid Back operation could bypass a deferred route change in the earlier implementation. Tracking each browser visit now tears down old sessions even when successive routes are batched. Regression tests cover both generators and the checker.
+
+Text export writes a plain file only after a warning and confirmation. The app revokes the temporary blob URL. A system clipboard, download, screen capture, extension or compromised device can keep copies outside the app. The generator never promises complete memory erasure. This implementation review and the automated tests do not replace an independent security assessment.
 
 ## Strength engine review, 12 December 2026
 

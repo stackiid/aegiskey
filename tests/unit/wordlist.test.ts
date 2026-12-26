@@ -163,12 +163,13 @@ it.each(["abort", "error", "message", "success"])(
         onmessage?: (event: { data: Uint8Array }) => void;
         onerror?: (event: { preventDefault: () => void }) => void;
         onmessageerror?: () => void;
-        postMessage(bytes: ArrayBuffer) {
+        postMessage(command: string) {
+          expect(command).toBe("refresh");
           if (outcome === "abort") controller.abort();
           if (outcome === "error") this.onerror?.({ preventDefault: vi.fn() });
           if (outcome === "message") this.onmessageerror?.();
           if (outcome === "success")
-            this.onmessage?.({ data: parseBatch(bytes) });
+            this.onmessage?.({ data: parseBatch(encode(words)) });
         }
       },
     );

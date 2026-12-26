@@ -7,16 +7,16 @@ export function Terms() {
     >
       <h2>Intended use</h2>
       <p>
-        The planner illustrates mathematical properties of random choices. Its
-        output estimates possibilities under the displayed assumptions. The
-        strength checker estimates guessability using common patterns. Neither
-        tool predicts account compromise or guarantees protection.
+        The generators create local results and estimate their randomness under
+        the displayed assumptions. The strength checker estimates guessability
+        using common patterns. These estimates cannot predict account compromise
+        or guarantee protection.
       </p>
       <h2>Your responsibilities</h2>
       <p>
         Check each service's password rules and handle your credentials
-        carefully. Keep existing passwords out of support messages and other
-        public channels.
+        carefully. Downloads contain plain text. Keep existing passwords out of
+        support messages and other public channels.
       </p>
       <h2>Availability and licensing</h2>
       <p>

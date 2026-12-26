@@ -4,41 +4,51 @@ The application is a static React client. Node 24 and npm install the pinned dep
 
 ## Module boundaries
 
-| Module         | Responsibility                                                                                 |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| src/app        | URL subscription, title and focus updates, route dispatch and system theme changes             |
-| src/pages      | Page content, settings, derived results and validation messages                                |
-| src/core       | Pure alphabet filtering, secure sampling, strength analysis and standalone generator functions |
-| src/features   | Format definitions, the entropy model, checker lifecycle and two preference operations         |
-| src/components | Shell, notice, navigation, instrument, labels, accessible dialog and range                     |
-| src/styles     | Palette, component CSS, motion preferences, breakpoints and print suppression                  |
-| tests          | Pure arithmetic, storage, component interactions, source policy and production browser checks  |
+| Module         | Responsibility                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| src/app        | URL subscription, title and focus updates, route dispatch and system theme changes            |
+| src/pages      | Page content, settings, derived results and validation messages                               |
+| src/core       | Pure alphabet filtering, secure sampling, strength analysis and generator functions           |
+| src/features   | Format definitions, the entropy model, generator sessions, checker lifecycle and preferences  |
+| src/components | Shell, notice, navigation, instrument, labels, accessible dialog and range                    |
+| src/styles     | Palette, component CSS, motion preferences, breakpoints and print suppression                 |
+| tests          | Pure arithmetic, storage, component interactions, source policy and production browser checks |
 
 The hash contains the route only. Browser back, forward and refresh reuse the same entry HTML. A relative asset base works under a repository prefix. Unknown fragments reach the custom 404 screen. An arbitrary server path is still controlled by the host. Canonical public URLs and crawler metadata depend on the deployment origin.
 
-The four format routes share one typed planner with mode-specific settings. Changing mode remounts the planner and drops its state. A browser reload retains only preferences. Output is computed from current controls, so invalidating an input removes stale results in the same render.
+Each fragment change gets a visit number. The router observes popstate and hashchange, deduplicating notifications for the same visit. The page key changes even when rapid navigation brings the visitor back to the starting route within one React update. This discards the old checker or generation session.
 
-## Engine and integration sequence
+## From the buttons to the engines
 
-The current build uses the passphrase formatting rules and local list metadata. It excludes the passphrase list contents, vocabulary network client, vocabulary worker and all generators from the public application. Standalone engine modules and the browser harness exercise both the local and remote paths. The current content policy stays closed to external connections.
+The earlier planner screens stopped after computing an estimate. The supplied Phase 3 example demonstrated how to validate options before sampling and show an ephemeral batch. This checkpoint adapts that workflow to the existing components and engines. The example's MIT notice is included in **public/notices/phase-3-reference.txt**.
+
+| User entry point               | Implementation                                                                          | Result                                                                              |
+| ------------------------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Quick password on the overview | **Explorer.tsx** calls `generateCharacter` in mixed mode                                | One value at the dial's length                                                      |
+| Character password             | **CharacterGenerator.tsx** resolves `planCharacter` and calls `generateCharacter`       | Optional initial, filtered groups, mandatory draws and shuffled remaining positions |
+| Custom password                | **CharacterGenerator.tsx** resolves `planCustom` and calls `generateCustom`             | A draw from the user's validated alphabet                                           |
+| Numeric PIN                    | **PinGenerator.tsx** calls `planPin` and `generatePin`                                  | A string preserving initial zeroes                                                  |
+| Passphrase                     | **PassphraseGenerator.tsx** calls `generatePassphrase` or the opt-in vocabulary service | A phrase with its actual word count, length and source information                  |
+
+**src/pages/GeneratorPage.tsx** selects the tool. **src/features/generators/ResultPanel.tsx** runs a user-initiated batch with an abort signal, publishes the batch only on success, masks by default and clears on changes. Secrets are never used as keys or put into status text. Source service state holds vocabulary and refresh counters only. Ready and pending results are discarded when changing modes. A failed clipboard operation reports a safe message.
 
 The strength engine is isolated from the generators and the vocabulary service. Contact submissions will go only to an owner-configured public Formspree endpoint after deliberate submission. No server or privileged credentials are needed.
 
 Modern Chromium, Firefox and Safari are intended targets. Native dialog, Web Crypto, CSS custom properties and modern JavaScript are prerequisites for their respective features. This checkpoint's browser evidence covers Chromium only.
 
-## First independent engine increment
+## Shared randomness
 
-The source under src/core now includes a secure bounded sampler, selection, copy-on-shuffle Fisher-Yates and the PIN engine. They depend only on the platform Web Crypto API and have no dependency on React, storage or networking. The public planner bundle does not import these modules. A separate browser test loads the engine on localhost and uses native Web Crypto to verify its output contract without recording the secret.
+The source under src/core now includes a secure bounded sampler, selection, copy-on-shuffle Fisher-Yates and the PIN engine. They depend only on the platform Web Crypto API and have no dependency on React, storage or networking. A separate browser test loads the engine on localhost and uses native Web Crypto to verify its output contract without recording the secret.
 
-## Character engine and planner
+## Character and custom engines
 
-The planner and the character engine use the same group definitions and literal set operations from **src/core/engine/alphabet.ts**. Only the engine imports the random sampler. The planner continues to model independent draws from selected groups, so checking a group makes it available without requiring its presence.
+The UI and engines use the same alphabet definitions and shared validation plans. Reading a plan consumes no randomness. The actions validate again before drawing.
 
-The isolated **src/core/engine/character.ts** exports two functions that return the value and its distribution's min-entropy. Both validate restrictions before requesting randomness. Their output is owned by the caller. Neither needs React, a network, storage or the clipboard.
+**src/core/engine/character.ts** exports two generation functions that return the value and its distribution's min-entropy. Both validate restrictions before requesting randomness. Their output is owned by the caller. Neither needs React, a network, storage or the clipboard.
 
 - `generateCharacter(length, options)` supports capitalize, mixed, lowercase, uppercase and no letters. Digits default on and symbols default off. An optional allowlist intersects the enabled groups.
 - `generateCustom(length, options)` takes a literal allowed alphabet. Its symbol category includes all eligible ASCII punctuation, even outside the standard 12 marks.
-- Either function accepts literal exclusions, removal of the six lookalikes and a list of required groups. Length is an integer from 1 to 74. Each alphabet input accepts up to 256 visible ASCII characters before deduplication.
+- Either function accepts literal exclusions, removal of the six lookalikes and a list of required groups. Standard generation accepts 1 to 74 positions with visible ASCII restrictions up to 256 characters. Custom generation accepts 1 to 128 positions and up to 512 normalized Unicode code points per list. Case and decimal digits use Unicode properties. Other allowed characters share the fourth group.
 
 ## Passphrase paths
 
@@ -46,7 +56,8 @@ The isolated **src/core/engine/character.ts** exports two functions that return 
 
 - For offline use, call `generatePassphrase(localPool, count, options)`. Import the pool from **src/core/wordlist/local.ts**. This path cannot initiate a vocabulary request.
 - For the refresh policy, call `passphrases.generate(count, options, signal)` on the shared instance from **src/core/wordlist/service.ts**. The result also identifies the local or remote source. Read `passphrases.status` for the state, remaining remote uses and retry delay. Construct a separate service only for isolated sessions or tests.
-- Options include `mode` (capitalize, lowercase or uppercase), `separator` (one space or ASCII punctuation mark), `digit`, `symbol` and `placement` (end or between). Defaults are capitalize, a hyphen, no additions and end placement. The validated snapshot remains stable during asynchronous work.
+- The defaults are an initial capital on each word, a hyphen separator, repeats allowed and no random additions. Optional nonrepetition uses a sparse partial Fisher-Yates selection. A separator may contain up to eight ASCII punctuation marks or spaces. Joining words without a separator suppresses the overall estimate for multiword phrases.
+- The HTML export is offline. The hosted version loads the local wordlist on entering the passphrase route. Choosing online refresh and pressing Generate loads the service. A dedicated same-origin worker receives only the constant refresh command, fetches one fixed URL and returns a membership mask. Aborting terminates that worker. Both documents keep their own connection and form restrictions. The hosted worker is separate from the local checker worker.
 
 The first valid service call requests a batch. While loading, callers share the same task. Canceling one caller releases only its wait. Canceling all waits aborts the transport and invalidates the job. Each resumed caller checks the current pool again before drawing. The draw and success count run synchronously. The seventh successful result releases the batch. The next call must refresh, including when more than seven requests arrived together. A policy can shorten the limit to 1 through 7 results.
 
@@ -58,7 +69,7 @@ The engine uses the [EFF Long Wordlist](https://www.eff.org/dice) by Joseph Bonn
 
 To reproduce it, download the [July 2016 source](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt) and run `node scripts/prepare-wordlist.mjs /path/to/eff_large_wordlist.txt`. The script checks the original SHA-256 before writing. Tests verify the filtered SHA-256 recorded in **edition.ts**, effective count and length bounds. A change in either digest requires a vocabulary review.
 
-The [Random Word API](https://random-word-api.herokuapp.com/home) is a third-party vocabulary provider. Its request count is a ceiling. The exact number of eligible entries is measured for each batch. A single 12 December 2026 development request produced HTTP 200, JSON, 100,000 entries and 1,186,410 bytes. The filtered intersection had 4,288 words. The server returned a wildcard CORS header. That observation does not establish a production quota, redistribution rights, service availability or permission for sustained traffic. Verify provider terms and origin behavior before enabling external connections in the product.
+The [Random Word API](https://random-word-api.herokuapp.com/home) is a third-party vocabulary provider. Its request count is a ceiling. The exact number of eligible entries is measured for each batch. A single 12 December 2026 development request produced HTTP 200, JSON, 100,000 entries and 1,186,410 bytes. The filtered intersection had 4,288 words. The server returned a wildcard CORS header. That observation does not establish a production quota, redistribution rights, service availability or permission for sustained traffic. Verify provider terms and origin behavior before public release.
 
 ## Local strength analysis
 
@@ -77,4 +88,4 @@ Zero represents an unavailable or pending reading. The adapter rejects nonfinite
 
 **src/features/checker.ts** loads the worker module when the route opens. It reads the uncontrolled input after a 200 ms pause and waits for text composition to end. It terminates unfinished work when the entry changes and rejects stale replies by worker identity and request number. An eight-second deadline applies after the debounce. Worker errors and timeouts produce a generic failure with retry, never a fallback grade.
 
-The production site contains a lazy, same-origin JavaScript module with the worker code and dictionaries. Opening the standalone file requires no server. **scripts/standalone.mjs** uses Vite's single-chunk output for that version, hashes the entry and embeds the typeface, icon, styles and notices. Both builds allow a local blob worker while blocking connections and form submissions. The worker receives plain text temporarily and returns only the request number, level, character count and closed sets of category and pattern labels.
+The production site contains a lazy, same-origin JavaScript module with the worker code and dictionaries. Opening the standalone file requires no server. **scripts/standalone.mjs** uses Vite's single-chunk output for that version, hashes the entry and embeds the typeface, icon, styles and notices. Both documents allow the local blob worker and block application connections and form submissions. The served build also allows a same-origin vocabulary worker. The worker receives plain text temporarily and returns only the request number, level, character count and closed sets of category and pattern labels.

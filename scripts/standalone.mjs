@@ -20,6 +20,7 @@ const icon = await embed("favicon.svg", "image/svg+xml");
 // The site loads the dedicated estimator only on its route. Bundle that
 // import into the hashed script for file:// use, without a second request.
 const single = await build({
+  mode: "standalone",
   build: {
     write: false,
     rolldownOptions: { output: { codeSplitting: false } },

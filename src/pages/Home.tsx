@@ -49,10 +49,12 @@ export function Home() {
             <em>Private by design.</em>
           </h1>
           <p className="lede">
-            Explore four password formats and see how each choice changes the
-            search space, right in your browser.
+            Generate passwords, passphrases and PINs right in your browser.
+            Choose a format or make a quick password here.
           </p>
-          <ActionLink to="/formats">Explore formats</ActionLink>
+          <ActionLink to="/generator/character">
+            Customize a password
+          </ActionLink>
         </div>
         <Explorer />
       </section>
@@ -73,7 +75,7 @@ export function Home() {
         </div>
       </div>
       <section className="shell home-section">
-        <h2>Choose a password format</h2>
+        <h2>Choose a generator</h2>
         <p className="section-desc">
           Start with the rules your account or device accepts.
         </p>
@@ -85,9 +87,9 @@ export function Home() {
             <p className="overline">SECURITY GUIDE</p>
             <h2>What makes a password hard to guess?</h2>
             <p>
-              Random choices and human choices behave differently. The format
-              planner counts possibilities. A strength checker looks for
-              shortcuts a guesser might take.
+              Random choices and human choices behave differently. The generator
+              estimates the randomness in your settings. A strength checker
+              looks for shortcuts a guesser might take.
             </p>
             <a className="text-link" href="#/strength-checker">
               Try the strength checker <Icon icon={faArrowRight} />
@@ -105,7 +107,7 @@ export function Home() {
               ],
               [
                 "What does AegisKey save?",
-                "Planner settings and strength checks stay in memory. The browser can remember your theme and whether you acknowledged the privacy notice.",
+                "Generator results and strength checks stay in memory. Saving a file or copying a result is up to you. The browser can remember your theme and whether you acknowledged the privacy notice.",
               ],
               [
                 "Can a website prevent screenshots?",
@@ -123,7 +125,7 @@ export function Home() {
       <div className="shell bottom-cta">
         <div>
           <h2>Find a format that fits.</h2>
-          <p>Compare the four models side by side.</p>
+          <p>Compare the four generators side by side.</p>
         </div>
         <ActionLink to="/formats">Compare formats</ActionLink>
       </div>

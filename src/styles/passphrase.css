@@ -89,7 +89,7 @@
     animation: add-part 180ms var(--ease-out);
   }
   .phrase-planner select {
-    transition: var(--colors);
+    transition: var(--edge-transition);
   }
 }
 @keyframes add-part {

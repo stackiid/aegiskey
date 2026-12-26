@@ -1,10 +1,13 @@
+import { download } from "./download";
 import { parseBatch } from "./validation";
 
-self.onmessage = (event: MessageEvent<ArrayBuffer>) => {
+// Receives a constant instruction only. Terminating the worker cancels the job.
+self.onmessage = async (event: MessageEvent<unknown>) => {
+  if (event.data !== "refresh") return;
   try {
-    self.postMessage(parseBatch(event.data));
+    const bytes = await download(new AbortController().signal);
+    self.postMessage(parseBatch(bytes));
   } catch {
-    // Never forward parser diagnostics, which may contain provider input.
     self.postMessage(null);
   }
 };

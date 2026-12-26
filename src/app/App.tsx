@@ -1,12 +1,12 @@
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import type { ReactElement } from "react";
 import { useTheme } from "./useTheme";
-import { usePath, titleFor } from "./router";
+import { useRoute, titleFor } from "./router";
 import { Header, Footer, PrivacyNotice } from "../components/Layout";
 import { formats } from "../features/formats";
 import { Home } from "../pages/Home";
 import { Formats } from "../pages/Formats";
-import { FormatPlanner } from "../pages/FormatPlanner";
+import { GeneratorPage } from "../pages/GeneratorPage";
 import { About } from "../pages/About";
 import { Security } from "../pages/Security";
 import { Privacy } from "../pages/Privacy";
@@ -27,18 +27,18 @@ const staticPages = new Map<string, ReactElement>(
   }),
 );
 export function App() {
-  const path = usePath();
+  const { path, visit } = useRoute();
   const { theme, toggle } = useTheme();
   const main = useRef<HTMLElement>(null);
-  const last = useRef(path);
+  const last = useRef(visit);
   useEffect(() => {
     document.title = `${titleFor(path)} | AegisKey`;
-    if (last.current !== path) {
+    if (last.current !== visit) {
       main.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-      last.current = path;
+      last.current = visit;
     }
-  }, [path]);
+  }, [path, visit]);
   const format = formats.find((f) => `/generator/${f.id}` === path);
   const page = staticPages.get(path) ?? <NotFound />;
   return (
@@ -46,10 +46,12 @@ export function App() {
       <button className="skip" onClick={() => main.current?.focus()}>
         Skip to content
       </button>
-      <Header key={path} path={path} theme={theme} toggle={toggle} />
+      <Header key={visit} path={path} theme={theme} toggle={toggle} />
       <PrivacyNotice />
       <main id="main" ref={main} tabIndex={-1}>
-        {format ? <FormatPlanner key={format.id} format={format} /> : page}
+        <Fragment key={visit}>
+          {format ? <GeneratorPage format={format} /> : page}
+        </Fragment>
       </main>
       <Footer />
     </>

@@ -187,7 +187,7 @@ test("rapid replacement, deleting, page exit, and navigating back discard earlie
   );
   await expectBlank(page);
   await enter(page, 17);
-  await page.getByRole("link", { name: "Format guide", exact: true }).click();
+  await page.getByRole("link", { name: "Generators", exact: true }).click();
   await expect(field(page)).toHaveCount(0);
   await page.goBack();
   await expectBlank(page);
@@ -281,4 +281,22 @@ test("worker startup failure gives no score and retry recovers", async ({
     "aria-valuenow",
     "6",
   );
+});
+
+test("a same-task round trip cannot restore the previous checker session", async ({
+  page,
+}) => {
+  await page.goto(path);
+  await enter(page, 17);
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "6",
+  );
+  await page.getByRole("button", { name: "Show password" }).click();
+  await page.evaluate(() => {
+    location.hash = "#/generator/custom";
+    location.hash = "#/strength-checker";
+  });
+  await expect(page.getByRole("status")).toHaveText("No estimate yet");
+  await expectBlank(page);
 });

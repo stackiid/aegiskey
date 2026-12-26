@@ -4,14 +4,13 @@ export function Formats() {
   return (
     <div className="shell page">
       <p className="overline">PASSWORD TOOLKIT</p>
-      <h1>Format guide</h1>
+      <h1>Generators</h1>
       <p className="page-intro">
-        Select a format to adjust its length and explore the number of possible
-        choices.
+        Choose a generator, set your rules and make a new result on your device.
       </p>
       <FormatCards />
       <section className="read-section">
-        <h2>Compare the models</h2>
+        <h2>Compare the generators</h2>
         <table>
           <thead>
             <tr>

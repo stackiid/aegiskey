@@ -1,5 +1,28 @@
 # Development record
 
+## 0.5.0 | 12 December 2026
+
+### Four working generators
+
+The 0.4.0 pages calculated estimates without calling their generation functions. This checkpoint connects all four tools and a quick generator on the overview. It uses the supplied Phase 3 archive as a reference for the path from validation to drawing to masked output. The app retains its visual design, local wordlist, Web Crypto sampler and separate strength checker.
+
+- **src/core/engine/** updates alphabet, character, passphrase, phraseRules and pin. Settings resolve before sampling. Custom rules support up to 128 Unicode code points per result. Passphrases can avoid duplicate words and support up to four digits and four symbols per addition. A joined multiword phrase has no overall entropy estimate.
+- **src/core/wordlist/** updates client, download, edition and validate.worker. A same-origin worker performs the optional vocabulary download and validation in the served build. Its only input message is a fixed command. The portable HTML always uses the approved local list.
+- **src/features/generators/** adds CharacterGenerator, PinGenerator, PassphraseGenerator and ResultPanel. The batch limit is 20. Results remain masked until requested. Copy and confirmed plaintext downloads are explicit. Generation failure never publishes a partial batch.
+- **src/pages/GeneratorPage.tsx** replaces FormatPlanner and PassphrasePlanner. Updated Home, Formats, About, Privacy, Security and Terms, **src/features/formats.ts**, the Explorer, Layout and ModelReading components, and site and generator styles. The custom list and real word source replace the numeric hypothetical inputs.
+- **src/app/App.tsx** and **router.ts** remount private views on every route visit. This fixes a reproduced case where rapid Back navigation could leave an earlier result visible.
+- **src/main.tsx** and **src/app/useTheme.ts** apply the saved or system theme before rendering. The motion, passphrase and generator styles switch text and backgrounds together to preserve contrast. The theme icon still rotates when motion is enabled.
+- Updated **index.html**, **vite.config.ts**, **scripts/standalone.mjs**, **package.json**, **package-lock.json**, **public/notices/**, **README.md**, the seven numbered specifications and this record. The reference MIT notice is retained. No runtime package was added.
+- Extended the character, passphrase and wordlist unit suites, planner and generation integration suites, and engine, foundation, generators, motion, strength and wordlist browser suites.
+
+### Verification and limitations
+
+Ran `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:coverage`, `npm run audit -- --fetch-retries=1 --fetch-timeout=12000`, `npm run preview:export` and `CHROMIUM_PATH=/tmp/chromium npm run test:e2e`. The build step runs inside the exporter. All 132 unit and integration tests and 49 Chromium tests passed. Vitest V8 line coverage reached 82.13% before browser tests. The dependency audit reported zero known vulnerabilities. The navigation and focus regressions also passed three consecutive runs.
+
+The standalone HTML was opened directly in offline Chromium. The quick generator, four tools and checker worked without HTTP requests. Widths from 320px through 1440px were checked. The hosted browser tests used intercepted provider responses for success, refresh, cancellation, malformed data and local fallback. These tests do not verify a public origin or provider availability. The checker dictionary bundle still triggers the known Vite size warning. An explicit .txt download is unencrypted.
+
+This is a development checkpoint. No public deployment or independent security approval is claimed. Next, verify the standalone and hosted generator flows on Firefox and WebKit, including clipboard permission denial and text export. Complete independent review and provider checks before public release.
+
 ## 0.4.0 | 12 December 2026
 
 ### Offline strength checker

@@ -1,4 +1,4 @@
-// Import only metadata in the educational planner. The source list is engine-only.
+// The overview needs only metadata. Load the full list on the passphrase route.
 export const edition = Object.freeze({
   id: "eff-long-en-v1",
   count: 7772,

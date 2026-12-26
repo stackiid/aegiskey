@@ -19,9 +19,15 @@ async function watchMotion(
     document.addEventListener("animationstart", (e) =>
       events.push(e.animationName),
     );
-    document.addEventListener("transitionrun", (e) =>
-      events.push(e.propertyName),
-    );
+    document.addEventListener("transitionrun", (e) => {
+      events.push(e.propertyName);
+      if (
+        e.target instanceof Element &&
+        e.target.matches(".theme-icon") &&
+        e.propertyName === "transform"
+      )
+        events.push("theme-rotation");
+    });
   });
   await page.goto("./");
   await page.locator(".dial").waitFor();
@@ -74,24 +80,42 @@ test("theme, dialog, mobile menu and page transitions leave focus and history in
   await page.keyboard.press("Escape");
   await expect(info).toBeFocused();
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await expect.poll(() => readEvents(page)).toContain("background-color");
+  await expect.poll(() => readEvents(page)).toContain("theme-rotation");
+  const surfaces = page.locator("body, .format-card, .format-card h3");
+  const crossfades = await surfaces.evaluateAll((nodes) =>
+    nodes
+      .filter(
+        (node) =>
+          getComputedStyle(node).transitionDuration !== "0s" &&
+          getComputedStyle(node)
+            .transitionProperty.split(", ")
+            .some((property) =>
+              ["background-color", "color", "all"].includes(property),
+            ),
+      )
+      .map((node) => node.tagName),
+  );
+  expect(crossfades).toEqual([]);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect.poll(() => readEvents(page)).toContain("menu-enter");
   await page
     .getByRole("navigation", { name: "Primary" })
-    .getByText("Format guide")
+    .getByText("Generators")
     .click();
   await expect(page.getByRole("main")).toBeFocused();
   await expect.poll(() => readEvents(page)).toContain("page-enter");
   await page
     .getByRole("link", { name: "Character password", exact: true })
     .click();
+  await page
+    .getByRole("checkbox", { name: "Capitalize first letter" })
+    .uncheck();
   await page.getByRole("switch").click();
   await expect(page.getByText(/56 choices per position/)).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Format guide",
+    "Generators",
   );
   await expect(page.getByRole("main")).toBeFocused();
 });
@@ -109,6 +133,9 @@ test("reduced motion skips animations and transitions, including the backdrop", 
   await card.hover();
   await expect(card).toHaveCSS("transform", "none");
   await card.click();
+  await page
+    .getByRole("checkbox", { name: "Capitalize first letter" })
+    .uncheck();
   await page.getByRole("switch").click();
   await page.getByRole("slider").press("Home");
   await expect(page.getByRole("status")).toHaveText(/greater than zero/);
@@ -151,6 +178,9 @@ test("group proportions follow exclusions and reset on navigation without persis
 }) => {
   await watchMotion(page, "no-preference");
   await page.locator(".card-character").click();
+  await page
+    .getByRole("checkbox", { name: "Capitalize first letter" })
+    .uncheck();
   const toggle = page.getByRole("switch");
   await toggle.focus();
   await toggle.press("Space");
@@ -166,5 +196,7 @@ test("group proportions follow exclusions and reset on navigation without persis
   await page.goBack();
   await page.locator(".card-character").click();
   await expect(toggle).not.toBeChecked();
-  await expect(page.getByText(/62 choices per position/)).toBeVisible();
+  await expect(
+    page.getByText(/26 uppercase choices first, then 36 choices per position/),
+  ).toBeVisible();
 });

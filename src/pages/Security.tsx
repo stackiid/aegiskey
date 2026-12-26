@@ -3,22 +3,35 @@ export function Security() {
   return (
     <Article
       title="Security methodology"
-      intro="The planner counts possibilities. The checker estimates how predictable an entry looks."
+      intro="The generators use local randomness. The checker estimates how predictable an entry looks."
     >
       <h2>Counting independent choices</h2>
       <p>
         For L independently selected positions, each with N equally likely
-        choices, the possible outputs number N<sup>L</sup>. The planner reports
-        L × log<sub>2</sub>(N) bits. A fixed separator contributes zero
-        additional choices. Required groups, unequal weights and restrictions on
-        repetition need different models.
+        choices, the possible outputs number N<sup>L</sup>. This gives L × log
+        <sub>2</sub>(N) bits. A fixed separator contributes zero additional
+        choices. Required groups, unequal weights and restrictions on repetition
+        need different models.
       </p>
       <h2>Random generation</h2>
       <p>
-        The planned generator will require a secure context and Web Crypto. An
-        unbiased bounded sampler must reject out-of-range samples before mapping
-        into an alphabet. Generation will stop if secure randomness is
-        unavailable.
+        All four generators require a secure context and Web Crypto. The sampler
+        rejects values outside an evenly divisible range before selecting an
+        index. If secure randomness is unavailable, generation stops.
+      </p>
+      <p>
+        A required character group reserves a draw. We shuffle the remaining
+        positions after reserving any capital initial. For constrained passwords
+        the display uses min-entropy, which depends on the most likely output.
+        PIN estimates account for the selected repeat rules.
+      </p>
+      <p>
+        The passphrase generator uses the built-in list by default. With repeats
+        disabled each draw has one fewer choice. Estimates ignore the position
+        of random additions and are withheld for joined words with ambiguous
+        boundaries. An optional online refresh in the hosted version filters the
+        provider's vocabulary against the approved list. All final selections
+        happen locally.
       </p>
       <h2>How the checker works</h2>
       <p>

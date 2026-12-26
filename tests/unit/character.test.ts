@@ -31,7 +31,9 @@ it.each([0, -1, 1.5, NaN, Infinity, 75])(
   (length) => {
     const fill = fakeSource();
     expect(() => generateCharacter(length)).toThrow(/length/i);
-    expect(() => generateCustom(length, { allowed: "aB" })).toThrow(/length/i);
+    expect(() =>
+      generateCustom(length === 75 ? 129 : length, { allowed: "aB" }),
+    ).toThrow(/length/i);
     expect(fill).not.toHaveBeenCalled();
   },
 );
@@ -208,9 +210,9 @@ it("rejects empty, deterministic, oversized and invalid input without echoing it
     "a b",
     "ab\n",
     "ab\u0000",
-    "aé",
+    "a\u200b",
     "a\u200Db",
-    "ab".repeat(129),
+    "ab".repeat(257),
   ]) {
     expect(() => generateCustom(5, { allowed })).toThrow(
       /alphabet|choice|pool/i,
@@ -266,4 +268,21 @@ it("matches exhaustive output frequencies for two required groups and a free slo
   }
   expect(counts.size).toBe(12);
   expect(measured).toBeCloseTo(-Math.log2(Math.max(...counts.values()) / 18));
+});
+
+it("uses normalized Unicode code points for custom sets up to 128 positions", () => {
+  const options = {
+    allowed: "a\u0301áЖ५♞",
+    required: ["lowercase", "uppercase", "digits", "symbols"] as const,
+  };
+  const out = generateCustom(128, options);
+  expect(
+    [...out.value].length === 128 &&
+      [...out.value].every((c) => "áЖ५♞".includes(c)) &&
+      [..."áЖ५♞"].every((c) => out.value.includes(c)),
+  ).toBe(true);
+  expect(() => generateCustom(5, { allowed: "a\uFE0Fb" })).toThrow(/alphabet/);
+  expect(() => generateCustom(5, { ...options, excluded: "a\u0301" })).toThrow(
+    /required/,
+  );
 });

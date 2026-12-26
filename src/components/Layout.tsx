@@ -12,7 +12,7 @@ import type { Theme } from "../features/preferences";
 import { acknowledge, acknowledged } from "../features/preferences";
 const nav = [
   ["/", "Overview"],
-  ["/formats", "Format guide"],
+  ["/formats", "Generators"],
   ["/strength-checker", "Strength checker"],
   ["/security", "Security"],
 ];
@@ -127,8 +127,8 @@ export function PrivacyNotice() {
         <div>
           <strong>Your privacy here</strong>
           <p>
-            The planner and checker run in your browser. Only your theme and
-            this acknowledgement can be saved. No analytics run.{" "}
+            The generators and checker run in your browser. This browser can
+            remember your theme and this notice. No analytics run.{" "}
             <a href="#/privacy-policy">Privacy details</a>
           </p>
         </div>
