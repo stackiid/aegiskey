@@ -14,9 +14,9 @@ The application is a static React client. Node 24 and npm install the pinned dep
 | src/styles     | Palette, component CSS, motion preferences, breakpoints and print suppression                 |
 | tests          | Pure arithmetic, storage, component interactions, source policy and production browser checks |
 
-The hash contains the route only. Browser back, forward and refresh reuse the same entry HTML. A relative asset base works under a repository prefix. Unknown fragments reach the custom 404 screen. An arbitrary server path is still controlled by the host. Canonical public URLs and crawler metadata depend on the deployment origin.
+**src/app/pages.ts** defines every public route, title and description. **scripts/pages.mjs** emits one directory entry per route after Vite builds the assets. GitHub supplies the HTTPS origin and repository path for canonical URLs, social cards and the sitemap. Hosted navigation uses real links and the History API. Directory entry pages survive direct visits and reloads. Legacy hash links, development mode and the single-file export use the same router. Unknown fragments render the client error screen. GitHub Pages serves **dist/404.html** for unknown paths.
 
-Each fragment change gets a visit number. The router observes popstate and hashchange, deduplicating notifications for the same visit. The page key changes even when rapid navigation brings the visitor back to the starting route within one React update. This discards the old checker or generation session.
+Each route change gets a visit number. The router observes popstate and hashchange, deduplicating notifications for the same visit. The page key changes even when rapid navigation brings the visitor back to the starting route within one React update. This discards the old checker or generation session.
 
 ## From the buttons to the engines
 

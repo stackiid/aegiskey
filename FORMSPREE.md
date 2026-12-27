@@ -1,4 +1,4 @@
-# AegisKey 5.1 | Connect the contact form
+# AegisKey 5.2 | Connect the contact form
 
 The one URL to edit is in **src/pages/Contact.tsx**. Open that file and search for `action="https://formspree.io/f/YOUR_FORM_ID"`.
 
@@ -16,11 +16,11 @@ The supplied form begins with this action.
 
 Replace only the quoted URL in **Contact.tsx**. For example, if the form ID were `abcd1234`, the edited line would read
 
-```tsx
-action = "https://formspree.io/f/abcd1234";
+```text
+action="https://formspree.io/f/abcd1234"
 ```
 
-The ID above illustrates the format. Use your own endpoint. Keep the double quotes and the action as the first attribute. The build reads this line to restrict outgoing page requests to the exact configured destination. Leave all other files unchanged, including the placeholder check in the validator. Avoid a project-wide find and replace.
+The ID above illustrates the format. Use your own endpoint. Keep the double quotes and the action as the first attribute. The build reads this line to allow contact delivery only to the exact configured destination. Optional analytics use a separate permission. Leave all other files unchanged, including the placeholder check in the validator. Avoid a project-wide find and replace.
 
 ## 2. Check the hosted form
 
@@ -47,9 +47,9 @@ Configure validation and spam filtering in Formspree. The browser checks improve
 
 ## 3. Publish with GitHub Pages
 
-1. Keep **package.json**, **src**, **public** and **.github/workflows/pages.yml** at the repository root. If you extracted the ZIP, use the contents of its AegisKey folder. Include the dotfiles. The workflow builds its own copy of **dist**.
+1. In the **project** repository, keep **package.json**, **src**, **public** and **.github/workflows/pages.yml** at the repository root. If you extracted the ZIP, use the contents of its AegisKey folder. Include the dotfiles. The workflow builds its own copy of **dist**.
 2. Commit the updated form action and push to your default branch. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the publishing source.
 3. Open **Actions → Verify and publish AegisKey → Run workflow**. Choose the default branch and run it. Pull requests and pushes to main run checks only. The manual run publishes only after verification succeeds.
-4. Open the URL from the publish job. Visit **Contact** and submit a harmless test message to your own form. Verify the dashboard and inbox. Never include credentials.
+4. Check **Settings → Pages → Enforce HTTPS** and open the URL from the publish job. Visit **Contact** and submit a harmless test message to your own form. Verify the dashboard and inbox. Never include credentials.
 
 For an existing deployment, rerun the workflow after each change. See [GitHub Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and **docs/07-DEPLOYMENT-AND-MAINTENANCE.md** for the release checklist.

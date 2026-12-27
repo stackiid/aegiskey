@@ -1,3 +1,5 @@
+import "../styles/strength.css";
+import { hrefFor } from "../app/links";
 import { useNotify } from "../components/Notifications";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -312,7 +314,7 @@ export function Strength() {
           The six levels run from Very Weak to Very Strong. The checker
           estimates how many guesses a pattern might take. It can miss words
           outside English and cannot tell whether a password has been leaked or
-          reused. <a href="#/security">How the checker works</a>
+          reused. <a href={hrefFor("/security")}>How the checker works</a>
         </p>
       </section>
     </div>

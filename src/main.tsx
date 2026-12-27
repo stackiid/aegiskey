@@ -7,8 +7,9 @@ import "./styles/site.css";
 document.documentElement.dataset.theme = initialTheme();
 const root = document.getElementById("root");
 if (!root) throw new Error("Application root is missing.");
-createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+if (!document.documentElement.hidden)
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );

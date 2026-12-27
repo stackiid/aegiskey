@@ -1,16 +1,18 @@
 # AegisKey
 
-AegisKey 5.1 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
+AegisKey 5.2 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
+
+Start with [LAUNCH-CHECKLIST.md](./LAUNCH-CHECKLIST.md) for the release results, GitHub Pages path, privacy settings, deployment and remaining owner decisions.
 
 ## Open the preview
 
-Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy keeps the production restriction on network connections.
+Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy blocks network connections from the app.
 
 ## Contact and GitHub Pages
 
 Open [FORMSPREE.md](./FORMSPREE.md) for the exact form action, configuration steps and publishing checklist. Replace the public URL in **src/pages/Contact.tsx**. The unconfigured copy supports draft review and copying. The separate offline HTML never submits a form.
 
-The workflow in **.github/workflows/pages.yml** verifies pull requests, pushes to main and manual runs. To publish, enable GitHub Actions in Pages settings and run **Verify and publish AegisKey** manually on the default branch. Only **dist** is deployed. Use the contents of the AegisKey directory as your repository root, including the dotfiles.
+The workflow in **.github/workflows/pages.yml** verifies pull requests, pushes to main and manual runs. To publish, enable GitHub Actions in Pages settings and run **Verify and publish AegisKey** manually on the default branch. Only **dist** is deployed. Use the contents of the AegisKey directory as the root of the **project** repository, including the dotfiles. GitHub provides the account name at build time. The workflow assembles the public address as `https://<owner>.github.io/project/`.
 
 ## Generate a result
 
@@ -37,24 +39,24 @@ The six levels describe estimated guessability. The checker can miss patterns in
 
 ## Open the included build
 
-Extract the archive. From inside the AegisKey directory:
+Extract the archive and run this command inside the AegisKey directory.
 
 ```sh
-python -m http.server 4173 --bind 127.0.0.1 --directory dist
+node tests/serve-build.mjs
 ```
 
-Open http://127.0.0.1:4173/. On Windows, use `py` if that is your Python launcher. The built site includes its font and icons and can be served without installing npm packages.
+With Node 24 running, open [the local project site](http://127.0.0.1:4187/project/). Stop this server before running the browser or speed tests. The built site includes its font and icons and can be served without installing npm packages.
 
 ## Develop
 
-Use Node 24 and npm 11. From the project directory:
+Use Node 24 and npm 11. Run the following commands in the project directory.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Use the local URL printed by Vite. The app uses hash routes with a relative base for GitHub Pages project paths. No account, service credentials or environment variables are needed for this build.
+Use the local URL printed by Vite. Development and single-file builds use hash links. The static site emits 12 page directories with clean paths and still accepts older hash links. The local build needs no environment variables. GitHub supplies `SITE_URL` for absolute metadata and the sitemap. Analytics stay disabled unless the optional public repository variable `AEGIS_ANALYTICS` is set to `plausible` and the visitor opts in.
 
 ## Verify
 
@@ -65,12 +67,15 @@ npm run format:check
 npm test
 npm run test:coverage
 npm run audit
-npm run build
+npm run preview:export
+npm run check:release
+npm run check:secrets
 npx playwright install chromium
 npm run test:e2e
+npm run check:speed
 ```
 
-For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downloading a Playwright-managed browser. The E2E harness mounts dist under /aegiskey/ on loopback. Run the build before the browser tests.
+For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downloading a Playwright-managed browser. The E2E harness mounts dist under /project/ on loopback. Run the build before the browser tests.
 
 ## Source map
 
@@ -86,7 +91,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 ## Release status
 
-Version 5.1 uses package version 5.1.0. It includes a Pages workflow and a tested contact flow. The owner supplies the public Formspree action, recipient, repository and release decisions. Review site ownership, data retention and licensing before publishing. No external deployment, live provider receipt or independent security review has been performed.
+Version 5.2 uses package version 5.2.0. It includes a Pages workflow and a tested contact flow. The owner supplies the public Formspree action, confirmed recipient and release decisions. Review site ownership, data retention and licensing before publishing. No external deployment, live provider receipt or independent security review has been performed.
 
 ## Running the strength checks
 

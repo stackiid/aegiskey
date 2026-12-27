@@ -29,7 +29,7 @@ The application follows the system theme until the visitor chooses a theme. Chan
 
 The select button keeps focus while the menu appears above or below it. Arrows, Home, End, Page Up, Page Down and typing move the highlight. Enter, Space and Tab accept the highlighted option. Escape and outside clicks dismiss without committing. A check identifies the current choice. Scroll tracks and thumbs use separate colors on result panels. System-managed overlay scrollbars can follow device settings.
 
-The footer groups generator, resource and support links. Back to top focuses the brand. The article index keeps section headings below the fixed header. Shared notifications accept predefined keys only, include a close button, and pause their timer on keyboard focus. Text and backgrounds switch immediately on theme changes to preserve contrast.
+The footer groups generator, resource and support links. Back to top focuses the brand. The article index keeps section headings below the fixed header. Shared notifications accept predefined keys only, include a close button, and pause their timer on keyboard focus. The theme starts from the permitted saved choice or system setting before styles load. A 760 ms feathered diagonal reveal brings in the new theme. Browsers without view transitions animate surface colors for 460 ms. Reduced motion skips both effects. A new interaction can finish the reveal immediately. The home page uses a single filled Generate password button with text links for customization and comparison.
 
 ## Motion
 

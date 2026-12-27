@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import { formats } from "../features/formats";
 import { FormatCards } from "./Home";
 export function Formats() {
@@ -23,7 +24,7 @@ export function Formats() {
             {formats.map((f) => (
               <tr key={f.id}>
                 <th scope="row">
-                  <a href={`#/generator/${f.id}`}>{f.name}</a>
+                  <a href={hrefFor(`/generator/${f.id}`)}>{f.name}</a>
                 </th>
                 <td>{f.title}</td>
                 <td>{f.unit}</td>

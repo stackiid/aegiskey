@@ -35,7 +35,12 @@ test("the fixed header, same-route footer links and back to top work without los
   const paths = await page
     .locator("footer a")
     .evaluateAll((nodes) =>
-      nodes.map((el) => el.getAttribute("href")?.slice(1)),
+      nodes.map(
+        (el) =>
+          new URL((el as HTMLAnchorElement).href).pathname
+            .replace(/^\/project/, "")
+            .replace(/\/$/, "") || "/",
+      ),
     );
   expect(new Set(paths)).toEqual(new Set(Object.keys(pages)));
   await page.locator("footer").getByText("Numeric PINs").click();
@@ -50,7 +55,7 @@ test("custom selections use arrows, Escape, type-ahead, Tab and pointer dismissa
 }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("./#/generator/passphrase");
-  await page.getByRole("button", { name: "Got it" }).click();
+  await page.getByRole("button", { name: "Remember theme" }).click();
   await expect(page.locator("select")).toHaveCount(0);
   const quantity = page.getByRole("combobox", {
     name: "Number of passphrases",
@@ -230,4 +235,22 @@ test("keyboard guide links move the heading below the header and stay on the sam
   await expect(h).toBeInViewport();
   expect((await h.boundingBox())!.y).toBeGreaterThan(76);
   await expect(page).toHaveURL(/#\/privacy-policy$/);
+});
+
+test("the spam trap blocks a filled submission before it reaches the provider", async ({
+  page,
+}) => {
+  let posted = 0;
+  await page.route("https://formspree.io/**", (route) => {
+    posted++;
+    return route.abort();
+  });
+  await setup(page, true);
+  await fill(page);
+  await page.locator('input[name="_gotcha"]').evaluate((el) => {
+    (el as HTMLInputElement).value = "automated";
+  });
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/couldn’t accept these details/)).toBeVisible();
+  expect(posted).toBe(0);
 });

@@ -1,1 +1,2 @@
 src/core/wordlist/fallback.txt text eol=lf
+scripts/boot.js text eol=lf

@@ -17,9 +17,9 @@ The application generates credentials in the browser. Users can select a format,
 | Reduce motion                   | Device preferences suppress motion while retaining all actions and current values.                                                                                           |
 | Test a sample locally           | The field starts masked. Six labeled stages, character count, categories, patterns and suggestions update after editing. Entries above 256 UTF-16 units produce no estimate. |
 | Discard a check                 | Clear removes the entry and analysis, masks the replacement field and restores focus. Leaving the route also discards the check.                                             |
-| Use the app on a shared browser | Generator settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.                                                                 |
+| Use the app on a shared browser | Generator settings reset on page exit. Only privacy choices and a permitted theme persist.                                                                                   |
 
-## Interface and support in 5.1
+## Interface and support
 
 The fixed header remains reachable while scrolling. The footer links to all twelve routes. Guide navigation moves focus without rewriting the address. A common combobox handles quantities, passphrase rules and the contact topic. Notifications use fixed text and never include user inputs or generated values.
 
@@ -32,6 +32,6 @@ Contact validates name, email, category, subject and message. Reply consent is o
 3. **Product integration.** Wire tested engines into pages, mask results, handle explicit copy and clear, and configure the user-initiated support form.
 4. **Release.** Complete independent reviews, package and host checks, CI/CD, accessibility and browser verification, operator/legal details, and verified deployment.
 
-The intended ranges are 0 to 74 for standard characters, 0 to 128 for custom characters, 0 to 20 for words and 0 to 64 for PIN digits. Zero never creates a result. The application must degrade safely when browser APIs or storage are unavailable. A password vault, credential sync, tracking and server-side password generation are outside the product scope.
+The intended ranges are 0 to 74 for standard characters, 0 to 128 for custom characters, 0 to 20 for words and 0 to 64 for PIN digits. Zero never creates a result. The application must degrade safely when browser APIs or storage are unavailable. A password vault, credential sync, cross-site tracking and server-side password generation are outside the product scope.
 
-The working name is provisional. The owner must select the public repository, license, support recipient and operator details before release. Public release requires independent review and deployment verification.
+The working name is provisional. The Pages target is the repository named **project**. Confirm the license, support recipient and operator details before release. Public release requires independent review and deployment verification.

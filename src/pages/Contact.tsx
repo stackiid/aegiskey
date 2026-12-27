@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import "../styles/support.css";
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -64,7 +65,7 @@ function SupportLinks() {
           [faLock, "/privacy-policy", "How we handle your data"],
         ] as const
       ).map(([icon, href, text]) => (
-        <a key={href} href={"#" + href}>
+        <a key={href} href={hrefFor(href)}>
           <Icon icon={icon} />
           {text}
           <Icon icon={faArrowRight} />
@@ -385,7 +386,7 @@ export function Contact() {
                       ? "Formspree processes your details when you send this message. "
                       : "Drafts clear when you leave. "}
                     <a
-                      href="#/privacy-policy"
+                      href={hrefFor("/privacy-policy")}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

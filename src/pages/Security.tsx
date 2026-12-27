@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import { Article } from "../components/Article";
 export function Security() {
   return (
@@ -35,11 +36,11 @@ export function Security() {
       </p>
       <h2>How the checker works</h2>
       <p>
-        The <a href="#/strength-checker">strength checker</a> uses zxcvbn-ts
-        with common and English dictionaries. It looks for shortcuts such as
-        familiar words, dates and repetition. AegisKey maps the estimated number
-        of guesses to six levels. The character types are descriptive and earn
-        no points by themselves.
+        The <a href={hrefFor("/strength-checker")}>strength checker</a> uses
+        zxcvbn-ts with common and English dictionaries. It looks for shortcuts
+        such as familiar words, dates and repetition. AegisKey maps the
+        estimated number of guesses to six levels. The character types are
+        descriptive and earn no points by themselves.
       </p>
       <p>
         A high estimate can miss personal details, unfamiliar languages and
@@ -68,7 +69,7 @@ export function Security() {
         </a>{" "}
         and{" "}
         <a
-          href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+          href="https://pages.nist.gov/800-63-4/sp800-63b.html"
           rel="noreferrer"
         >
           NIST SP 800-63B-4

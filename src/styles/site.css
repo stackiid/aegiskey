@@ -3,7 +3,6 @@
 @import "./controls.css";
 @import "./motion.css";
 @import "./passphrase.css";
-@import "./strength.css";
 @import "./generators.css";
 @import "./choices.css";
 @import "./polish.css";
@@ -21,8 +20,8 @@
   --card: #fff;
   --soft: #eef2eb;
   --ink: #172c23;
-  --muted: #4e6257;
-  --line: #d7dfd4;
+  --muted: #445b4e;
+  --line: #cfdacd;
   --brand: #275b42;
   --accent: #bceca6;
   --hover: #e4efdf;
@@ -38,7 +37,7 @@
   --card: #192a23;
   --soft: #20332a;
   --ink: #edf6eb;
-  --muted: #b4c7b9;
+  --muted: #c1d4c7;
   --line: #405448;
   --brand: #abe2ac;
   --accent: #bbeba5;

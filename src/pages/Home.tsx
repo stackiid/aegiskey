@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import {
   faArrowRight,
   faFingerprint,
@@ -9,7 +10,6 @@ import {
   faMicrochip,
 } from "@fortawesome/free-solid-svg-icons";
 import { Icon } from "../components/Icon";
-import { ActionLink } from "../components/Layout";
 import { Explorer } from "../components/Explorer";
 import { formats } from "../features/formats";
 const symbols = [faFingerprint, faLayerGroup, faGrip, faSliders] as const;
@@ -18,7 +18,7 @@ export function FormatCards() {
     <div className="format-cards">
       {formats.map((f, i) => (
         <a
-          href={`#/generator/${f.id}`}
+          href={hrefFor(`/generator/${f.id}`)}
           key={f.id}
           className={`format-card card-${f.id}`}
         >
@@ -49,12 +49,15 @@ export function Home() {
             <em>Private by design.</em>
           </h1>
           <p className="lede">
-            Generate passwords, passphrases and PINs right in your browser.
-            Choose a format or make a quick password here.
+            Generate passwords, passphrases and PINs in your browser. Your
+            results stay on this device.
           </p>
-          <ActionLink to="/generator/character">
-            Customize a password
-          </ActionLink>
+          <a
+            className="text-link hero-settings"
+            href={hrefFor("/generator/character")}
+          >
+            Customize password settings <Icon icon={faArrowRight} />
+          </a>
         </div>
         <Explorer />
       </section>
@@ -70,7 +73,7 @@ export function Home() {
           </span>
           <span>
             <Icon icon={faShieldHalved} />
-            No analytics
+            No tracking cookies
           </span>
         </div>
       </div>
@@ -91,7 +94,7 @@ export function Home() {
               estimates the randomness in your settings. A strength checker
               looks for shortcuts a guesser might take.
             </p>
-            <a className="text-link" href="#/strength-checker">
+            <a className="text-link" href={hrefFor("/strength-checker")}>
               Try the strength checker <Icon icon={faArrowRight} />
             </a>
           </div>
@@ -107,7 +110,7 @@ export function Home() {
               ],
               [
                 "What does AegisKey save?",
-                "Generator results and strength checks stay in memory. Saving a file or copying a result is up to you. The browser can remember your theme and whether you acknowledged the privacy notice.",
+                "Generator results and strength checks stay in memory. Saving a file or copying a result is up to you. The browser can remember your privacy choices and, if you allow it, your theme.",
               ],
               [
                 "Can a website prevent screenshots?",
@@ -127,7 +130,9 @@ export function Home() {
           <h2>Find a format that fits.</h2>
           <p>Compare the four generators side by side.</p>
         </div>
-        <ActionLink to="/formats">Compare formats</ActionLink>
+        <a className="text-link" href={hrefFor("/formats")}>
+          Compare formats <Icon icon={faArrowRight} />
+        </a>
       </div>
     </>
   );

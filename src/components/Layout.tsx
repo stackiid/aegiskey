@@ -1,3 +1,4 @@
+import { hrefFor, brandIcon } from "../app/links";
 import { useEffect, useRef, useState } from "react";
 import {
   faBars,
@@ -5,14 +6,13 @@ import {
   faSun,
   faMoon,
   faArrowRight,
-  faShieldHalved,
   faArrowUp,
   faHeadset,
   faLock,
 } from "@fortawesome/free-solid-svg-icons";
 import { Icon } from "./Icon";
 import type { Theme } from "../features/preferences";
-import { acknowledge, acknowledged } from "../features/preferences";
+
 const year = new Date().getFullYear();
 const nav = [
   ["/", "Overview"],
@@ -20,11 +20,11 @@ const nav = [
   ["/strength-checker", "Strength checker"],
   ["/security", "Security"],
   ["/contact", "Contact"],
-];
+] as const;
 export function Brand() {
   return (
-    <a className="brand" href="#/" aria-label="AegisKey home">
-      <img src="./favicon.svg" width="36" height="36" alt="" />
+    <a className="brand" href={hrefFor("/")} aria-label="AegisKey home">
+      <img src={brandIcon} width="36" height="36" alt="" />
       <span>
         Aegis<span>Key</span>
       </span>
@@ -105,7 +105,7 @@ export function Header({
           {nav.map(([url, label]) => (
             <a
               key={url}
-              href={`#${url}`}
+              href={hrefFor(url)}
               aria-current={
                 path === url
                   ? "page"
@@ -177,11 +177,11 @@ const footerSections = [
     [
       ["/contact", "Contact support"],
       ["/privacy-policy", "Privacy policy"],
-      ["/terms", "Terms of use"],
+      ["/terms", "Terms and conditions"],
     ],
   ],
 ] as const;
-export function Footer() {
+export function Footer({ manage }: { manage: () => void }) {
   const toTop = () => {
     document
       .querySelector<HTMLAnchorElement>("header .brand")
@@ -202,7 +202,7 @@ export function Footer() {
             <p>
               Generate passwords and check their strength right in your browser.
             </p>
-            <a className="support-link" href="#/contact">
+            <a className="support-link" href={hrefFor("/contact")}>
               <Icon icon={faHeadset} />
               Get help
               <Icon icon={faArrowRight} />
@@ -212,19 +212,24 @@ export function Footer() {
             <nav key={title} aria-label={title + " links"}>
               <h2>{title}</h2>
               {items.map(([href, label]) => (
-                <a key={href} href={"#" + href}>
+                <a key={href} href={hrefFor(href)}>
                   {label}
                 </a>
               ))}
+              {title === "Help & legal" && (
+                <button type="button" className="privacy-link" onClick={manage}>
+                  Privacy choices
+                </button>
+              )}
             </nav>
           ))}
         </div>
         <div className="footer-rail">
           <span>
-            © {year} AegisKey <span className="release-tag">v5.1</span>
+            © {year} AegisKey <span className="release-tag">v5.2</span>
           </span>
           <span className="footer-local">
-            <Icon icon={faLock} /> Local generation <i /> No tracking
+            <Icon icon={faLock} /> Local generation <i /> No tracking cookies
           </span>
           <button type="button" onClick={toTop}>
             Back to top <Icon icon={faArrowUp} />
@@ -234,37 +239,9 @@ export function Footer() {
     </footer>
   );
 }
-export function PrivacyNotice() {
-  const [seen, setSeen] = useState(acknowledged);
-  if (seen) return null;
-  return (
-    <aside className="notice-wrap" aria-label="First-visit privacy notice">
-      <div className="shell notice">
-        <Icon icon={faShieldHalved} />
-        <div>
-          <strong>Your privacy here</strong>
-          <p>
-            The generators and checker run in your browser. This browser can
-            remember your theme and this notice. No analytics run.{" "}
-            <a href="#/privacy-policy">Privacy details</a>
-          </p>
-        </div>
-        <button
-          className="quiet-btn"
-          onClick={() => {
-            acknowledge();
-            setSeen(true);
-          }}
-        >
-          Got it
-        </button>
-      </div>
-    </aside>
-  );
-}
 export function ActionLink({ to, children }: { to: string; children: string }) {
   return (
-    <a href={`#${to}`} className="action-link">
+    <a href={hrefFor(to)} className="action-link">
       {children}
       <Icon icon={faArrowRight} />
     </a>

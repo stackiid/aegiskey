@@ -1,6 +1,6 @@
 # Testing and quality assurance
 
-The foundation gate exercises a production build with a local static server mounted at /aegiskey/. Missing files are real 404s. The test server has no SPA rewrite, so a passing deep-link reload demonstrates that fragment routing works for a project subdirectory.
+The foundation gate exercises a production build with a local static server mounted at /project/. Missing files are real 404s. The test server has no SPA rewrite, so a passing deep-link reload checks directory routing and legacy hash links under a project subdirectory.
 
 | Layer                                | Scope                                                                                                          |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ The character tests use deterministic byte sources for boundary cases and native
 
 ## Animation and character regressions
 
-**tests/e2e/motion.spec.ts** checks actual CSS events, rapid keyboard changes, the final dial position, dialog and route focus, history, mobile navigation and theme changes. It exercises reduced motion at load and while the dial is moving. It also checks that the exclusion switch and group counts reset when the user returns to a generator. It verifies that the theme icon rotates while text and backgrounds switch together to preserve contrast.
+**tests/e2e/motion.spec.ts** checks actual CSS events, rapid keyboard changes, the final dial position, dialog and route focus, history, mobile navigation and theme changes. It exercises reduced motion at load and while the dial is moving. It also checks that the exclusion switch and group counts reset when the user returns to a generator. It verifies theme-button motion and the reduced-motion path.
 
 **tests/unit/character.test.ts** covers the limits of both generators, filtered pools, capitalization, literal punctuation, exact group constraints, secure-source failures and probability estimates. One deterministic test enumerates the 18 possible draw and shuffle paths for a three-position example. The 12 distinct outputs have different frequencies. The most frequent output probability provides an independent check of the min-entropy calculation.
 
@@ -53,3 +53,9 @@ The routing regression changes tools and immediately goes Back. A second regress
 **tests/e2e/interface.spec.ts** exercises same-route links, sticky navigation, focus, custom menus, a scrolled batch of 18, the lock drawing, guide jumps and contact success, failures, duplicate events and offline drafts. It intercepts the provider with synthetic data. The foundation suite checks all twelve routes and the unknown route, including automated accessibility checks, under a project prefix. The release test verifies that the only allowed application connection matches the configured form action, if any.
 
 **tests/unit/contact.test.ts** verifies validation, endpoint rejection, the field allowlist and status interpretation. **tests/integration/interface.test.tsx** covers keyboard navigation, timed feedback, draft disposal and the guide index. Verify delivery to the actual inbox separately after the owner configures the public form.
+
+## Release checks in 5.2
+
+Run `npm run check:release` after a production build. It verifies page titles, descriptions, static links, icons, share image, default asset budgets, crawler files and the hashed startup code. A build with `SITE_URL` also checks the sitemap. Run `npm run check:secrets` from the repository root. Run `npm run check:speed` with Chromium and port 4187 available, separately from the browser suite. The benchmark records five fresh contexts at each viewport and reports median load, paint and layout shift. Production measurements depend on the host and device.
+
+**tests/e2e/launch.spec.ts** verifies the server 404, direct entry pages, asset references, internal links, preference changes and analytics safeguards. The configured event destination and the Formspree submission tests use intercepted requests. See [the release checklist](../LAUNCH-CHECKLIST.md) for scope and limitations.

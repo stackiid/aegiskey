@@ -1,3 +1,5 @@
+import { analyticsAvailable } from "../features/analytics";
+import { hrefFor } from "../app/links";
 import { Article } from "../components/Article";
 export function Privacy() {
   return (
@@ -5,12 +7,19 @@ export function Privacy() {
       title="Privacy policy"
       intro="The generators and strength checker process your choices on this device."
     >
-      <h2>Browser preferences</h2>
+      <h2>Cookies and preferences</h2>
       <p>
-        Local Storage may hold <code>aegiskey:theme:v1</code> for light or dark
-        mode and <code>aegiskey:notice-ack:v1</code> for the privacy notice.
-        Removing the site's browser data resets both. If storage is unavailable,
-        the current tab still works.
+        AegisKey sets no cookies. We store your privacy choice in local storage
+        under <code>aegiskey:notice-ack:v1</code>. If you select Remember theme,
+        we also store light or dark under <code>aegiskey:theme:v1</code>.
+        Essential only removes the saved theme. These settings last until you
+        change them or clear site data. When storage is blocked, choices work
+        for the current tab.
+      </p>
+      <p>
+        Use Privacy choices in the footer to review or change these settings.
+        Declining optional features leaves all four generators and the strength
+        checker available.
       </p>
       <h2>Generated results</h2>
       <p>
@@ -31,9 +40,35 @@ export function Privacy() {
       <p>
         Your browser requests the application's pages, font and scripts from its
         host, including a static dictionary bundle when you open the checker.
-        The host may receive your IP address and ordinary request metadata.
-        AegisKey uses no tracking or analytics. Following a reference link opens
-        an external site.
+        When served by GitHub Pages, GitHub logs IP addresses for security. Its{" "}
+        <a
+          href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+          rel="noreferrer"
+        >
+          hosting documentation
+        </a>{" "}
+        explains this processing. Following a reference link opens an external
+        site.
+      </p>
+      <h2>Optional analytics</h2>
+      <p>
+        {analyticsAvailable
+          ? "The site offers optional page counts."
+          : "Page counting is disabled on this copy."}{" "}
+        When configured and explicitly allowed, Plausible receives a public page
+        address and normal network information. Its service uses the IP address
+        and browser details to distinguish visits. AegisKey excludes query
+        strings, fragments, referrers, form data, clipboard contents, generator
+        options and results. We respect Do Not Track and Global Privacy Control
+        signals.
+      </p>
+      <p>
+        Withdrawing permission stops future reports. It cannot remove counts
+        already recorded. See{" "}
+        <a href="https://plausible.io/data-policy" rel="noreferrer">
+          Plausible’s data policy
+        </a>{" "}
+        for how the service processes visits.
       </p>
       <h2>Optional vocabulary refresh</h2>
       <p>
@@ -52,7 +87,10 @@ export function Privacy() {
           Formspree’s privacy policy
         </a>{" "}
         for details. The form does not attach generated results or checker
-        entries. Never include credentials in a message.
+        entries. Never include credentials in a message. The form sends your
+        reply preference along with your request. The operator and provider may
+        retain copies for support and abuse prevention. Contact the operator for
+        retention details and deletion requests.
       </p>
       <p>
         The offline file and unconfigured sites offer draft review only. Copy
@@ -64,7 +102,7 @@ export function Privacy() {
       <p>
         Last updated 12 December 2026. For questions about a submitted message,
         including how long it is kept or how to request deletion, choose Privacy
-        and security on the <a href="#/contact">contact page</a>.
+        and security on the <a href={hrefFor("/contact")}>contact page</a>.
       </p>
     </Article>
   );

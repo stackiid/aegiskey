@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import { Article } from "../components/Article";
 import { ActionLink } from "../components/Layout";
 export function About() {
@@ -15,8 +16,8 @@ export function About() {
       <h2>On your device</h2>
       <p>
         You can use all four tools without an account or an external word
-        service. The <a href="#/strength-checker">strength checker</a> looks for
-        patterns on your device.
+        service. The <a href={hrefFor("/strength-checker")}>strength checker</a>{" "}
+        looks for patterns on your device.
       </p>
       <ActionLink to="/formats">Open the generators</ActionLink>
     </Article>

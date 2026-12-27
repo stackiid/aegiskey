@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import {
   faFingerprint,
   faLayerGroup,
@@ -26,7 +27,7 @@ export function GeneratorPage({ format }: { format: Format }) {
             key={f.id}
             aria-current={format.id === f.id ? "page" : undefined}
             aria-label={f.name}
-            href={`#/generator/${f.id}`}
+            href={hrefFor(`/generator/${f.id}`)}
           >
             <Icon icon={tabs[f.id][1]} />
             {tabs[f.id][0]}
@@ -62,7 +63,8 @@ export function GeneratorPage({ format }: { format: Format }) {
         )}
         <p>
           Changing the settings clears previous results. Each new result uses
-          Web Crypto. <a href="#/security">Read about the calculations</a>
+          Web Crypto.{" "}
+          <a href={hrefFor("/security")}>Read about the calculations</a>
         </p>
       </section>
     </div>

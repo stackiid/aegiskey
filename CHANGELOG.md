@@ -1,5 +1,13 @@
 # Development record
 
+## 5.2 | 13 December 2026
+
+- Added a shield and keyhole SVG, five PNG icon sizes, a web manifest and a compressed 1200 × 630 social preview.
+- Added a 760 ms theme reveal with a fallback, reduced motion and saved preference handling before first paint. The home page emphasizes Generate password.
+- Updated privacy and terms pages. Added reversible privacy choices, optional consent-based Plausible counts, a strict provider allowlist and a startup HTTPS upgrade for public hosts.
+- Added 12 crawlable directory pages, per-page metadata, social tags, a server 404, robots.txt and hosted sitemap generation. Previous hash bookmarks still work.
+- Split the checker UI and styles out of the home bundle. Added release, speed, secret-pattern, direct-link, consent and spam-trap checks. See [LAUNCH-CHECKLIST.md](./LAUNCH-CHECKLIST.md) for the measured release results and the remaining host settings.
+
 ## 5.1 | 12 December 2026
 
 ### Interface and contact

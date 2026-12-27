@@ -36,7 +36,7 @@ afterEach(() => {
 });
 it("keeps theme and first-visit preferences across support navigation, then discards the draft", async () => {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Got it" }));
+  fireEvent.click(screen.getByRole("button", { name: "Remember theme" }));
   fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
   expect(document.documentElement.dataset.theme).toBe("dark");
   const open = screen.getByRole("button", { name: "Open navigation" });

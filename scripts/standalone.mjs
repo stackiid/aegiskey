@@ -9,7 +9,15 @@ const embed = async (name, mime) => {
   const bytes = await readFile(new URL(name, dist));
   return "data:" + mime + ";base64," + bytes.toString("base64");
 };
-let html = await read("index.html");
+let html = (await read("index.html"))
+  .replace(/<!-- site-tags -->[\s\S]*?<!-- end-site-tags -->/, "")
+  .replace(
+    /<noscript\s*>[\s\S]*?<\/noscript\s*>/,
+    "<noscript>Enable JavaScript to open the offline toolkit.</noscript>",
+  );
+const boot = html.match(/<script id="boot">([\s\S]*?)<\/script>/)?.[1];
+if (!boot) throw new Error("Missing startup script");
+const bootHash = createHash("sha256").update(boot).digest("base64");
 const scriptTag = html.match(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/);
 const styleTag = html.match(
   /<link\b[^>]*rel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>/,
@@ -49,7 +57,7 @@ for (const match of fontURLs) {
     `url("data:font/woff2;base64,${bytes.toString("base64")}")`,
   );
 }
-const policy = `default-src 'none'; script-src 'sha256-${scriptHash}'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
+const policy = `default-src 'none'; script-src 'sha256-${scriptHash}' 'sha256-${bootHash}'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
 html = html
   .replace(
     /<meta http-equiv="Content-Security-Policy"[^>]*>/,

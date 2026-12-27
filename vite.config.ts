@@ -14,6 +14,12 @@ if (!destination && action !== "https://formspree.io/f/YOUR_FORM_ID")
   throw new Error(
     "Expected a Formspree action URL in Contact.tsx. See FORMSPREE.md.",
   );
+const destinations = [
+  destination,
+  process.env.AEGIS_ANALYTICS === "plausible"
+    ? "https://plausible.io/api/event"
+    : null,
+].filter(Boolean);
 const policy = [
   "default-src 'none'",
   "script-src 'self'",
@@ -21,7 +27,9 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self'",
   "font-src 'self'",
-  destination ? `connect-src ${destination}` : "connect-src 'none'",
+  destinations.length
+    ? `connect-src ${destinations.join(" ")}`
+    : "connect-src 'none'",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",

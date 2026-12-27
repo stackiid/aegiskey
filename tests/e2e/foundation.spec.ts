@@ -42,7 +42,7 @@ test("mobile navigation, keyboard focus, history and masked storage failures", a
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await page.getByRole("button", { name: "Got it" }).click();
+  await page.getByRole("button", { name: "Remember theme" }).click();
   const menu = page.getByRole("button", { name: "Open navigation" });
   await menu.click();
   await page.keyboard.press("Escape");
@@ -54,9 +54,11 @@ test("mobile navigation, keyboard focus, history and masked storage failures", a
     .click();
   await expect(page.locator("main")).toBeFocused();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.getByRole("button", { name: "Got it" })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Remember theme" }),
+  ).toHaveCount(0);
   await page.goBack();
-  await expect(page).toHaveTitle("Overview | AegisKey");
+  await expect(page).toHaveTitle(pages["/"] + " | AegisKey");
 });
 test("calculator, native range, FAQ and modal work by keyboard", async ({
   page,
@@ -95,7 +97,7 @@ test("only preferences persist and changing settings make no requests", async ({
   );
   await range.press("End");
   await expect(page.getByText("212.6")).toBeVisible();
-  await page.getByRole("button", { name: "Got it" }).click();
+  await page.getByRole("button", { name: "Remember theme" }).click();
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual([
     "aegiskey:notice-ack:v1",
@@ -106,7 +108,9 @@ test("only preferences persist and changing settings make no requests", async ({
   await expect(page).toHaveURL(/#\/generator\/pin$/);
   await page.reload();
   await expect(range).toHaveValue("6");
-  await expect(page.getByRole("button", { name: "Got it" })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Remember theme" }),
+  ).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
@@ -144,7 +148,7 @@ for (const theme of ["light", "dark"] as const) {
     }
   });
 }
-test("production allows only the configured contact endpoint and blocks native submissions", async ({
+test("production allows only configured service endpoints and blocks native submissions", async ({
   page,
 }) => {
   await page.goto("./");
@@ -156,6 +160,11 @@ test("production allows only the configured contact endpoint and blocks native s
   const directive = (await policy.getAttribute("content"))
     ?.split("; ")
     .find((s) => s.startsWith("connect-src "));
-  expect(directive).toBe("connect-src " + (action ?? "'none'"));
+  const metrics = await page.locator('meta[name="metrics-origin"]').count();
+  const allowed =
+    [action, metrics ? "https://plausible.io/api/event" : null]
+      .filter(Boolean)
+      .join(" ") || "'none'";
+  expect(directive).toBe("connect-src " + allowed);
   await expect(policy).toHaveAttribute("content", /form-action 'none'/);
 });

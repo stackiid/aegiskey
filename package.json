@@ -1,6 +1,6 @@
 {
   "name": "aegiskey",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node scripts/pages.mjs",
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings .",
     "lint:fix": "oxlint --fix .",
@@ -20,7 +20,10 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "audit": "npm audit",
-    "preview:export": "npm run build && node scripts/standalone.mjs"
+    "preview:export": "npm run build && node scripts/standalone.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "check:secrets": "node scripts/scan-secrets.mjs",
+    "check:speed": "node scripts/speed.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",

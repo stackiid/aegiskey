@@ -1,3 +1,4 @@
+import { hrefFor } from "../app/links";
 import { Children, isValidElement, useRef, type ReactNode } from "react";
 import { faListUl, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { Icon } from "./Icon";
@@ -48,7 +49,7 @@ export function Article({
                 {label}
               </button>
             ))}
-            <a href="#/contact">
+            <a href={hrefFor("/contact")}>
               Contact support
               <Icon icon={faArrowRight} />
             </a>

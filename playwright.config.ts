@@ -3,7 +3,7 @@ export default defineConfig({
   testDir: "./tests/e2e",
   workers: 2,
   use: {
-    baseURL: "http://127.0.0.1:4187/aegiskey/",
+    baseURL: "http://127.0.0.1:4187/project/",
     headless: true,
     launchOptions: process.env.CHROMIUM_PATH
       ? { executablePath: process.env.CHROMIUM_PATH }
@@ -12,7 +12,7 @@ export default defineConfig({
   webServer: [
     {
       command: "node tests/serve-build.mjs",
-      url: "http://127.0.0.1:4187/aegiskey/",
+      url: "http://127.0.0.1:4187/project/",
       reuseExistingServer: false,
     },
     {

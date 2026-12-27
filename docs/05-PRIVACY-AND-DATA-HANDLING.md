@@ -8,15 +8,19 @@
 | Confirmed text download                             | Unencrypted local file                                          | Browser download destination                              |
 | Checker entry                                       | Native input and temporary worker message during analysis       | Current tab and dedicated local worker                    |
 | Strength report                                     | In-memory level, counts, category names and pattern labels      | Current tab                                               |
-| Theme override                                      | aegiskey:theme:v1, light or dark                                | Origin-local browser storage                              |
-| Notice acknowledgement                              | aegiskey:notice-ack:v1, yes                                     | Origin-local browser storage                              |
+| Opt-in theme override                               | aegiskey:theme:v1, light or dark                                | Origin-local browser storage                              |
+| Privacy choice                                      | aegiskey:notice-ack:v1, choice code                             | Origin-local browser storage                              |
 | App files and request metadata                      | Normal HTTP requests and host/browser cache policy              | Hosting provider                                          |
 | Contact message                                     | Temporary state until accepted, cleared by navigation or closed | On explicit Send message, Formspree and the site operator |
 | External reference navigation                       | Only after a person follows a link, with referrer suppressed    | Destination site                                          |
 
-The two storage keys are private implementation details behind a narrow preference API. Exceptions during reads or writes leave working in-memory behavior. Invalid stored values fall back to system preference or an unacknowledged notice. Clearing origin data resets saved choices. The application sets no cookies, analytics events or service worker.
+The two storage keys are private implementation details behind a narrow preference API. Exceptions during reads or writes leave working in-memory behavior. Invalid stored values fall back to system preference or an unacknowledged notice. Clearing origin data resets saved choices. The application sets no cookies and registers no service worker.
 
-The notice explains local processing and links to the full policy. Acknowledging it records that the message was seen. It grants no tracking permission. Normal host access logs are outside the application's control. Production operator identity, retention, deletion requests and rights contact depend on the chosen operator and jurisdiction.
+The notice explains local processing. Essential only removes any saved theme. Remember theme enables saving the chosen theme. Neither choice permits analytics. The footer opens Privacy choices. A previous acknowledgement alone grants no optional consent.
+
+The optional Plausible setting is available only on the configured HTTPS site. An explicit opt-in permits a pageview event containing the public hostname and a path from the fixed page list. The request omits query strings, fragments, referrers, credentials, form contents, results and generator settings. The provider still sees network metadata. Do Not Track and Global Privacy Control suppress this feature. Withdrawal stops future reports and does not delete previous totals. See [Plausible’s data policy](https://plausible.io/data-policy).
+
+Normal host access logs are outside the application's control. Production operator identity, retention, deletion requests and rights contact depend on the chosen operator and jurisdiction.
 
 ## Generator and wordlist data
 
