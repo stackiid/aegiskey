@@ -5,15 +5,7 @@
 .phrase-planner .model-result {
   min-width: 0;
 }
-.phrase-planner .field select {
-  min-height: 44px;
-  font-size: 0.88rem;
-  border-color: var(--line);
-  background-color: var(--bg);
-}
-.phrase-planner .field select:disabled {
-  border-style: dashed;
-}
+
 .phrase-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.35rem), 1fr));
@@ -87,9 +79,6 @@
   .pattern-digit,
   .pattern-symbol {
     animation: add-part 180ms var(--ease-out);
-  }
-  .phrase-planner select {
-    transition: var(--edge-transition);
   }
 }
 @keyframes add-part {

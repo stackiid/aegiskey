@@ -1,17 +1,18 @@
 # Privacy and data handling
 
-| Data                                                | Location and lifetime                                           | Recipient                              |
-| --------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------- |
-| Settings, allowed alphabet, exclusions and estimate | Component state or derived value until a route change or reload | Current tab                            |
-| Current generated batch                             | Component memory until replaced, cleared or the page exits      | Current tab                            |
-| Explicit Copy                                       | Clipboard after an accepted user action                         | Operating system and clipboard history |
-| Confirmed text download                             | Unencrypted local file                                          | Browser download destination           |
-| Checker entry                                       | Native input and temporary worker message during analysis       | Current tab and dedicated local worker |
-| Strength report                                     | In-memory level, counts, category names and pattern labels      | Current tab                            |
-| Theme override                                      | aegiskey:theme:v1, light or dark                                | Origin-local browser storage           |
-| Notice acknowledgement                              | aegiskey:notice-ack:v1, yes                                     | Origin-local browser storage           |
-| App files and request metadata                      | Normal HTTP requests and host/browser cache policy              | Hosting provider                       |
-| External reference navigation                       | Only after a person follows a link, with referrer suppressed    | Destination site                       |
+| Data                                                | Location and lifetime                                           | Recipient                                                 |
+| --------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------- |
+| Settings, allowed alphabet, exclusions and estimate | Component state or derived value until a route change or reload | Current tab                                               |
+| Current generated batch                             | Component memory until replaced, cleared or the page exits      | Current tab                                               |
+| Explicit Copy                                       | Clipboard after an accepted user action                         | Operating system and clipboard history                    |
+| Confirmed text download                             | Unencrypted local file                                          | Browser download destination                              |
+| Checker entry                                       | Native input and temporary worker message during analysis       | Current tab and dedicated local worker                    |
+| Strength report                                     | In-memory level, counts, category names and pattern labels      | Current tab                                               |
+| Theme override                                      | aegiskey:theme:v1, light or dark                                | Origin-local browser storage                              |
+| Notice acknowledgement                              | aegiskey:notice-ack:v1, yes                                     | Origin-local browser storage                              |
+| App files and request metadata                      | Normal HTTP requests and host/browser cache policy              | Hosting provider                                          |
+| Contact message                                     | Temporary state until accepted, cleared by navigation or closed | On explicit Send message, Formspree and the site operator |
+| External reference navigation                       | Only after a person follows a link, with referrer suppressed    | Destination site                                          |
 
 The two storage keys are private implementation details behind a narrow preference API. Exceptions during reads or writes leave working in-memory behavior. Invalid stored values fall back to system preference or an unacknowledged notice. Clearing origin data resets saved choices. The application sets no cookies, analytics events or service worker.
 
@@ -29,8 +30,8 @@ The checker has no form, field name, submission endpoint or automatic clipboard 
 
 The page replaces the grade on every edit and hides revealed text when the document becomes hidden. Clear empties and replaces the input, resets the report and terminates the worker. Leaving the route or a page-hide event also drops the check. JavaScript cannot guarantee the erasure of every transient string in browser memory. Keep live account credentials out of development checks.
 
-## Future data flows
+## Contact data
 
-Contact data requires a configured recipient, explicit user action, disclosed provider/retention information and a verified working opt-in for any optional follow-up.
+A configured public Formspree action receives the six contact fields and an empty spam trap on explicit submission. It can also receive network metadata. Browser code omits cookies and referrer. The offline file and unconfigured builds support local draft review. Copy draft explicitly writes the draft to the clipboard. The operator must set and disclose retention terms, verify provider controls, and honor reply preferences.
 
 Clipboard history, downloaded files and privileged browser extensions are outside the application's control.

@@ -1,10 +1,16 @@
 # AegisKey
 
-AegisKey 0.5.0 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
+AegisKey 5.1 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
 
 ## Open the preview
 
 Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy keeps the production restriction on network connections.
+
+## Contact and GitHub Pages
+
+Open [FORMSPREE.md](./FORMSPREE.md) for the exact form action, configuration steps and publishing checklist. Replace the public URL in **src/pages/Contact.tsx**. The unconfigured copy supports draft review and copying. The separate offline HTML never submits a form.
+
+The workflow in **.github/workflows/pages.yml** verifies pull requests, pushes to main and manual runs. To publish, enable GitHub Actions in Pages settings and run **Verify and publish AegisKey** manually on the default branch. Only **dist** is deployed. Use the contents of the AegisKey directory as your repository root, including the dotfiles.
 
 ## Generate a result
 
@@ -72,7 +78,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 - **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, strength checker and 404.
 - **src/core** contains the shared alphabet and the independently tested sampling, PIN, character, custom and passphrase modules. **src/core/wordlist** contains the offline vocabulary and refresh service. **src/core/strength** holds the estimator adapter, worker and display thresholds.
 - **src/features** contains the checker session, generator settings and preference API. **src/features/generators/ResultPanel.tsx** manages masking, batches, cancellation, copying, confirmed downloads and clearing.
-- **src/components** and **src/styles** contain shared presentation and native-control styling.
+- **src/components** and **src/styles** contain the fixed header, footer, custom select menus, notifications, forms and theme styles.
 - **public/notices** carries acknowledgements for the bundled local assets and code.
 - **tests** contains unit, integration, privacy and built-site browser tests.
 - **docs** contains the seven project specifications. Start with **01-PRODUCT-REQUIREMENTS.md** for milestone boundaries, or **06-TESTING-AND-QUALITY-ASSURANCE.md** for verification.
@@ -80,9 +86,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 ## Release status
 
-The project owner has not supplied a GitHub repository URL, license decision or Formspree recipient. The contact page explains current availability. No public deployment or production approval has taken place.
-
-Version 0.5.0 is a generator integration checkpoint. Automated tests cover Chromium, including offline use. Independent security review, other browsers, live provider terms and deployed-origin tests are outstanding. Contact remains inactive and nothing has been published.
+Version 5.1 uses package version 5.1.0. It includes a Pages workflow and a tested contact flow. The owner supplies the public Formspree action, recipient, repository and release decisions. Review site ownership, data retention and licensing before publishing. No external deployment, live provider receipt or independent security review has been performed.
 
 ## Running the strength checks
 

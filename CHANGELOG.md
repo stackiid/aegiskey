@@ -1,5 +1,25 @@
 # Development record
 
+## 5.1 | 12 December 2026
+
+### Interface and contact
+
+The requested public version is 5.1. The npm package and lockfile record 5.1.0. This update builds on 0.5.0 and leaves the four generation engines unchanged.
+
+- **src/components/Select.tsx** and **src/styles/choices.css** replace browser menus on every generator, the passphrase options and contact topics. A popup follows its control and adjusts to the viewport. Selection, keyboard focus, long labels, disabled choices and nested scrollbars share both themes.
+- **src/components/Layout.tsx**, **Article.tsx**, **Icon.tsx**, **Dial.tsx**, **src/app/router.ts** and **src/styles/polish.css** add a fixed responsive header, a complete footer, section navigation, a padded lock silhouette and reliable same-page navigation. Updated the controls, generators, motion, passphrase and site styles.
+- **src/components/Notifications.tsx**, the result panel and the strength checker use fixed messages for success, errors and clear actions. No private text enters notifications. The app clears notices on navigation.
+- **src/pages/Contact.tsx**, **src/features/contact.ts** and **src/styles/support.css** add support topics, accessible validation, a reply preference, draft review, an explicit submission, a time limit and recovery from failed requests. The contact action also selects the exact allowed endpoint in **vite.config.ts**. The standalone exporter always blocks delivery. Updated **src/app/App.tsx**, **scripts/standalone.mjs**, **tsconfig.json**, **index.html**, privacy, terms and security copy.
+- **.github/workflows/pages.yml** verifies changes and provides an explicit GitHub Pages publish step. **FORMSPREE.md** documents the one-line change and launch steps. Updated the README and seven project specifications. Added interface and contact tests and migrated the existing interaction checks to visible listbox options.
+
+### Verification
+
+Ran type checking, lint, formatting, Vitest coverage, the dependency audit, production and standalone exports, and Playwright. 145 unit and integration tests passed. Vitest reported 89.3% line coverage. All 55 Chromium checks passed, including the four generators, route refreshes under a project prefix, input validation, both themes and automated accessibility checks. The audit reported no known vulnerabilities.
+
+Reviewed desktop and phone layouts, including the 18-result example. The hosted entry script and stylesheet remain within the 120 KiB and 12 KiB gzip budgets. The hosted form loads on demand. The separately loaded checker dictionaries still trigger a Vite size warning.
+
+A second checkout with a test action was built and exercised against an intercepted Formspree response. This confirms client behavior only. The form owner still needs to set the recipient, verify a real delivery and publish the selected repository. GitHub-hosted execution, Firefox, WebKit and independent security and legal reviews remain unverified.
+
 ## 0.5.0 | 12 December 2026
 
 ### Four working generators

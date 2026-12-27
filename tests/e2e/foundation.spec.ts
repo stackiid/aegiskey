@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { contactUrl } from "../../src/features/contact";
 import { pages } from "../../src/app/router";
 test("all known hash routes and unknown route survive reload under a project prefix", async ({
   page,
@@ -112,16 +113,7 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
   test(`layout fits ${width}px with reduced motion`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const path of [
-      "/",
-      "/formats",
-      "/generator/character",
-      "/generator/passphrase",
-      "/generator/custom",
-      "/generator/pin",
-      "/privacy-policy",
-      "/strength-checker",
-    ]) {
+    for (const path of [...Object.keys(pages), "/unknown"]) {
       await page.goto(`./#${path}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
@@ -152,11 +144,18 @@ for (const theme of ["light", "dark"] as const) {
     }
   });
 }
-test("production page blocks application connections and forms by policy", async ({
+test("production allows only the configured contact endpoint and blocks native submissions", async ({
   page,
 }) => {
   await page.goto("./");
   const policy = page.locator('meta[http-equiv="Content-Security-Policy"]');
-  await expect(policy).toHaveAttribute("content", /connect-src 'none'/);
+  await page.goto("./#/contact");
+  const action = contactUrl(
+    await page.locator(".support-form").getAttribute("action"),
+  );
+  const directive = (await policy.getAttribute("content"))
+    ?.split("; ")
+    .find((s) => s.startsWith("connect-src "));
+  expect(directive).toBe("connect-src " + (action ?? "'none'"));
   await expect(policy).toHaveAttribute("content", /form-action 'none'/);
 });

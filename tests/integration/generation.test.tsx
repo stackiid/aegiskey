@@ -42,9 +42,8 @@ function pending<T>() {
 
 it("preserves the selected batch size but removes results on edits and page exit", async () => {
   render(<GeneratorPage format={formats[2]} />);
-  fireEvent.change(screen.getByLabelText("Number of PINs"), {
-    target: { value: "4" },
-  });
+  fireEvent.click(screen.getByLabelText("Number of PINs"));
+  fireEvent.click(document.querySelector('[role=option][data-value="4"]')!);
   fireEvent.click(screen.getByLabelText("Prevent adjacent repeats"));
   fireEvent.click(screen.getByLabelText("Prevent all digits being identical"));
   await submit();
@@ -76,9 +75,8 @@ it("never displays part of a batch when randomness fails after the first result"
     },
   });
   render(<GeneratorPage format={formats[2]} />);
-  fireEvent.change(screen.getByLabelText("Number of PINs"), {
-    target: { value: "2" },
-  });
+  fireEvent.click(screen.getByLabelText("Number of PINs"));
+  fireEvent.click(document.querySelector('[role=option][data-value="2"]')!);
   await submit();
   expect(draws).toBe(7);
   expect(output()).toBe(false);
@@ -172,12 +170,12 @@ it("performs real offline passphrase generation from the chosen controls", async
   render(<GeneratorPage format={formats[1]} />);
   fireEvent.click(screen.getByLabelText("Prevent repeated words"));
   fireEvent.click(screen.getByLabelText("Digit"));
-  fireEvent.change(screen.getByLabelText("Extra digits"), {
-    target: { value: 4 },
-  });
-  fireEvent.change(screen.getByLabelText("Placement"), {
-    target: { value: "random" },
-  });
+  fireEvent.click(screen.getByLabelText("Extra digits"));
+  fireEvent.click(screen.getByRole("option", { name: "4 digits" }));
+  fireEvent.click(screen.getByLabelText("Placement"));
+  fireEvent.click(
+    document.querySelector('[role=option][data-value="random"]')!,
+  );
   await submit();
   await act(async () => {
     await vi.dynamicImportSettled();

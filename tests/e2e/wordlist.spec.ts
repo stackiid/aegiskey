@@ -125,8 +125,10 @@ test("the production generator handles 0, 1 and 20 words offline without retaini
   const placement = page.getByRole("combobox", { name: "Placement" });
   await page.getByRole("checkbox", { name: "Digit" }).check();
   await page.getByRole("checkbox", { name: "Symbol" }).check();
-  await placement.selectOption("between");
-  await separator.selectOption(" ");
+  await placement.click();
+  await page.locator('[role=option][data-value="between"]').click();
+  await separator.click();
+  await page.locator('[role=option][data-value=" "]').click();
   await slider.press("Home");
   await expect(page.getByRole("status")).toHaveText(
     "Choose at least one word.",
@@ -136,10 +138,10 @@ test("the production generator handles 0, 1 and 20 words offline without retaini
   await slider.press("ArrowRight");
   await expect(separator).toBeDisabled();
   await expect(placement).toBeDisabled();
-  await expect(placement).toHaveValue("end");
+  await expect(placement).toHaveAttribute("data-value", "end");
   await expect(page.getByText("5–11 characters")).toBeVisible();
   await slider.press("End");
-  await expect(placement).toHaveValue("between");
+  await expect(placement).toHaveAttribute("data-value", "between");
   await expect(page.getByText("117–237 characters")).toBeVisible();
   await expect(page.getByText("+17 words")).toBeVisible();
   await expect(
@@ -160,8 +162,8 @@ test("the production generator handles 0, 1 and 20 words offline without retaini
   await expect(page).toHaveURL(/#\/generator\/passphrase$/);
   await page.reload();
   await expect(slider).toHaveValue("5");
-  await expect(page.getByRole("combobox", { name: "Wordlist" })).toHaveValue(
-    "local",
-  );
+  await expect(
+    page.getByRole("combobox", { name: "Wordlist" }),
+  ).toHaveAttribute("data-value", "local");
   await expect(page.getByText("64.6", { exact: true })).toBeVisible();
 });

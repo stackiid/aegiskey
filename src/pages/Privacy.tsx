@@ -5,7 +5,7 @@ export function Privacy() {
       title="Privacy policy"
       intro="The generators and strength checker process your choices on this device."
     >
-      <h2>What this build stores</h2>
+      <h2>Browser preferences</h2>
       <p>
         Local Storage may hold <code>aegiskey:theme:v1</code> for light or dark
         mode and <code>aegiskey:notice-ack:v1</code> for the privacy notice.
@@ -44,13 +44,27 @@ export function Privacy() {
         phrase or checker input. The local list is used if the refresh fails.
       </p>
       <h2>Contact</h2>
-      <p>The contact form is inactive in this build.</p>
+      <p>
+        When delivery is enabled, Send message submits your name, email, topic,
+        subject, message and reply preference to Formspree for the site
+        operator. Formspree may also receive network metadata. See{" "}
+        <a href="https://formspree.io/legal/privacy-policy/" rel="noreferrer">
+          Formspree’s privacy policy
+        </a>{" "}
+        for details. The form does not attach generated results or checker
+        entries. Never include credentials in a message.
+      </p>
+      <p>
+        The offline file and unconfigured sites offer draft review only. Copy
+        draft writes to your clipboard. Leaving this page or refreshing clears
+        the form. Clearing the form cannot recall a submitted message or
+        clipboard copy.
+      </p>
       <h2>Questions and changes</h2>
       <p>
-        Version dated 12 December 2026. The operator, contact channel, retention
-        terms and jurisdictional review must be established before a public
-        rollout. See the <a href="#/contact">contact page</a> for current
-        availability.
+        Last updated 12 December 2026. For questions about a submitted message,
+        including how long it is kept or how to request deletion, choose Privacy
+        and security on the <a href="#/contact">contact page</a>.
       </p>
     </Article>
   );

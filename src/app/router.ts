@@ -14,9 +14,28 @@ export function useRoute() {
         previous.path === path ? previous : { path, visit: previous.visit + 1 },
       );
     }
+    function samePage(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0 ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="#/"]');
+      if (!link || link.target || link.hash.slice(1) !== currentPath()) return;
+      event.preventDefault();
+      document.getElementById("main")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    document.addEventListener("click", samePage);
     window.addEventListener("popstate", navigate);
     window.addEventListener("hashchange", navigate);
     return () => {
+      document.removeEventListener("click", samePage);
       window.removeEventListener("popstate", navigate);
       window.removeEventListener("hashchange", navigate);
     };

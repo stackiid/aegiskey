@@ -1,3 +1,5 @@
+import { useNotify } from "../../components/Notifications";
+import { Select } from "../../components/Select";
 import {
   useCallback,
   useEffect,
@@ -59,6 +61,7 @@ function Session({
 }: Props & { count: number; setCount: (value: number) => void }) {
   const [items, setItems] = useState<Generated[]>([]);
   const [visible, setVisible] = useState(false);
+  const notify = useNotify();
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState<number | null>(null);
@@ -136,10 +139,12 @@ function Session({
         count > 1 ? `${count} results generated.` : "Generated on this device.",
       );
     } catch {
-      if (!job.signal.aborted)
+      if (!job.signal.aborted) {
+        notify("failed");
         setFeedback(
           "Generation failed. No results were kept. Check your settings and try again.",
         );
+      }
     } finally {
       if (active.current === job) {
         active.current = null;
@@ -158,14 +163,17 @@ function Session({
       if (!text) return;
       await navigator.clipboard.writeText(text);
       if (id === copyId.current) {
+        notify("copied");
         setCopied(index);
         setFeedback("Copied to clipboard.");
       }
     } catch {
-      if (id === copyId.current)
+      if (id === copyId.current) {
+        notify("copyError");
         setFeedback(
           "Clipboard unavailable. Select Show and copy the text manually.",
         );
+      }
     }
   }
   function save() {
@@ -181,10 +189,12 @@ function Session({
         link.href = url;
         link.download = "AegisKey-results.txt";
         link.click();
+        notify("saved");
       } finally {
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
     } catch {
+      notify("saveError");
       setFeedback("Download unavailable. Use Copy instead.");
     }
   }
@@ -205,20 +215,19 @@ function Session({
           </h2>
           <label>
             Quantity{" "}
-            <select
-              aria-label={`Number of ${noun}s`}
-              value={count}
-              onChange={(e) => {
+            <Select
+              label={`Number of ${noun}s`}
+              variant="quantity"
+              options={Array.from({ length: maxBatch }, (_, i) => [
+                String(i + 1),
+                String(i + 1),
+              ])}
+              value={String(count)}
+              onChange={(value) => {
                 clear();
-                setCount(Number(e.currentTarget.value));
+                setCount(Number(value));
               }}
-            >
-              {Array.from({ length: maxBatch }, (_, i) => (
-                <option key={i} value={i + 1}>
-                  {i + 1}
-                </option>
-              ))}
-            </select>
+            />
           </label>
         </div>
       )}
@@ -290,6 +299,7 @@ function Session({
           <button
             onClick={() => {
               clear();
+              notify("cleared");
               action.current?.focus();
             }}
           >
@@ -303,6 +313,7 @@ function Session({
           className="generate-btn"
           onClick={() => {
             clear();
+            notify("canceled");
             setFeedback("Generation canceled.");
           }}
         >

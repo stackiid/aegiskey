@@ -47,3 +47,9 @@ The character tests use deterministic byte sources for boundary cases and native
 **tests/integration/generation.test.tsx** verifies atomic batch failure, editing rules, canceling a pending request, clipboard race handling, Unicode sets, PIN limits, offline word generation and failure without secure randomness. **tests/e2e/generators.spec.ts** drives the production UI, including the quick generator, all four routes, 20-result batches, required groups, custom lengths, repeat constraints and maximum-size passphrases. The suite checks print suppression, storage, requests, copy denial, explicit plaintext confirmation, cancellation and fallback. The download test uses deterministic synthetic digits and deletes the temporary file.
 
 The routing regression changes tools and immediately goes Back. A second regression changes routes twice in one browser task while the checker is revealed. Neither is allowed to restore private content. Browser tests intercept provider requests and do not require a live external service.
+
+## Interface and delivery checks
+
+**tests/e2e/interface.spec.ts** exercises same-route links, sticky navigation, focus, custom menus, a scrolled batch of 18, the lock drawing, guide jumps and contact success, failures, duplicate events and offline drafts. It intercepts the provider with synthetic data. The foundation suite checks all twelve routes and the unknown route, including automated accessibility checks, under a project prefix. The release test verifies that the only allowed application connection matches the configured form action, if any.
+
+**tests/unit/contact.test.ts** verifies validation, endpoint rejection, the field allowlist and status interpretation. **tests/integration/interface.test.tsx** covers keyboard navigation, timed feedback, draft disposal and the guide index. Verify delivery to the actual inbox separately after the owner configures the public form.

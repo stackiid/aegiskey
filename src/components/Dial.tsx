@@ -107,8 +107,9 @@ export function Dial({
             stroke="#bcf3a1"
             strokeWidth="3.6"
             strokeLinejoin="round"
+            strokeLinecap="round"
           >
-            <path className="lock-shackle" d="M73 85v-11a15 15 0 0 1 30 0v11" />
+            <path className="lock-shackle" d="M73 85V75a15 15 0 0 1 30 0v10" />
             <rect x="65" y="83" width="46" height="34" rx="7" fill="#204b39" />
           </g>
           <circle cx="88" cy="96" r="3.5" fill="#bcf3a1" />

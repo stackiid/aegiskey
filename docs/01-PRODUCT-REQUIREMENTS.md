@@ -19,6 +19,12 @@ The application generates credentials in the browser. Users can select a format,
 | Discard a check                 | Clear removes the entry and analysis, masks the replacement field and restores focus. Leaving the route also discards the check.                                             |
 | Use the app on a shared browser | Generator settings reset on page exit. Theme and notice acknowledgement are the only persistent preferences.                                                                 |
 
+## Interface and support in 5.1
+
+The fixed header remains reachable while scrolling. The footer links to all twelve routes. Guide navigation moves focus without rewriting the address. A common combobox handles quantities, passphrase rules and the contact topic. Notifications use fixed text and never include user inputs or generated values.
+
+Contact validates name, email, category, subject and message. Reply consent is optional. The unconfigured hosted build and portable HTML allow draft review and explicit clipboard copying. A hosted build with an approved Formspree action sends only the contact fields. Successful submission clears the form. Failure keeps the draft for correction.
+
 ## Four delivery phases
 
 1. **Foundation.** Routes, brand, interactive educational content, design primitives, privacy boundaries, tests and documentation.

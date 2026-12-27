@@ -36,7 +36,7 @@
       transform 210ms var(--settle),
       background-color 150ms;
   }
-  .check input:checked::after {
+  :is(.check, .reply-choice, .option-row) input:checked::after {
     animation: check-in 180ms var(--settle);
   }
   .page,
@@ -134,16 +134,12 @@
   }
   .action-link .icon,
   .text-link .icon,
-  .back-link .icon,
   .card-arrow,
   .format-icon {
     transition: transform 220ms var(--ease-out);
   }
   :is(.action-link, .text-link):is(:hover, :focus-visible) .icon {
     transform: translateX(4px);
-  }
-  .back-link:is(:hover, :focus-visible) .icon {
-    transform: translateX(-3px);
   }
   .format-card:is(:hover, :focus-visible) .card-arrow {
     transform: translate(3px, -3px) rotate(-40deg);
@@ -156,7 +152,7 @@
       transform: translateY(-3px);
     }
   }
-  @media (max-width: 699px) {
+  @media (max-width: 849px) {
     .nav.open {
       animation: menu-enter 210ms var(--ease-out);
     }

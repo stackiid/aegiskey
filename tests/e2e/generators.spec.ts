@@ -100,7 +100,8 @@ test("character rules apply to every item, including the longest batch and print
   await slider.press("ArrowRight");
   await expect(page.locator(".generate-btn")).toBeDisabled();
   await slider.press("End");
-  await page.getByLabel("Number of passwords").selectOption("20");
+  await page.getByLabel("Number of passwords").click();
+  await page.locator('[role=option][data-value="20"]').click();
   await run(page);
   await expect(masks(page)).toHaveCount(20);
   await btn(page, "Show all").click();
@@ -196,15 +197,20 @@ test("passphrase honors case, nonrepetition, custom boundaries, extras and actua
   page,
 }) => {
   await page.goto("./#/generator/passphrase");
-  await page.getByLabel("Letter case").selectOption("uppercase");
-  await page.getByLabel("Separator", { exact: true }).selectOption("custom");
+  await page.getByLabel("Letter case").click();
+  await page.locator('[role=option][data-value="uppercase"]').click();
+  await page.getByLabel("Separator", { exact: true }).click();
+  await page.locator('[role=option][data-value="custom"]').click();
   await page.getByLabel("Custom separator").fill("::");
   await page.getByLabel("Prevent repeated words").check();
   await page.getByRole("checkbox", { name: "Digit" }).check();
   await page.getByRole("checkbox", { name: "Symbol" }).check();
-  await page.getByLabel("Extra digits").selectOption("3");
-  await page.getByLabel("Extra symbols").selectOption("2");
-  await page.getByLabel("Placement").selectOption("between");
+  await page.getByLabel("Extra digits").click();
+  await page.locator('[role=option][data-value="3"]').click();
+  await page.getByLabel("Extra symbols").click();
+  await page.locator('[role=option][data-value="2"]').click();
+  await page.getByLabel("Placement").click();
+  await page.locator('[role=option][data-value="between"]').click();
   await page.getByRole("slider").press("End");
   await run(page);
   await btn(page, "Show").click();
@@ -249,7 +255,8 @@ test("copy works while masked, reports denied writes, and export requires confir
     });
   });
   await page.goto("./#/generator/pin");
-  await page.getByLabel("Number of PINs").selectOption("2");
+  await page.getByLabel("Number of PINs").click();
+  await page.locator('[role=option][data-value="2"]').click();
   await run(page);
   await btn(page, "Copy result 2").click();
   await expect(page.getByRole("status")).toHaveText("Copied to clipboard.");
@@ -330,8 +337,10 @@ test("online vocabulary is opt-in, refreshes on result eight and falls back on a
     },
   );
   await page.goto("./#/generator/passphrase");
-  await page.getByLabel("Wordlist").selectOption("online");
-  await page.getByLabel("Number of passphrases").selectOption("8");
+  await page.getByLabel("Wordlist").click();
+  await page.locator('[role=option][data-value="online"]').click();
+  await page.getByLabel("Number of passphrases").click();
+  await page.locator('[role=option][data-value="8"]').click();
   expect(requests).toBe(0);
   await run(page);
   await expect(masks(page)).toHaveCount(8);
@@ -359,7 +368,8 @@ test("canceling an online refresh abandons the batch and leaves local generation
     },
   );
   await page.goto("./#/generator/passphrase");
-  await page.getByLabel("Wordlist").selectOption("online");
+  await page.getByLabel("Wordlist").click();
+  await page.locator('[role=option][data-value="online"]').click();
   const request = page.waitForRequest((r) =>
     r.url().startsWith("https://random-word-api.herokuapp.com/"),
   );
@@ -368,7 +378,8 @@ test("canceling an online refresh abandons the batch and leaves local generation
   await btn(page, "Cancel generation").click();
   release();
   await expect(page.getByRole("status")).toContainText("canceled");
-  await page.getByLabel("Wordlist").selectOption("local");
+  await page.getByLabel("Wordlist").click();
+  await page.locator('[role=option][data-value="local"]').click();
   await run(page);
   await expect(masks(page)).toHaveCount(1);
 });

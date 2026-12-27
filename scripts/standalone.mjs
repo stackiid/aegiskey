@@ -23,6 +23,7 @@ const single = await build({
   mode: "standalone",
   build: {
     write: false,
+    cssCodeSplit: false,
     rolldownOptions: { output: { codeSplitting: false } },
   },
 });
@@ -33,7 +34,12 @@ const script = chunks[0].code
   .replaceAll("./favicon.svg", icon)
   .replace(/<\/script/gi, "<\\/script");
 const scriptHash = createHash("sha256").update(script).digest("base64");
-let css = await read(styleTag[1]);
+const styles = single.output.filter(
+  (item) => item.type === "asset" && item.fileName.endsWith(".css"),
+);
+if (styles.length !== 1 || styles[0].type !== "asset")
+  throw new Error("Expected one standalone stylesheet.");
+let css = String(styles[0].source);
 const fontURLs = [...css.matchAll(/url\(\s*["']?([^"')]+\.woff2)["']?\s*\)/g)];
 for (const match of fontURLs) {
   const path = new URL(match[1], new URL(styleTag[1], dist));

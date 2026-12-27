@@ -59,7 +59,7 @@ export function Security() {
         and a site's authentication controls each affect the outcome.
       </p>
       <p>
-        References:{" "}
+        Read more about{" "}
         <a
           href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"
           rel="noreferrer"

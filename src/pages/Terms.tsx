@@ -3,7 +3,7 @@ export function Terms() {
   return (
     <Article
       title="Terms of use"
-      intro="Development preview dated 12 December 2026."
+      intro="These terms cover the generators, the strength checker and support. Updated 12 December 2026."
     >
       <h2>Intended use</h2>
       <p>
@@ -20,11 +20,17 @@ export function Terms() {
       </p>
       <h2>Availability and licensing</h2>
       <p>
-        Features and availability may change during development. Bundled fonts,
-        icons and packages retain their respective licenses. The owner has not
-        yet selected a license for original project code. Operator details,
-        formal limitations of liability and jurisdiction-specific terms require
-        owner and legal review before public release.
+        The online wordlist and contact delivery depend on third-party services.
+        When they are unavailable, the built-in wordlist and local generators
+        still work. Bundled fonts, icons and packages retain their respective
+        licenses.
+      </p>
+      <h2>Contact support</h2>
+      <p>
+        Use the <a href="#/contact">support form</a> for genuine questions or
+        feedback. Include only the information needed to explain the issue. Our{" "}
+        <a href="#/privacy-policy">privacy policy</a> describes how submissions
+        are handled.
       </p>
     </Article>
   );

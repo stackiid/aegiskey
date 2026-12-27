@@ -1,11 +1,12 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source inline("sr-only");
 @import "./controls.css";
 @import "./motion.css";
 @import "./passphrase.css";
 @import "./strength.css";
 @import "./generators.css";
-@source "../";
-@source not "../core/wordlist/fallback.txt";
+@import "./choices.css";
+@import "./polish.css";
 @font-face {
   font-family: Manrope;
   src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2")
@@ -109,10 +110,10 @@ main:focus-visible {
   vertical-align: -0.11em;
 }
 .skip {
-  position: absolute;
+  position: fixed;
   top: 4px;
   left: 12px;
-  z-index: 9;
+  z-index: 90;
   padding: 10px 16px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -124,8 +125,9 @@ main:focus-visible {
 .header {
   border-bottom: 1px solid var(--line);
   background: var(--bg);
-  position: relative;
-  z-index: 3;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
 }
 .header-row {
   display: flex;
@@ -198,7 +200,7 @@ main:focus-visible {
   border-radius: 6px;
 }
 .nav a:hover,
-.nav a[aria-current="page"] {
+.nav a[aria-current] {
   background: var(--soft);
   color: var(--ink);
 }
@@ -568,8 +570,7 @@ h2 {
 .learning-grid p {
   max-width: 51ch;
 }
-.text-link,
-.back-link {
+.text-link {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -612,41 +613,12 @@ h2 {
   padding: 0 1.2rem 1rem 0;
   font-size: 0.9rem;
 }
-.bottom-cta,
-.footer-inner {
+.bottom-cta {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.4rem;
   flex-wrap: wrap;
-}
-footer {
-  border-top: 1px solid var(--line);
-  padding-block: 2rem;
-}
-footer p {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-footer nav,
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-}
-footer nav a,
-.related a {
-  font-size: 0.85rem;
-  font-weight: 650;
-  color: var(--muted);
-  padding: 0.5rem 0;
-  text-decoration: none;
-}
-footer nav a:hover,
-.related a:hover {
-  text-decoration: underline;
 }
 .notice {
   display: flex;
@@ -707,14 +679,6 @@ footer nav a:hover,
 .page-intro {
   max-width: 60ch;
 }
-.back-link {
-  font-size: 0.85rem;
-  text-decoration: none;
-  margin-bottom: 1.7rem;
-}
-.back-link:hover {
-  text-decoration: underline;
-}
 .planner-layout {
   display: grid;
   gap: 1rem;
@@ -768,7 +732,7 @@ legend {
   border-radius: 7px;
   font-size: 0.87rem;
 }
-.check input {
+:is(.check, .reply-choice, .option-row) input[type="checkbox"] {
   appearance: none;
   display: grid;
   place-items: center;
@@ -778,11 +742,11 @@ legend {
   border-radius: 3px;
   background: var(--card);
 }
-.check input:checked {
+:is(.check, .reply-choice, .option-row) input[type="checkbox"]:checked {
   background: var(--brand);
   border-color: var(--brand);
 }
-.check input:checked::after {
+:is(.check, .reply-choice, .option-row) input[type="checkbox"]:checked::after {
   content: "";
   width: 9px;
   height: 5px;
@@ -924,8 +888,7 @@ input[aria-invalid="true"] {
   font-size: 0.87rem;
   color: #cde5cf;
 }
-.read-section,
-.related {
+.read-section {
   margin-top: 2rem;
 }
 .read-section p,
@@ -942,10 +905,6 @@ input[aria-invalid="true"] {
 }
 .article-body .action-link {
   margin-top: 1.3rem;
-}
-.related {
-  border-top: 1px solid var(--line);
-  padding-top: 0.7rem;
 }
 table {
   border-collapse: collapse;
@@ -1015,16 +974,7 @@ dialog p {
     column-gap: 0.9rem;
   }
 }
-@media (700px <= width < 850px) {
-  .header-row {
-    gap: 0.65rem;
-  }
-  .nav a {
-    padding-inline: 0.5rem;
-    font-size: 0.81rem;
-  }
-}
-@media (min-width: 700px) {
+@media (min-width: 850px) {
   .header-row {
     height: 76px;
   }
@@ -1049,6 +999,8 @@ dialog p {
   .mobile-menu {
     display: none;
   }
+}
+@media (min-width: 700px) {
   .hero {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     gap: clamp(1.3rem, 3.1vw, 3rem);
@@ -1067,8 +1019,7 @@ dialog p {
   .planner-layout {
     grid-template-columns: 1.05fr 1fr;
   }
-  .bottom-cta,
-  .footer-inner {
+  .bottom-cta {
     align-items: center;
   }
   .instrument {

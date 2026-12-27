@@ -1,3 +1,4 @@
+import { useNotify } from "../components/Notifications";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   faBookOpen,
@@ -176,6 +177,7 @@ function Report({ result }: { result: Assessment | null }) {
 }
 
 export function Strength() {
+  const notify = useNotify();
   const input = useRef<HTMLInputElement>(null);
   const checker = useRef<ReturnType<typeof createChecker> | null>(null);
   const [reading, setReading] = useState<Reading>("empty");
@@ -235,7 +237,13 @@ export function Strength() {
         <div className="panel checker-panel">
           <div className="checker-label">
             <label htmlFor="check-input">Sample password</label>
-            <button className="quiet-btn" onClick={() => clear(true)}>
+            <button
+              className="quiet-btn"
+              onClick={() => {
+                clear(true);
+                notify("checker");
+              }}
+            >
               <Icon icon={faTrashCan} /> Clear
             </button>
           </div>

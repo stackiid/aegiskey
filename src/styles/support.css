@@ -1,0 +1,339 @@
+.shell.page.support {
+  max-width: 1200px;
+  padding-block: clamp(2rem, 4.2vw, 3.9rem);
+}
+.support .support-intro h1 {
+  font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+  letter-spacing: -0.065em;
+  margin: 0.9rem 0 0.8rem;
+}
+.support-intro .overline .icon {
+  width: 16px;
+  height: 16px;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr);
+  gap: clamp(1.35rem, 3.5vw, 3.2rem);
+  align-items: start;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+.support-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(1.15rem, 2.8vw, 2.2rem);
+  box-shadow: 0 8px 26px #17362306;
+}
+.form-heading,
+.form-pair,
+.form-end,
+.review-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.15rem;
+}
+.form-heading h2,
+.contact-summary h2,
+.support-links h2 {
+  font-size: 1.42rem;
+  letter-spacing: -0.04em;
+  font-weight: 760;
+  line-height: 1.24;
+}
+.form-heading span,
+.contact-summary p,
+.reply-choice span span,
+.form-end p,
+.form-field label span {
+  font-size: 0.81rem;
+  color: var(--muted);
+}
+.contact-note,
+.form-error {
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  padding: 0.7rem 0.95rem;
+  font-size: 0.85rem;
+}
+.contact-note .icon {
+  align-self: flex-start;
+  color: var(--brand);
+  margin-top: 0.2rem;
+}
+.support-form fieldset {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin-top: 1.35rem;
+}
+.form-pair {
+  align-items: flex-start;
+  row-gap: 1.1rem;
+}
+.form-pair > div {
+  flex: 1 1 11rem;
+}
+.form-field {
+  min-width: 0;
+}
+.form-field label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 720;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+.form-field label span {
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+}
+.support-form .form-field :is(input, textarea, .choice) {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--muted) 50%, var(--line));
+  border-radius: 9px;
+  padding: 0.72rem 0.9rem;
+  font:
+    510 0.93rem/1.55 Manrope,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+}
+.support-form .form-field textarea {
+  resize: vertical;
+  min-height: 8.2rem;
+  max-height: 55vh;
+}
+.form-field :is(input, textarea)::placeholder,
+.form-field button.choice[data-value=""] {
+  color: var(--muted);
+  opacity: 1;
+}
+.support-form .form-field :is(input, textarea, .choice):is(:focus, :hover) {
+  border-color: var(--brand);
+}
+.support-form .form-field :is(input, textarea, .choice):focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.support-form .form-field [aria-invalid="true"]:is(input, textarea, button) {
+  border-color: var(--error);
+}
+.field-error {
+  display: block;
+  color: var(--error);
+  font-size: 0.83rem;
+  margin-top: 0.45rem;
+  font-weight: 620;
+}
+.form-error {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+.reply-choice {
+  display: inline-flex;
+  width: fit-content;
+  gap: 0.6rem;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 570;
+  min-height: 32px;
+}
+.reply-choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+  flex: none;
+}
+.form-end {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  padding-top: 1.35rem;
+}
+.form-end p {
+  max-width: 38ch;
+  flex: 1 1 12rem;
+}
+.form-end p a {
+  color: var(--brand);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.support .form-end .control-loader {
+  color: white;
+}
+.support .form-end .action-link:disabled {
+  opacity: 1;
+  background: #345c48;
+}
+.support .support-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #163e2e;
+  color: #f2faef;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+}
+.support-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -7.5rem;
+  top: -8.5rem;
+  transform: rotate(28deg);
+  width: 18rem;
+  height: 18rem;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 12px,
+    #a2dbab36 12.5px 13px
+  );
+  mask-image: linear-gradient(to bottom, black 58%, transparent);
+}
+.support-banner > .icon.lock-icon {
+  color: #bceca6;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0.65rem;
+  border-radius: 14px;
+  border: 1px solid #649572;
+  background: #ffffff0a;
+  margin-bottom: 1.6rem;
+}
+.support-banner h2 {
+  font-size: 1.34rem;
+}
+.support-banner p {
+  font-size: 0.92rem;
+  margin-top: 0.8rem;
+  line-height: 1.75;
+  color: #d0e6d7;
+}
+.support-links > h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.65rem;
+}
+.support-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 1.03rem 0;
+  font-weight: 610;
+  line-height: 1.45;
+}
+.support-links a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.support-links a .icon {
+  color: var(--brand);
+  width: 1.04rem;
+  height: 1.04rem;
+}
+.support-links a .icon:last-child {
+  margin-left: auto;
+  width: 0.75rem;
+  color: var(--muted);
+}
+.contact-summary > .icon {
+  color: var(--brand);
+  width: 2.55rem;
+  height: 2.55rem;
+  margin-bottom: 1.35rem;
+}
+.contact-summary p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin: 1rem 0 1.65rem;
+}
+.contact-summary pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 46vh;
+  overflow: auto;
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 1.25rem;
+  font: 500 0.92rem/1.6 var(--mono);
+}
+.review-actions {
+  margin-top: 1.3rem;
+}
+.review-actions .quiet-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 43px;
+}
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .support .support-banner {
+    padding: 1.45rem;
+  }
+}
+@media (max-width: 600px) {
+  .support-form .form-field :is(input, textarea, .choice) {
+    font-size: 1rem;
+  }
+  .form-end .action-link {
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+  .form-end p {
+    max-width: none;
+  }
+  .review-actions > * {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.control-loader {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.control-loader::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid var(--line);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-loader::before {
+    animation: none;
+  }
+}

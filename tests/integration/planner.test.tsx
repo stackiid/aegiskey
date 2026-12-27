@@ -19,9 +19,9 @@ it("invalidates and recovers a blank character pool", async () => {
 it("invalidates unsafe custom separators and accepts punctuation", async () => {
   const user = userEvent.setup();
   render(<GeneratorPage format={formats[1]} />);
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Separator" }),
-    "custom",
+  await user.click(screen.getByRole("combobox", { name: "Separator" }));
+  await user.click(
+    document.querySelector('[role=option][data-value="custom"]')!,
   );
   const value = screen.getByLabelText("Custom separator");
   await user.clear(value);
@@ -60,13 +60,11 @@ it("models actual wordlist lengths and distinguishes fixed formatting from indep
   render(<GeneratorPage format={formats[1]} />);
   expect(screen.getByText("64.6")).toBeDefined();
   expect(screen.getByText("19–49 characters")).toBeDefined();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Separator" }),
-    "_",
-  );
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Letter case" }),
-    "uppercase",
+  await user.click(screen.getByRole("combobox", { name: "Separator" }));
+  await user.click(document.querySelector('[role=option][data-value="_"]')!);
+  await user.click(screen.getByRole("combobox", { name: "Letter case" }));
+  await user.click(
+    document.querySelector('[role=option][data-value="uppercase"]')!,
   );
   expect(screen.getByText("64.6")).toBeDefined();
   expect(screen.getByRole("img", { name: /Format example/ }).textContent).toBe(
@@ -76,16 +74,14 @@ it("models actual wordlist lengths and distinguishes fixed formatting from indep
   await user.click(screen.getByRole("checkbox", { name: "Symbol" }));
   expect(screen.getByText("71.5")).toBeDefined();
   expect(screen.getByText("21–51 characters")).toBeDefined();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Placement" }),
-    "between",
+  await user.click(screen.getByRole("combobox", { name: "Placement" }));
+  await user.click(
+    document.querySelector('[role=option][data-value="between"]')!,
   );
   expect(screen.getByText("92.2")).toBeDefined();
   expect(screen.getByText("27–57 characters")).toBeDefined();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Separator" }),
-    "",
-  );
+  await user.click(screen.getByRole("combobox", { name: "Separator" }));
+  await user.click(document.querySelector('[role=option][data-value=""]')!);
   expect(screen.getByText("Unavailable")).toBeDefined();
   expect(screen.getByText(/Joined words/)).toBeDefined();
 });

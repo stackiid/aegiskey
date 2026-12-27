@@ -117,11 +117,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.generator-layout .extra-quantity {
-  font-size: 0.84rem;
-  padding-left: 0.56rem;
-  margin-top: 0.5rem;
-}
+
 .preset-list {
   display: flex;
   flex-wrap: wrap;
@@ -164,16 +160,7 @@
   font-weight: 650;
   color: #cde4d0;
 }
-.output-heading select {
-  border: 1px solid #638873;
-  border-radius: 7px;
-  min-height: 38px;
-  padding: 0.32rem 0.48rem;
-  background: #103426;
-  color: #fff;
-  min-width: 58px;
-  font: 600 0.9rem var(--mono);
-}
+
 .output-empty,
 .output-list {
   background: #0d2e23;

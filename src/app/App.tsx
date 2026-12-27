@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useRef } from "react";
+import { NotificationProvider } from "../components/Notifications";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import type { ReactElement } from "react";
 import { useTheme } from "./useTheme";
 import { useRoute, titleFor } from "./router";
@@ -11,9 +12,30 @@ import { About } from "../pages/About";
 import { Security } from "../pages/Security";
 import { Privacy } from "../pages/Privacy";
 import { Terms } from "../pages/Terms";
-import { Contact } from "../pages/Contact";
+
 import { NotFound } from "../pages/NotFound";
 import { Strength } from "../pages/Strength";
+const Contact = lazy(() =>
+  import("../pages/Contact").then(
+    (m) => ({ default: m.Contact }),
+    () => ({
+      default: function OfflineSupport() {
+        return (
+          <section className="shell page">
+            <h1>Support unavailable</h1>
+            <p className="page-intro">
+              Reconnect and reload to open the support form. You can still use
+              the generators.
+            </p>
+            <button className="quiet-btn" onClick={() => location.reload()}>
+              Reload
+            </button>
+          </section>
+        );
+      },
+    }),
+  ),
+);
 const staticPages = new Map<string, ReactElement>(
   Object.entries({
     "/": <Home />,
@@ -22,7 +44,17 @@ const staticPages = new Map<string, ReactElement>(
     "/security": <Security />,
     "/privacy-policy": <Privacy />,
     "/terms": <Terms />,
-    "/contact": <Contact />,
+    "/contact": (
+      <Suspense
+        fallback={
+          <p className="shell page" role="status">
+            Loading support…
+          </p>
+        }
+      >
+        <Contact />
+      </Suspense>
+    ),
     "/strength-checker": <Strength />,
   }),
 );
@@ -49,9 +81,9 @@ export function App() {
       <Header key={visit} path={path} theme={theme} toggle={toggle} />
       <PrivacyNotice />
       <main id="main" ref={main} tabIndex={-1}>
-        <Fragment key={visit}>
+        <NotificationProvider key={visit}>
           {format ? <GeneratorPage format={format} /> : page}
-        </Fragment>
+        </NotificationProvider>
       </main>
       <Footer />
     </>

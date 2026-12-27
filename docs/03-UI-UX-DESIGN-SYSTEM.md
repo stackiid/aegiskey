@@ -16,14 +16,20 @@ Manrope is self-hosted. Georgia and a system monospace face distinguish the tagl
 ## Interaction patterns
 
 - Keep the range label separate from its live numeric value. Zero-length settings show an explanation and withhold results.
-- Use labeled native checkboxes, radios, selects and switches for options. Use a native dialog for expanded explanatory text, including Escape dismissal and focus restoration.
+- Use labeled checkboxes and switches. The select-only combobox controls a themed listbox. Use a native dialog for expanded explanatory text, including Escape dismissal and focus restoration.
 - The narrow header uses a disclosure button with an expanded state. Following a route moves focus to main. The skip button bypasses navigation.
 - Keep the strength progress bar labeled with an adjacent text stage and a visible level number. Use a live status for loading, copy feedback and errors. Never place a secret in a live announcement.
 - Keep dismissible feedback available long enough to read. Disable unavailable operations and provide the reason beside the control. The initial support page provides information while no recipient is configured.
 
-Spacing adapts through CSS custom properties and clamp expressions. The page uses a single column on phones. At 700px the header and main content can share rows. At 1000px the four model cards share one row. Test 320, 360, 390, 430, 768, 1024, 1280 and 1440px. Body text wraps and cards shrink without requiring horizontal scroll. Reduced motion suppresses animation and transitions. Print styles exclude designated sensitive content.
+Spacing adapts through CSS custom properties and clamp expressions. The page uses a single column on phones. At 700px the main content can share rows. The fixed header uses its full menu from 850px. At 1000px the four model cards share one row. Test 320, 360, 390, 430, 768, 1024, 1280 and 1440px. Body text wraps and cards shrink without requiring horizontal scroll. Reduced motion suppresses animation and transitions. Print styles exclude designated sensitive content.
 
 The application follows the system theme until the visitor chooses a theme. Changing routes must preserve that choice even if browser storage is blocked. The first-visit notice is inline so it neither traps focus nor covers the controls.
+
+## Shared controls
+
+The select button keeps focus while the menu appears above or below it. Arrows, Home, End, Page Up, Page Down and typing move the highlight. Enter, Space and Tab accept the highlighted option. Escape and outside clicks dismiss without committing. A check identifies the current choice. Scroll tracks and thumbs use separate colors on result panels. System-managed overlay scrollbars can follow device settings.
+
+The footer groups generator, resource and support links. Back to top focuses the brand. The article index keeps section headings below the fixed header. Shared notifications accept predefined keys only, include a close button, and pause their timer on keyboard focus. Text and backgrounds switch immediately on theme changes to preserve contrast.
 
 ## Motion
 

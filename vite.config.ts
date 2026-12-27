@@ -1,6 +1,19 @@
+import { readFileSync } from "node:fs";
+import { contactUrl } from "./src/features/contact.ts";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+// A single edit to the literal form action also updates the production CSP.
+const contact = readFileSync(
+  new URL("./src/pages/Contact.tsx", import.meta.url),
+  "utf8",
+);
+const action = contact.match(/<form\s+action="([^"]+)"/)?.[1];
+const destination = contactUrl(action ?? null);
+if (!destination && action !== "https://formspree.io/f/YOUR_FORM_ID")
+  throw new Error(
+    "Expected a Formspree action URL in Contact.tsx. See FORMSPREE.md.",
+  );
 const policy = [
   "default-src 'none'",
   "script-src 'self'",
@@ -8,7 +21,7 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self'",
   "font-src 'self'",
-  "connect-src 'none'",
+  destination ? `connect-src ${destination}` : "connect-src 'none'",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",

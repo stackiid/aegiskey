@@ -1,3 +1,4 @@
+import { Select } from "../../components/Select";
 import { useState, useEffect } from "react";
 import { ModelReading } from "../../components/ModelReading";
 import { Range } from "../../components/Range";
@@ -205,40 +206,37 @@ export function PassphraseGenerator({
         <div className="phrase-fields">
           <div className="field">
             <label htmlFor="case">Letter case</label>
-            <select
-              className="control-select"
+            <Select
+              label="Letter case"
               id="case"
+              options={[
+                ["capitalize", "Capitalize"],
+                ["lowercase", "lowercase"],
+                ["uppercase", "UPPERCASE"],
+              ]}
               value={mode}
-              onChange={(e) =>
+              onChange={(value) =>
                 update({
                   mode:
-                    caseModes.find((item) => item === e.currentTarget.value) ??
-                    "capitalize",
+                    caseModes.find((item) => item === value) ?? "capitalize",
                 })
               }
-            >
-              <option value="capitalize">Capitalize</option>
-              <option value="lowercase">lowercase</option>
-              <option value="uppercase">UPPERCASE</option>
-            </select>
+            />
           </div>
           <div className="field">
             <label htmlFor="separator">Separator</label>
-            <select
+            <Select
+              label="Separator"
               id="separator"
-              className="control-select"
+              options={[
+                ...separators,
+                ["", "No separator"],
+                ["custom", "Custom"],
+              ]}
               disabled={length < 2}
               value={separator}
-              onChange={(e) => update({ separator: e.currentTarget.value })}
-            >
-              {separators.map(([value, label]) => (
-                <option value={value} key={value}>
-                  {label}
-                </option>
-              ))}
-              <option value="">No separator</option>
-              <option value="custom">Custom</option>
-            </select>
+              onChange={(value) => update({ separator: value })}
+            />
           </div>
         </div>
         {separator === "custom" && length > 1 && (
@@ -279,22 +277,16 @@ export function PassphraseGenerator({
                   {key === "digits" ? "Digit" : "Symbol"}
                 </label>
                 {settings[key] > 0 && (
-                  <select
-                    aria-label={
-                      key === "digits" ? "Extra digits" : "Extra symbols"
-                    }
-                    className="control-select extra-quantity"
-                    value={settings[key]}
-                    onChange={(e) =>
-                      update({ [key]: Number(e.currentTarget.value) })
-                    }
-                  >
-                    {[1, 2, 3, 4].map((n) => (
-                      <option key={n} value={n}>
-                        {n} {n === 1 ? key.slice(0, -1) : key}
-                      </option>
-                    ))}
-                  </select>
+                  <Select
+                    label={key === "digits" ? "Extra digits" : "Extra symbols"}
+                    variant="extra"
+                    options={[1, 2, 3, 4].map((n) => [
+                      String(n),
+                      n + " " + (n === 1 ? key.slice(0, -1) : key),
+                    ])}
+                    value={String(settings[key])}
+                    onChange={(value) => update({ [key]: Number(value) })}
+                  />
                 )}
               </div>
             ))}
@@ -308,21 +300,20 @@ export function PassphraseGenerator({
         {!!(digits || symbols) && (
           <div className="field">
             <label htmlFor="placement">Placement</label>
-            <select
-              className="control-select"
+            <Select
+              label="Placement"
               id="placement"
+              options={[
+                ["end", "Once at the end"],
+                ["between", "Between every pair of words"],
+                ["random", "In one random gap"],
+              ]}
               disabled={!canPlace}
               value={canPlace ? placement : "end"}
-              onChange={(e) =>
-                update({
-                  placement: e.currentTarget.value as Settings["placement"],
-                })
+              onChange={(value) =>
+                update({ placement: value as Settings["placement"] })
               }
-            >
-              <option value="end">Once at the end</option>
-              <option value="between">Between every pair of words</option>
-              <option value="random">In one random gap</option>
-            </select>
+            />
           </div>
         )}
         {length === 1 && (
@@ -333,17 +324,16 @@ export function PassphraseGenerator({
         {hosted ? (
           <div className="field">
             <label htmlFor="wordlist">Wordlist</label>
-            <select
-              className="control-select"
+            <Select
+              label="Wordlist"
               id="wordlist"
+              options={[
+                ["local", "Offline list · 7,772 words"],
+                ["online", "Refresh online when generating"],
+              ]}
               value={online ? "online" : "local"}
-              onChange={(e) =>
-                update({ online: e.currentTarget.value === "online" })
-              }
-            >
-              <option value="local">Offline list · 7,772 words</option>
-              <option value="online">Refresh online when generating</option>
-            </select>
+              onChange={(value) => update({ online: value === "online" })}
+            />
             {online && (
               <small>
                 Generate requests vocabulary from Random Word API when needed.
