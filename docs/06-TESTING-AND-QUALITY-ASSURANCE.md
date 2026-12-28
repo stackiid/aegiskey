@@ -54,8 +54,10 @@ The routing regression changes tools and immediately goes Back. A second regress
 
 **tests/unit/contact.test.ts** verifies validation, endpoint rejection, the field allowlist and status interpretation. **tests/integration/interface.test.tsx** covers keyboard navigation, timed feedback, draft disposal and the guide index. Verify delivery to the actual inbox separately after the owner configures the public form.
 
-## Release checks in 5.2
+## Release checks in 5.3
 
 Run `npm run check:release` after a production build. It verifies page titles, descriptions, static links, icons, share image, default asset budgets, crawler files and the hashed startup code. A build with `SITE_URL` also checks the sitemap. Run `npm run check:secrets` from the repository root. Run `npm run check:speed` with Chromium and port 4187 available, separately from the browser suite. The benchmark records five fresh contexts at each viewport and reports median load, paint and layout shift. Production measurements depend on the host and device.
 
 **tests/e2e/launch.spec.ts** verifies the server 404, direct entry pages, asset references, internal links, preference changes and analytics safeguards. The configured event destination and the Formspree submission tests use intercepted requests. See [the release checklist](../LAUNCH-CHECKLIST.md) for scope and limitations.
+
+**tests/e2e/loading.spec.ts** holds and fails the main CSS and JavaScript requests independently, checks that the shield remains centered while its ring rotates and exercises the reload path. It also tests cancellation, reduced motion, mobile reversal, keyboard focus, the configured form and the portfolio link. Test submissions are intercepted in the browser.

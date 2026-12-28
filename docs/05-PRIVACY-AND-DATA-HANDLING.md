@@ -39,3 +39,5 @@ The page replaces the grade on every edit and hides revealed text when the docum
 A configured public Formspree action receives the six contact fields and an empty spam trap on explicit submission. It can also receive network metadata. Browser code omits cookies and referrer. The offline file and unconfigured builds support local draft review. Copy draft explicitly writes the draft to the clipboard. The operator must set and disclose retention terms, verify provider controls, and honor reply preferences.
 
 Clipboard history, downloaded files and privileged browser extensions are outside the application's control.
+
+The support address and portfolio URL are public links. Clicking the email address opens the visitor’s configured mail application. The portfolio is an external link with a suppressed referrer. The contact form remains a separate delivery channel. The support email shown on the page cannot change a Formspree recipient.

@@ -66,7 +66,13 @@ for (const path of publicRoutes) {
  <meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${imageText}">
  <!-- end-site-tags -->`;
+  // Fetch the app sheet at high priority without blocking the inline loader.
   const html = source
+    .replace(
+      '<link rel="stylesheet"',
+      '<link rel="stylesheet" id="app-css" media="print" fetchpriority="high"',
+    )
+    .replace('<script type="module"', '<script type="module" id="app-entry"')
     .replaceAll('href="./', 'href="' + prefix)
     .replaceAll('src="./', 'src="' + prefix)
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
@@ -110,7 +116,7 @@ for (const path of publicRoutes) {
 }
 // Requests for arbitrary server paths do not have a known relative depth.
 const base = site?.pathname ?? "/project/";
-const page404 = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+const page404 = `<!doctype html><html lang="en" data-static-error><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">${prelude}
 <title>Page not found | AegisKey</title><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">

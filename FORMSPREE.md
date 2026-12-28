@@ -1,26 +1,20 @@
-# AegisKey 5.2 | Connect the contact form
+# AegisKey 5.3 | Contact delivery
 
-The one URL to edit is in **src/pages/Contact.tsx**. Open that file and search for `action="https://formspree.io/f/YOUR_FORM_ID"`.
+## 1. Confirm the configured destination
 
-## 1. Set the form action
-
-Create or select a form in [Formspree](https://formspree.io/), confirm its recipient and copy its public form endpoint. Use the HTTPS address ending in your form ID. No private key belongs in the source.
-
-The supplied form begins with this action.
+The hosted form in **src/pages/Contact.tsx** already uses the supplied public Formspree endpoint.
 
 ```tsx
 <form
-  action="https://formspree.io/f/YOUR_FORM_ID"
+  action="https://formspree.io/f/mnpvdnvd"
   method="post"
 ```
 
-Replace only the quoted URL in **Contact.tsx**. For example, if the form ID were `abcd1234`, the edited line would read
+The [direct email link](mailto:iubaidahmad303@gmail.com) opens the visitor’s email application. The [developer portfolio](https://stackiid.github.io/portfolio/) opens in a separate tab. Both public values live in **src/app/contactDetails.ts**.
 
-```text
-action="https://formspree.io/f/abcd1234"
-```
+Formspree controls the actual destination inbox separately. In the Formspree dashboard, confirm that form **mnpvdnvd** routes mail to **iubaidahmad303@gmail.com** if this is the intended inbox. The release test intercepted delivery and checked the request destination without contacting the provider.
 
-The ID above illustrates the format. Use your own endpoint. Keep the double quotes and the action as the first attribute. The build reads this line to allow contact delivery only to the exact configured destination. Optional analytics use a separate permission. Leave all other files unchanged, including the placeholder check in the validator. Avoid a project-wide find and replace.
+To change the form later, replace only the quoted URL in **src/pages/Contact.tsx**. Keep the double quotes and the action as the first attribute. The build reads the URL and updates the allowed contact destination in its content security policy. Update the expected public endpoint in **tests/e2e/loading.spec.ts** after a deliberate change. Never embed private credentials.
 
 ## 2. Check the hosted form
 
@@ -48,7 +42,7 @@ Configure validation and spam filtering in Formspree. The browser checks improve
 ## 3. Publish with GitHub Pages
 
 1. In the **project** repository, keep **package.json**, **src**, **public** and **.github/workflows/pages.yml** at the repository root. If you extracted the ZIP, use the contents of its AegisKey folder. Include the dotfiles. The workflow builds its own copy of **dist**.
-2. Commit the updated form action and push to your default branch. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the publishing source.
+2. Commit the project files and push to your default branch. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the publishing source.
 3. Open **Actions → Verify and publish AegisKey → Run workflow**. Choose the default branch and run it. Pull requests and pushes to main run checks only. The manual run publishes only after verification succeeds.
 4. Check **Settings → Pages → Enforce HTTPS** and open the URL from the publish job. Visit **Contact** and submit a harmless test message to your own form. Verify the dashboard and inbox. Never include credentials.
 

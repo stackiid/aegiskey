@@ -1,8 +1,8 @@
+import { developerPortfolio } from "../app/contactDetails";
 import { hrefFor, brandIcon } from "../app/links";
 import { useEffect, useRef, useState } from "react";
 import {
-  faBars,
-  faXmark,
+  faArrowUpRightFromSquare,
   faSun,
   faMoon,
   faArrowRight,
@@ -33,17 +33,32 @@ export function Brand() {
 }
 export function Header({
   path,
+  visit,
   theme,
   toggle,
 }: {
   path: string;
+  visit: number;
   theme: Theme;
   toggle: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [menuVisit, setMenuVisit] = useState<number | null>(null);
+  const open = menuVisit === visit;
+  const [mobile, setMobile] = useState(
+    () => window.matchMedia("(width < 850px)").matches,
+  );
   const menuButton = useRef<HTMLButtonElement>(null);
-  const close = () => setOpen(false);
+  const close = () => setMenuVisit(null);
   const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(width < 850px)");
+    const resize = () => {
+      setMobile(media.matches);
+      setMenuVisit(null);
+    };
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
   useEffect(() => {
     if (!open) return;
     function away(event: Event) {
@@ -51,17 +66,11 @@ export function Header({
         event.target instanceof Node &&
         !header.current?.contains(event.target)
       )
-        setOpen(false);
+        setMenuVisit(null);
     }
-    const desktop = window.matchMedia("(min-width: 850px)");
-    function resize() {
-      setOpen(false);
-    }
-    desktop.addEventListener("change", resize);
     document.addEventListener("pointerdown", away);
     document.addEventListener("focusin", away);
     return () => {
-      desktop.removeEventListener("change", resize);
       document.removeEventListener("pointerdown", away);
       document.removeEventListener("focusin", away);
     };
@@ -85,6 +94,7 @@ export function Header({
         <nav
           aria-label="Primary"
           id="primary-links"
+          inert={mobile && !open}
           className={open ? "nav open" : "nav"}
           onKeyDown={(event) => {
             if (
@@ -136,7 +146,7 @@ export function Header({
             aria-expanded={open}
             aria-controls="primary-links"
             aria-label={open ? "Close navigation" : "Open navigation"}
-            onClick={() => setOpen(!open)}
+            onClick={() => setMenuVisit(open ? null : visit)}
             onKeyDown={(event) => {
               if (open && event.key === "Tab" && !event.shiftKey) {
                 event.preventDefault();
@@ -146,7 +156,11 @@ export function Header({
               }
             }}
           >
-            <Icon icon={open ? faXmark : faBars} />
+            <span className="menu-glyph" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
           </button>
         </div>
       </div>
@@ -216,6 +230,15 @@ export function Footer({ manage }: { manage: () => void }) {
                   {label}
                 </a>
               ))}
+              {title === "Resources" && (
+                <a
+                  href={developerPortfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Developer portfolio <Icon icon={faArrowUpRightFromSquare} />
+                </a>
+              )}
               {title === "Help & legal" && (
                 <button type="button" className="privacy-link" onClick={manage}>
                   Privacy choices
@@ -225,9 +248,7 @@ export function Footer({ manage }: { manage: () => void }) {
           ))}
         </div>
         <div className="footer-rail">
-          <span>
-            © {year} AegisKey <span className="release-tag">v5.2</span>
-          </span>
+          <span>© {year} AegisKey</span>
           <span className="footer-local">
             <Icon icon={faLock} /> Local generation <i /> No tracking cookies
           </span>

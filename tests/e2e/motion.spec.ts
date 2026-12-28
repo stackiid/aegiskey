@@ -22,6 +22,15 @@ async function watchMotion(
     document.addEventListener("transitionrun", (e) => {
       events.push(e.propertyName);
       if (
+        e.propertyName === "clip-path" &&
+        e.target instanceof Element &&
+        e.target.matches(".nav")
+      ) {
+        events.push(
+          e.target.classList.contains("open") ? "menu-enter" : "menu-exit",
+        );
+      }
+      if (
         e.target instanceof Element &&
         e.target.matches(".theme-icon") &&
         e.propertyName === "transform"
@@ -104,6 +113,7 @@ test("theme, dialog, mobile menu and page transitions leave focus and history in
     .getByText("Generators")
     .click();
   await expect(page.getByRole("main")).toBeFocused();
+  await expect.poll(() => readEvents(page)).toContain("menu-exit");
   await expect.poll(() => readEvents(page)).toContain("page-enter");
   await page
     .getByRole("link", { name: "Character password", exact: true })

@@ -39,15 +39,59 @@ header.header {
   color: var(--brand);
   background: var(--hover);
 }
-@media (max-width: 849px) {
-  .header .nav.open {
+@media (width < 850px) {
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100dvh;
+    background: #081c1661;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 340ms ease;
+  }
+  .header:has(.nav.open)::before {
+    opacity: 1;
+  }
+  .header .nav {
     padding-block: 1rem;
     gap: 3px;
     max-height: calc(100dvh - var(--header-height));
     overflow: auto;
     overscroll-behavior: contain;
   }
-  .header .nav.open a {
+  .nav:not(.open) {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-14px);
+    clip-path: inset(0 0 100%);
+  }
+  .nav.open {
+    clip-path: inset(0 0 -32px);
+  }
+  .menu-glyph {
+    display: grid;
+    gap: 4px;
+  }
+  .menu-glyph i {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  [aria-expanded="true"] .menu-glyph i:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+  [aria-expanded="true"] .menu-glyph i:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  [aria-expanded="true"] .menu-glyph i:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  .header .nav a {
     padding: 0.8rem 1rem;
     font-size: 1rem;
   }
@@ -215,11 +259,14 @@ svg.icon.lock-icon {
   height: 3px;
   border-radius: 50%;
 }
-.release-tag {
-  font: 0.71rem/1 var(--mono);
-  padding: 0.28rem 0.4rem;
-  border: 1px solid #486757;
-  border-radius: 6px;
+.footer-grid nav a[target] .icon {
+  width: 0.76em;
+  height: 0.76em;
+  margin-left: 0.2em;
+  vertical-align: baseline;
+}
+.article a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }
 @media (max-width: 930px) {
   .footer-grid {

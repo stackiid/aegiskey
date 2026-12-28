@@ -337,3 +337,11 @@
     animation: none;
   }
 }
+
+.support-links .contact-email span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.support-links a .icon {
+  flex: none;
+}

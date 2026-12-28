@@ -52,3 +52,9 @@ The animated dial tracks length. Group counts and the colored bar describe the e
 The sample field is masked initially. Its Show or Hide button describes the next action. Clear remains available during analysis. On narrow screens the report follows the input and meter in one column. Both parts are hidden in print. The whole field has a visible focus outline and the reveal action has its own keyboard focus.
 
 The result uses six segments with one active color for each level, progressing from deep red through red-orange, amber, yellow-green and green to deep green. The level and denominator accompany the text. A polite status announces the assessment without reading the sample. An active segment fills in 230 ms, staggered by 32 ms per position. Reduced motion skips the sweep. Forced colors use the system foreground. Text and controls never wait for motion.
+
+## Startup and navigation motion
+
+The startup shell uses a centered SVG shield, two rotating tracks and a small status line. It follows the selected theme and offers Reload if a download stalls or fails. A failed request stops the dial. The shield remains still for reduced motion. A page is usable immediately once ready, even during the 300 ms fade. The loader is removed from the accessibility tree when the fade begins.
+
+Under 850 px the header stays mounted across routes. The panel opens in 440 ms and closes in 320 ms. Links enter in sequence and the hamburger becomes a close icon. A second tap reverses an unfinished transition. Closed links become inert immediately. Escape returns focus to the trigger. Selecting a page keeps focus on the new main content.

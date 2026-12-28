@@ -33,7 +33,7 @@ test("the fixed header, same-route footer links and back to top work without los
   await expect(page.locator("header")).toHaveCSS("position", "fixed");
   expect((await page.locator("header").boundingBox())?.y).toBe(0);
   const paths = await page
-    .locator("footer a")
+    .locator('footer a[href^="/project/"]')
     .evaluateAll((nodes) =>
       nodes.map(
         (el) =>

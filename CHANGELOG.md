@@ -1,5 +1,13 @@
 # Development record
 
+## 5.3 | 13 December 2026
+
+- Connected the hosted form to the supplied public Formspree endpoint. Added a direct email link on Contact and Privacy, and linked the developer portfolio from Contact and the footer.
+- Kept the header mounted through navigation so mobile links can slide closed. Added a reversible hamburger transition, staggered links, a dimmed background and explicit keyboard handling.
+- Added the centered shield loader with rotating rings and a retry action. Its visuals are embedded in the HTML, so the loader can display even when CSS or JavaScript is still downloading. The first page clears it on readiness. Later slow page imports can reuse it.
+- Removed release labels and internal preference key names from the interface. Existing choices are still read from the same storage keys.
+- Added browser tests for slow and failed startup requests, retry, interrupted navigation, reduced motion, provider submission and public links. The tests intercept all contact submissions.
+
 ## 5.2 | 13 December 2026
 
 - Added a shield and keyhole SVG, five PNG icon sizes, a web manifest and a compressed 1200 × 630 social preview.

@@ -19,6 +19,99 @@
     <title>AegisKey | Private password toolkit</title>
   </head>
   <body>
+    <div id="site-loader">
+      <div class="scanner" aria-hidden="true">
+        <svg
+          class="scale"
+          viewBox="0 0 168 168"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle
+            cx="84"
+            cy="84"
+            r="77"
+            stroke-width="5"
+            pathLength="96"
+            stroke-dasharray=".18 .82"
+            opacity=".58"
+          />
+          <circle
+            cx="84"
+            cy="84"
+            r="77"
+            stroke-width="11"
+            pathLength="12"
+            stroke-dasharray=".036 .964"
+          />
+          <circle
+            cx="84"
+            cy="84"
+            r="53"
+            pathLength="12"
+            stroke-dasharray=".85 .15"
+            opacity=".38"
+          />
+        </svg>
+        <svg
+          class="arc"
+          viewBox="0 0 168 168"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle cx="84" cy="84" r="65" opacity=".17" stroke-width="2" />
+          <g stroke-linecap="round">
+            <circle
+              cx="84"
+              cy="84"
+              r="65"
+              pathLength="100"
+              stroke-dasharray="22 78"
+              stroke-width="3.5"
+              transform="rotate(-112 84 84)"
+            />
+            <circle
+              cx="84"
+              cy="84"
+              r="65"
+              pathLength="100"
+              stroke-dasharray="13 87"
+              stroke-width="2.5"
+              transform="rotate(65 84 84)"
+              opacity=".64"
+            />
+            <path
+              d="M49.56 28.88l-2.83 1.87m-6 4.75-1.45 1.35"
+              stroke-width="3"
+            />
+          </g>
+          <circle
+            cx="138.51"
+            cy="48.6"
+            r="8"
+            fill="currentColor"
+            opacity=".17"
+            stroke="none"
+          />
+          <circle
+            cx="138.51"
+            cy="48.6"
+            r="4.1"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+        <span class="shield"><!-- aegis-shield --></span>
+      </div>
+      <strong>Aegis<span>Key</span></strong>
+      <div role="status">
+        <div class="readiness">Loading toolkit</div>
+        <div class="load-error">
+          AegisKey couldn’t load. Check your connection and try again.
+        </div>
+      </div>
+      <button type="button" class="retry-load">Reload</button>
+    </div>
     <div id="root"></div>
     <noscript
       >Enable JavaScript to use the AegisKey generators and strength

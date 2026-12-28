@@ -1,3 +1,4 @@
+import { supportEmail } from "../app/contactDetails";
 import { analyticsAvailable } from "../features/analytics";
 import { hrefFor } from "../app/links";
 import { Article } from "../components/Article";
@@ -9,12 +10,11 @@ export function Privacy() {
     >
       <h2>Cookies and preferences</h2>
       <p>
-        AegisKey sets no cookies. We store your privacy choice in local storage
-        under <code>aegiskey:notice-ack:v1</code>. If you select Remember theme,
-        we also store light or dark under <code>aegiskey:theme:v1</code>.
-        Essential only removes the saved theme. These settings last until you
-        change them or clear site data. When storage is blocked, choices work
-        for the current tab.
+        AegisKey sets no cookies. Your browser keeps your privacy choice in
+        local storage. If you select Remember theme, it also saves your light or
+        dark preference. Essential only removes the saved theme. These settings
+        last until you change them or clear site data. When storage is blocked,
+        choices work for the current tab.
       </p>
       <p>
         Use Privacy choices in the footer to review or change these settings.
@@ -73,7 +73,7 @@ export function Privacy() {
       <h2>Optional vocabulary refresh</h2>
       <p>
         The downloadable HTML uses only its built-in wordlist. On the hosted
-        version, choosing online refresh and generating a phrase may request
+        site, choosing online refresh and generating a phrase may request
         vocabulary from random-word-api.herokuapp.com. The provider receives
         ordinary network metadata. The request contains no settings, password,
         phrase or checker input. The local list is used if the refresh fails.
@@ -100,9 +100,12 @@ export function Privacy() {
       </p>
       <h2>Questions and changes</h2>
       <p>
-        Last updated 12 December 2026. For questions about a submitted message,
+        Last updated 13 December 2026. For questions about a submitted message,
         including how long it is kept or how to request deletion, choose Privacy
-        and security on the <a href={hrefFor("/contact")}>contact page</a>.
+        and security on the <a href={hrefFor("/contact")}>contact page</a> or
+        email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. Direct
+        email opens your mail app and goes through your email provider. Leave
+        out passwords and PINs.
       </p>
     </Article>
   );

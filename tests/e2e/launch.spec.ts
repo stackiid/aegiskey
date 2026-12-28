@@ -26,6 +26,10 @@ test("all public directories, assets and rendered site links resolve under /proj
     const response = await page.goto(target.href);
     expect(response?.status()).toBe(200);
     await expect(page.locator("main h1")).toBeVisible();
+    await expect(page.locator("body")).not.toHaveText(/\bv\d+(?:\.\d+)+\b/i, {
+      useInnerText: true,
+    });
+    await expect(page.locator(".release-tag")).toHaveCount(0);
     await expect(page).toHaveTitle(titleFor(path));
     await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
       "href",
@@ -46,6 +50,8 @@ test("all public directories, assets and rendered site links resolve under /proj
       if (new URL(url).origin === target.origin) {
         expect(urls.has(url), url).toBe(true);
         internal.add(url);
+      } else if (url.startsWith("mailto:")) {
+        expect(url).toBe("mailto:iubaidahmad303@gmail.com");
       } else expect(url.startsWith("https://")).toBe(true);
     }
     expect(

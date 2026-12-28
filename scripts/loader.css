@@ -1,0 +1,174 @@
+/* Inlined into the document so the gauge can draw before any asset arrives. */
+#site-loader {
+  --screen: #fafbf7;
+  --ink-load: #163d31;
+  --signal: #217354;
+  --bright: #24835c;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  overflow: auto;
+  padding: 18px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse 265px 235px at center,
+      color-mix(in srgb, var(--bright) 8%, transparent),
+      transparent
+    ),
+    var(--screen);
+  color: var(--ink-load);
+  font:
+    600 16px/1.45 system-ui,
+    sans-serif;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-theme="dark"] #site-loader {
+  --screen: #101d19;
+  --ink-load: #ebf9e7;
+  --signal: #a9e3ac;
+  --bright: #8ff7b8;
+}
+#site-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--signal) 0.75px, transparent 1px)
+    center / 17px 17px;
+  mask-image: radial-gradient(
+    ellipse 310px 270px at center,
+    transparent 20%,
+    black 48%,
+    transparent
+  );
+  opacity: 0.19;
+  pointer-events: none;
+}
+[data-loading] #site-loader {
+  display: grid;
+  opacity: 1;
+  pointer-events: auto;
+}
+[data-loading="route"] #site-loader {
+  top: var(--header-height, 71px);
+  z-index: 48;
+}
+[data-loading="start"] #root,
+[data-loading="error"] #root {
+  visibility: hidden;
+}
+#site-loader .scanner {
+  position: relative;
+  width: clamp(96px, min(44vw, 30vh), 166px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--signal);
+}
+#site-loader .shield {
+  width: 37%;
+  display: grid;
+}
+#site-loader svg {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+#site-loader .scale,
+#site-loader .arc {
+  position: absolute;
+  inset: 0;
+  color: var(--signal);
+  overflow: visible;
+}
+#site-loader .arc {
+  color: var(--bright);
+}
+#site-loader strong {
+  font:
+    730 27px/1.25 system-ui,
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 18px 0 7px;
+}
+#site-loader strong span {
+  color: var(--signal);
+}
+#site-loader .readiness {
+  font:
+    600 11px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--signal);
+}
+#site-loader .readiness::after {
+  display: inline-block;
+  content: "";
+  height: 2px;
+  width: 0.7em;
+  background: currentColor;
+  margin-left: 0.3em;
+  vertical-align: baseline;
+}
+#site-loader .retry-load,
+#site-loader .load-error,
+[data-loading="error"] #site-loader .readiness {
+  display: none;
+}
+#site-loader .retry-load {
+  margin-top: 22px;
+  padding: 10px 19px;
+  border-radius: 9px;
+  border: 1px solid var(--signal);
+  color: var(--ink-load);
+  background: var(--screen);
+  font:
+    600 14px/1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+[data-loading="error"] #site-loader :is(.retry-load, .load-error),
+[data-loading][data-slow] #site-loader .retry-load {
+  display: block;
+}
+#site-loader .load-error {
+  max-width: 30ch;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #site-loader {
+    transition:
+      opacity 300ms ease,
+      display 300ms allow-discrete;
+  }
+  [data-loading] #site-loader {
+    transition: none;
+  }
+  #site-loader .arc {
+    animation: orbit 1.42s linear infinite;
+  }
+  #site-loader .scale {
+    animation: orbit 22s linear infinite reverse;
+  }
+  [data-loading="error"] #site-loader :is(.arc, .scale) {
+    animation: none;
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+@media print {
+  #site-loader {
+    display: none !important;
+  }
+}

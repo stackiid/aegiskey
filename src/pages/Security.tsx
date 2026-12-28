@@ -30,7 +30,7 @@ export function Security() {
         The passphrase generator uses the built-in list by default. With repeats
         disabled each draw has one fewer choice. Estimates ignore the position
         of random additions and are withheld for joined words with ambiguous
-        boundaries. An optional online refresh in the hosted version filters the
+        boundaries. An optional online refresh in the hosted site filters the
         provider's vocabulary against the approved list. All final selections
         happen locally.
       </p>

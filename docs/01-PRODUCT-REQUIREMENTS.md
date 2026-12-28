@@ -23,7 +23,7 @@ The application generates credentials in the browser. Users can select a format,
 
 The fixed header remains reachable while scrolling. The footer links to all twelve routes. Guide navigation moves focus without rewriting the address. A common combobox handles quantities, passphrase rules and the contact topic. Notifications use fixed text and never include user inputs or generated values.
 
-Contact validates name, email, category, subject and message. Reply consent is optional. The unconfigured hosted build and portable HTML allow draft review and explicit clipboard copying. A hosted build with an approved Formspree action sends only the contact fields. Successful submission clears the form. Failure keeps the draft for correction.
+Contact validates name, email, category, subject and message. Reply consent is optional. The portable HTML allows draft review and explicit clipboard copying. The configured hosted build sends only approved contact fields to Formspree. Successful submission clears the form. Failure keeps the draft for correction.
 
 ## Four delivery phases
 

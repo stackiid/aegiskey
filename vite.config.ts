@@ -34,11 +34,43 @@ const policy = [
   "base-uri 'none'",
   "form-action 'none'",
 ].join("; ");
+const inlineFile = (name: string) =>
+  readFileSync(new URL(name, import.meta.url), "utf8");
 export default defineConfig({
   base: "./",
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: "inline-startup",
+      transformIndexHtml: {
+        order: "post",
+        handler(html, ctx) {
+          const critical = inlineFile("./scripts/loader.css").replace(
+            /\s+/g,
+            " ",
+          );
+          const development = ctx.server
+            ? '<script id="boot" data-dev>' +
+              inlineFile("./scripts/boot.js") +
+              "</script>"
+            : "";
+          return html
+            .replace("<!-- aegis-shield -->", () =>
+              inlineFile("./public/favicon.svg"),
+            )
+            .replace(
+              "</head>",
+              () =>
+                '<style id="loader-styles">' +
+                critical +
+                "</style>" +
+                development +
+                "</head>",
+            );
+        },
+      },
+    },
     {
       name: "production-content-policy",
       apply: "build",

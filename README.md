@@ -1,6 +1,6 @@
 # AegisKey
 
-AegisKey 5.2 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
+AegisKey 5.3 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
 
 Start with [LAUNCH-CHECKLIST.md](./LAUNCH-CHECKLIST.md) for the release results, GitHub Pages path, privacy settings, deployment and remaining owner decisions.
 
@@ -10,9 +10,17 @@ Open **release/AegisKey-Preview.html** directly in a modern browser. It contains
 
 ## Contact and GitHub Pages
 
-Open [FORMSPREE.md](./FORMSPREE.md) for the exact form action, configuration steps and publishing checklist. Replace the public URL in **src/pages/Contact.tsx**. The unconfigured copy supports draft review and copying. The separate offline HTML never submits a form.
+The hosted contact form is configured for `https://formspree.io/f/mnpvdnvd`. It sends a message only after the visitor submits a valid form. The offline preview keeps draft review and copying local. [FORMSPREE.md](./FORMSPREE.md) covers recipient verification and testing.
+
+The contact page links to [iubaidahmad303@gmail.com](mailto:iubaidahmad303@gmail.com) and the [developer portfolio](https://stackiid.github.io/portfolio/). The portfolio also appears in the footer. Edit these two public links in **src/app/contactDetails.ts**.
 
 The workflow in **.github/workflows/pages.yml** verifies pull requests, pushes to main and manual runs. To publish, enable GitHub Actions in Pages settings and run **Verify and publish AegisKey** manually on the default branch. Only **dist** is deployed. Use the contents of the AegisKey directory as the root of the **project** repository, including the dotfiles. GitHub provides the account name at build time. The workflow assembles the public address as `https://<owner>.github.io/project/`.
+
+## Preview motion
+
+Below 850 px, open the menu and choose a page or tap the menu button again. The panel and menu icon animate both ways. Escape returns focus to the trigger. When the system requests reduced motion, controls go directly to their final state.
+
+On a fresh load, inline artwork can draw before the initial script or stylesheet arrives. The rings rotate around the shield until the first page is ready. Later, slow downloads of the support or checker page can show the same indicator. Loading follows the real requests, so the standalone preview or a warm cache may show it very briefly. To inspect it in development, serve the static build and reload with network throttling in browser developer tools. There is no artificial minimum wait.
 
 ## Generate a result
 
@@ -91,7 +99,7 @@ For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downl
 
 ## Release status
 
-Version 5.2 uses package version 5.2.0. It includes a Pages workflow and a tested contact flow. The owner supplies the public Formspree action, confirmed recipient and release decisions. Review site ownership, data retention and licensing before publishing. No external deployment, live provider receipt or independent security review has been performed.
+Version 5.3 uses package version 5.3.0. It includes a Pages workflow and a tested contact flow. The public form action is configured. Confirm the delivery inbox in Formspree. Review site ownership, data retention and licensing before publishing. No external deployment, live provider receipt or independent security review has been performed.
 
 ## Running the strength checks
 

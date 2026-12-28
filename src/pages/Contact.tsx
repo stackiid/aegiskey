@@ -1,8 +1,12 @@
+import { developerPortfolio, supportEmail } from "../app/contactDetails";
 import { hrefFor } from "../app/links";
 import "../styles/support.css";
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import {
   faArrowRight,
+  faArrowUpRightFromSquare,
+  faEnvelope,
+  faCode,
   faCircleCheck,
   faCircleExclamation,
   faClipboard,
@@ -56,6 +60,17 @@ function SupportLinks() {
           recovery codes and private keys.
         </p>
       </div>
+      <h2>Get in touch</h2>
+      <a className="contact-email" href={`mailto:${supportEmail}`}>
+        <Icon icon={faEnvelope} />
+        <span>{supportEmail}</span>
+        <Icon icon={faArrowRight} />
+      </a>
+      <a href={developerPortfolio} target="_blank" rel="noopener noreferrer">
+        <Icon icon={faCode} />
+        Developer portfolio
+        <Icon icon={faArrowUpRightFromSquare} />
+      </a>
       <h2>Quick answers</h2>
       {(
         [
@@ -246,9 +261,9 @@ export function Contact() {
       </div>
       <div className="contact-grid">
         <section className="support-card">
-          {/* Replace only the action URL here. See FORMSPREE.md before publishing. */}
+          {/* The build reads this public endpoint to generate the contact policy. */}
           <form
-            action="https://formspree.io/f/YOUR_FORM_ID"
+            action="https://formspree.io/f/mnpvdnvd"
             method="post"
             ref={form}
             className="support-form"

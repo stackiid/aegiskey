@@ -1,6 +1,6 @@
 # Deployment and maintenance
 
-Version 5.2 includes a GitHub Pages workflow, a static build and an offline HTML file. See [FORMSPREE.md](../FORMSPREE.md) for the one-line action change and Pages setup. No remote repository, Pages site, custom domain, Formspree recipient or production operator has been configured. Source and a prebuilt dist directory are included. Keep the externally facing project private until name, licensing and legal details are decided.
+Version 5.3 includes a GitHub Pages workflow, a static build and an offline HTML file. See [FORMSPREE.md](../FORMSPREE.md) for the configured public endpoint and Pages setup. The recipient inbox and live deployment have not been verified. Source and a prebuilt dist directory are included. Keep the externally facing project private until name, licensing and legal details are decided.
 
 ## Preview
 
