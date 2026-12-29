@@ -2,6 +2,7 @@ import "../styles/strength.css";
 import { hrefFor } from "../app/links";
 import { useNotify } from "../components/Notifications";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   faBookOpen,
   faEye,
@@ -214,7 +215,9 @@ export function Strength() {
     const hide = () => {
       if (document.hidden) setRevealed(false);
     };
-    const leave = () => clear();
+    // The browser can freeze the document as soon as pagehide returns.
+    // Commit the masked replacement field and empty report before then.
+    const leave = () => flushSync(() => clear());
     window.addEventListener("pagehide", leave);
     document.addEventListener("visibilitychange", hide);
     return () => {

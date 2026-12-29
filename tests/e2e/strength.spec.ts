@@ -22,11 +22,14 @@ async function enter(page: Page, kind: number | "row" | "unicode" | "long") {
   }, kind);
 }
 async function expectBlank(page: Page) {
-  expect(
-    await field(page).evaluate(
-      (e: HTMLInputElement) => e.value.length === 0 && e.type === "password",
-    ),
-  ).toBe(true);
+  await expect
+    .poll(() =>
+      field(page).evaluate((e: HTMLInputElement) => ({
+        empty: e.value.length === 0,
+        masked: e.type === "password",
+      })),
+    )
+    .toEqual({ empty: true, masked: true });
   await expect(page.getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
     "0",
@@ -180,11 +183,33 @@ test("rapid replacement, deleting, page exit, and navigating back discard earlie
   await expect(page.getByText("6 characters")).toBeVisible();
   await expect(page.getByText("Other letters")).toBeVisible();
   await page.getByRole("button", { name: "Show password" }).click();
-  await page.evaluate(() =>
+  await expect(field(page)).toHaveAttribute("type", "text");
+  // Inspect the DOM in the same task. A later browser round trip can hide
+  // an incomplete reset when the page is about to enter the back/forward cache.
+  const atExit = await field(page).evaluate((previous: HTMLInputElement) => {
     window.dispatchEvent(
       new PageTransitionEvent("pagehide", { persisted: true }),
-    ),
-  );
+    );
+    const current = document.querySelector<HTMLInputElement>("#check-input");
+    return {
+      previousEmpty: previous.value.length === 0,
+      replaced: !previous.isConnected,
+      empty: current?.value.length === 0,
+      masked: current?.type === "password",
+      score: document
+        .querySelector('[role="progressbar"]')
+        ?.getAttribute("aria-valuenow"),
+      reportCleared: !document.querySelector(".category-list"),
+    };
+  });
+  expect(atExit).toEqual({
+    previousEmpty: true,
+    replaced: true,
+    empty: true,
+    masked: true,
+    score: "0",
+    reportCleared: true,
+  });
   await expectBlank(page);
   await enter(page, 17);
   await page.getByRole("link", { name: "Generators", exact: true }).click();
