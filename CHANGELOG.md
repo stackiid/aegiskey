@@ -1,6 +1,12 @@
 # Changelog
 
-This record follows the project's release names. The package manifest uses three-part versions, so release 5.4 corresponds to `5.4.0`. Dates refer to packaged milestones.
+This record follows the project's release names. The package manifest uses three-part versions, so release 5.5 corresponds to `5.5.0`. Dates refer to packaged milestones.
+
+## 5.5 - 13 December 2026
+
+- Released the original code and documentation under the [MIT License](LICENSE) and declared the license in the package metadata.
+- Added the project license to the hosted notices and offline export. The terms page now offers the full text in both builds.
+- Added a release check that compares the hosted license with the repository copy. The third-party notices remain separate.
 
 ## 5.4 - 13 December 2026
 

@@ -629,3 +629,23 @@ svg.icon.lock-icon {
     line-height: 1.55;
   }
 }
+
+.project-license {
+  margin-block: 1.25rem 2rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+.project-license summary {
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  font-weight: 750;
+  color: var(--brand);
+}
+.project-license div {
+  white-space: pre-line;
+  padding: 0 1.25rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}

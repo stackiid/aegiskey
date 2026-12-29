@@ -48,6 +48,10 @@ npm run test:e2e
 
 Run `npm run check:speed` after changing startup code, fonts, route imports or assets. See [Testing](docs/06-testing.md) for the local server ports, browser setup and manual checks.
 
+## License and attribution
+
+AegisKey uses the [MIT License](LICENSE) for original code and documentation. Submit contributions you have the right to share under these terms. For third-party material, identify the source and license in your review and include the required notices. The build copies the root license into the public notices directory and embeds it in the offline file.
+
 ## Prepare the review
 
 Describe the user-visible result, affected pages, verification performed and remaining limitations. Include small, redacted light and dark screenshots for visual changes. Explain keyboard and narrow-screen behavior. Call out any change in what leaves the browser.

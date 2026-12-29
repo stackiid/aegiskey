@@ -270,3 +270,22 @@ test("HTTPS upgrade and opt-in reporting omit private values and stop on withdra
   expect(calls).toEqual(expected);
   expect(unexpected).toEqual([]);
 });
+
+test("the full project license is available from the terms page on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto("terms/");
+  const license = page.locator(".project-license");
+  const published = await page.request.get("notices/aegiskey.txt");
+  expect(published.ok()).toBe(true);
+  await license.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(license.locator("div")).toBeVisible();
+  expect((await license.locator("div").textContent())?.trim()).toBe(
+    (await published.text()).trim(),
+  );
+  expect(await license.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+});

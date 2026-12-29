@@ -17,6 +17,10 @@ import {
 } from "../src/app/pages.ts";
 const text = (name) => read("dist/" + name, "utf8");
 const html = text("index.html");
+const license = read("LICENSE", "utf8");
+assert.equal(JSON.parse(read("package.json", "utf8")).license, "MIT");
+assert(license.startsWith("MIT License"));
+assert.equal(text("notices/aegiskey.txt"), license);
 const site = html.match(/rel="canonical" href="(.*?)"/)?.[1];
 const hosted = site?.startsWith("https://");
 assert(hosted || site === "./", "Missing site URL");

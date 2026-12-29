@@ -2,7 +2,7 @@
 
 **Protection You Can Feel. Privacy You Can Trust.**
 
-AegisKey is a browser-based password toolkit. Generate a password for a new account, build a passphrase you can type, create a numeric PIN, or work within a site's character restrictions. A separate strength checker explains how familiar patterns affect a sample.
+AegisKey is an open-source password toolkit that runs in your browser. Generate a password for a new account, build a passphrase you can type, create a numeric PIN, or work within a site's character restrictions. A separate strength checker explains how familiar patterns affect a sample.
 
 Generation and strength analysis run on your device. You can use the toolkit without an account. AegisKey keeps no password history, so save each result you want to keep before leaving the page.
 
@@ -120,6 +120,7 @@ AegisKey/
 │   └── main.tsx                  Browser entry point
 ├── tests/                        Unit, component and browser tests
 ├── index.html                    Initial document
+├── LICENSE                       MIT terms for project code and documentation
 ├── package.json                  Commands and dependencies
 └── vite.config.ts                Build configuration and browser policy
 ```
@@ -233,4 +234,6 @@ Read [Contributing](CONTRIBUTING.md) before changing the engines or interface. U
 
 ## License and credits
 
-The project has no declared license for its original code. The [third-party notices](public/notices/) cover the bundled libraries, typeface, icons, vocabulary, strength dictionaries and the supplied Phase 3 reference. See the [word list credits](public/notices/wordlist.txt) and [strength estimator credits](public/notices/strength.txt) for their sources and terms.
+AegisKey’s original code and documentation are available under the [MIT License](LICENSE). Copyright (c) 2026 Ubaid Ahmad. Keep the copyright and permission notice with copies or substantial portions of the software.
+
+The [third-party notices](public/notices/) cover the bundled libraries, typeface, icons, vocabulary, strength dictionaries and the supplied Phase 3 reference. See the [word list credits](public/notices/wordlist.txt) and [strength estimator credits](public/notices/strength.txt) for their sources and terms.

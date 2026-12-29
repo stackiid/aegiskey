@@ -1,10 +1,11 @@
+import license from "../../LICENSE?raw";
 import { hrefFor } from "../app/links";
 import { Article } from "../components/Article";
 export function Terms() {
   return (
     <Article
       title="Terms and conditions"
-      intro="These terms cover the generators, the strength checker and support. Updated 12 December 2026."
+      intro="These terms cover the generators, the strength checker and support. Updated 13 December 2026."
     >
       <h2>Intended use</h2>
       <p>
@@ -36,10 +37,18 @@ export function Terms() {
       <p>
         The tools and wordlists may change. The built-in list works when the
         vocabulary service is unavailable. We cannot guarantee continuous
-        availability or that a service will accept a particular result. Bundled
-        fonts, icons and packages retain their respective licenses. Nothing in
-        these terms limits rights you have under applicable law.
+        availability or that a service will accept a particular result.
       </p>
+      <p>
+        AegisKey is open source. The MIT License covers its original code and
+        documentation. Bundled fonts, icons, word lists and packages retain
+        their respective licenses. These site terms do not limit your rights
+        under the software licenses or applicable law.
+      </p>
+      <details className="project-license">
+        <summary>Read the MIT License</summary>
+        <div>{license.trim()}</div>
+      </details>
       <h2>Contact support</h2>
       <p>
         Use the <a href={hrefFor("/contact")}>support form</a> for genuine

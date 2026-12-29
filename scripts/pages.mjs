@@ -8,6 +8,8 @@ import {
   folder,
   tagline,
 } from "../src/app/pages.ts";
+// Include the repository license in both distribution formats.
+await writeFile("dist/notices/aegiskey.txt", await readFile("LICENSE"));
 const siteValue = process.env.SITE_URL?.trim() || "";
 const site = siteValue ? new URL(siteValue) : null;
 if (site) {
