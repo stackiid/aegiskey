@@ -68,7 +68,7 @@ function SupportLinks() {
       </a>
       <a href={developerPortfolio} target="_blank" rel="noopener noreferrer">
         <Icon icon={faCode} />
-        Developer portfolio
+        About the developer
         <Icon icon={faArrowUpRightFromSquare} />
       </a>
       <h2>Quick answers</h2>
@@ -396,19 +396,6 @@ export function Contact() {
                   </label>
                 </fieldset>
                 <div className="form-end">
-                  <p>
-                    {endpoint
-                      ? "Formspree processes your details when you send this message. "
-                      : "Drafts clear when you leave. "}
-                    <a
-                      href={hrefFor("/privacy-policy")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Privacy policy
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </p>
                   <button className="action-link" type="submit" disabled={busy}>
                     {busy ? (
                       <span className="control-loader">Sending…</span>

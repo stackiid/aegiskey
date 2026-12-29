@@ -1,7 +1,13 @@
 // Emit a real, crawlable directory for each public view, including project subpaths.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { pages, descriptions, titleFor, folder } from "../src/app/pages.ts";
+import {
+  pages,
+  descriptions,
+  titleFor,
+  folder,
+  tagline,
+} from "../src/app/pages.ts";
 const siteValue = process.env.SITE_URL?.trim() || "";
 const site = siteValue ? new URL(siteValue) : null;
 if (site) {
@@ -31,8 +37,7 @@ const escape = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 const publicRoutes = Object.keys(pages);
-const imageText =
-  "AegisKey shield and keyhole. Secure passwords. Private by design.";
+const imageText = "AegisKey shield and keyhole. " + tagline.join(" ");
 const prelude = `<script id="boot">${boot}</script>`;
 for (const path of publicRoutes) {
   const sub = folder(path);

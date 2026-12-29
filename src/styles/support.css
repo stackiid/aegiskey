@@ -46,7 +46,6 @@
 .form-heading span,
 .contact-summary p,
 .reply-choice span span,
-.form-end p,
 .form-field label span {
   font-size: 0.81rem;
   color: var(--muted);
@@ -165,15 +164,9 @@
   margin-top: 1.25rem;
   padding-top: 1.35rem;
 }
-.form-end p {
-  max-width: 38ch;
-  flex: 1 1 12rem;
-}
-.form-end p a {
-  color: var(--brand);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.form-end .action-link {
+  width: 100%;
+  justify-content: center;
 }
 .support .form-end .control-loader {
   color: white;
@@ -297,13 +290,6 @@
 @media (max-width: 600px) {
   .support-form .form-field :is(input, textarea, .choice) {
     font-size: 1rem;
-  }
-  .form-end .action-link {
-    width: 100%;
-    margin-top: 0.35rem;
-  }
-  .form-end p {
-    max-width: none;
   }
   .review-actions > * {
     width: 100%;

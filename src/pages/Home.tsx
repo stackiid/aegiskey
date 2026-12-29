@@ -1,3 +1,4 @@
+import { tagline } from "../app/pages";
 import { hrefFor } from "../app/links";
 import {
   faArrowRight,
@@ -44,9 +45,7 @@ export function Home() {
             <span className="short-rule" /> PASSWORD TOOLKIT
           </p>
           <h1>
-            Secure passwords.
-            <br />
-            <em>Private by design.</em>
+            <span>{tagline[0]}</span> <em>{tagline[1]}</em>
           </h1>
           <p className="lede">
             Generate passwords, passphrases and PINs in your browser. Your

@@ -1,4 +1,8 @@
 // Shared by React and the static site builder. No values come from the current URL.
+export const tagline = [
+  "Protection You Can Feel.",
+  "Privacy You Can Trust.",
+] as const;
 export const pages = {
   "/": "Password Generator & Strength Checker",
   "/formats": "Password Generators",
@@ -15,7 +19,9 @@ export const pages = {
 } as const;
 export type Route = keyof typeof pages;
 export const descriptions: Record<Route, string> = {
-  "/": "Create random passwords, passphrases and PINs in your browser. Adjust the rules, copy a result or check a sample’s strength on your device.",
+  "/":
+    tagline.join(" ") +
+    " Generate passwords, passphrases and PINs or check a sample’s strength in your browser.",
   "/formats":
     "Compare character passwords, word-based passphrases, numeric PINs and custom alphabets. Pick the format that fits your account.",
   "/generator/character":

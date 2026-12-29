@@ -447,9 +447,6 @@ svg.icon.lock-icon {
 .option-row input {
   flex: none;
 }
-.form-end a {
-  white-space: nowrap;
-}
 @media (forced-colors: active) {
   input[type="checkbox"]:not([role="switch"]) {
     appearance: auto !important;

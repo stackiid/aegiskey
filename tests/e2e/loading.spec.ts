@@ -148,10 +148,17 @@ test("hosted support uses the supplied destination, email and portfolio", async 
     "mailto:iubaidahmad303@gmail.com",
   );
   for (const selector of ["footer", ".support-links"]) {
-    const link = page.locator(selector).getByText("Developer portfolio");
+    const link = page.locator(selector).getByText("About the developer");
     await expect(link).toHaveAttribute("href", portfolio);
     await expect(link).toHaveAttribute("rel", /noreferrer/);
   }
+  await expect(
+    page.locator(".support-form .form-end a, .support-form .form-end p"),
+  ).toHaveCount(0);
+  await expect(page.locator(".support-form .form-end button")).toHaveCount(1);
+  await expect(page.locator('footer a[href$="/privacy-policy/"]')).toHaveCount(
+    1,
+  );
   expect(posts).toBe(0);
   await page.locator("#support-name").fill("Test Visitor");
   await page.locator("#support-email").fill("test@example.com");

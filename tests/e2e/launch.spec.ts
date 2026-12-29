@@ -98,6 +98,13 @@ test("a deeply nested missing file serves a real 404 and a working home link", a
   await page.getByRole("link", { name: "Return to AegisKey" }).click();
   await expect(page).toHaveURL(baseURL!);
   await expect(page.locator(".hero .generate-btn")).toHaveCount(1);
+  await expect(page.locator(".hero h1")).toHaveText(
+    "Protection You Can Feel. Privacy You Can Trust.",
+  );
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+    "content",
+    /Protection You Can Feel\. Privacy You Can Trust\./,
+  );
   await expect(page.locator("main .action-link")).toHaveCount(0);
 });
 

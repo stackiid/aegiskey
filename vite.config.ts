@@ -12,7 +12,7 @@ const action = contact.match(/<form\s+action="([^"]+)"/)?.[1];
 const destination = contactUrl(action ?? null);
 if (!destination && action !== "https://formspree.io/f/YOUR_FORM_ID")
   throw new Error(
-    "Expected a Formspree action URL in Contact.tsx. See FORMSPREE.md.",
+    "Expected a Formspree action URL in Contact.tsx. See docs/05-privacy-and-support.md.",
   );
 const destinations = [
   destination,

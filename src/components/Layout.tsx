@@ -236,7 +236,7 @@ export function Footer({ manage }: { manage: () => void }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Developer portfolio <Icon icon={faArrowUpRightFromSquare} />
+                  About the developer <Icon icon={faArrowUpRightFromSquare} />
                 </a>
               )}
               {title === "Help & legal" && (

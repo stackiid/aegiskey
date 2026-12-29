@@ -8,7 +8,13 @@ import {
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { resolve, sep } from "node:path";
-import { pages, folder, titleFor, descriptions } from "../src/app/pages.ts";
+import {
+  pages,
+  folder,
+  titleFor,
+  descriptions,
+  tagline,
+} from "../src/app/pages.ts";
 const text = (name) => read("dist/" + name, "utf8");
 const html = text("index.html");
 const site = html.match(/rel="canonical" href="(.*?)"/)?.[1];
@@ -48,7 +54,12 @@ for (const path of routes) {
     'property="og:description" content="' + summary + '"',
     'property="og:url" content="' + url + '"',
     'property="og:image" content="' + image + '"',
-    'property="og:image:alt" content="AegisKey',
+    'property="og:image:alt" content="AegisKey shield and keyhole. ' +
+      tagline.join(" ") +
+      '"',
+    'name="twitter:image:alt" content="AegisKey shield and keyhole. ' +
+      tagline.join(" ") +
+      '"',
     'name="twitter:image" content="' + image + '"',
     'property="og:type" content="website"',
     'name="robots" content="index,follow"',

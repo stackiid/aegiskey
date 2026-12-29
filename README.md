@@ -1,80 +1,184 @@
 # AegisKey
 
-AegisKey 5.3 creates character passwords, passphrases, numeric PINs and custom passwords in the browser. A separate checker estimates the strength of a sample. No account or service credentials are needed.
+**Protection You Can Feel. Privacy You Can Trust.**
 
-Start with [LAUNCH-CHECKLIST.md](./LAUNCH-CHECKLIST.md) for the release results, GitHub Pages path, privacy settings, deployment and remaining owner decisions.
+AegisKey is a browser-based password toolkit. Generate a password for a new account, build a passphrase you can type, create a numeric PIN, or work within a site's character restrictions. A separate strength checker explains how familiar patterns affect a sample.
 
-## Open the preview
+Generation and strength analysis run on your device. You can use the toolkit without an account. AegisKey keeps no password history, so save each result you want to keep before leaving the page.
 
-Open **release/AegisKey-Preview.html** directly in a modern browser. It contains the built app, font, icons and license notices in one file. To regenerate it from source, run `npm run preview:export`. The standalone copy blocks network connections from the app.
+![AegisKey shield and tagline - Protection You Can Feel. Privacy You Can Trust.](public/social-preview.jpg)
 
-## Contact and GitHub Pages
+[User guide](docs/01-user-guide.md) · [Security reporting](SECURITY.md) · [Release history](CHANGELOG.md) · [About the developer](https://stackiid.github.io/portfolio/)
 
-The hosted contact form is configured for `https://formspree.io/f/mnpvdnvd`. It sends a message only after the visitor submits a valid form. The offline preview keeps draft review and copying local. [FORMSPREE.md](./FORMSPREE.md) covers recipient verification and testing.
+## Contents
 
-The contact page links to [iubaidahmad303@gmail.com](mailto:iubaidahmad303@gmail.com) and the [developer portfolio](https://stackiid.github.io/portfolio/). The portfolio also appears in the footer. Edit these two public links in **src/app/contactDetails.ts**.
+- [Getting started](#getting-started)
+- [Choosing a generator](#choosing-a-generator)
+- [Generation workflow](#generation-workflow)
+- [Architecture](#architecture)
+- [Project structure](#project-structure)
+- [Configuration](#configuration)
+- [Privacy and integrations](#privacy-and-integrations)
+- [Interface and accessibility](#interface-and-accessibility)
+- [Commands](#commands)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
+- [Documentation](#documentation)
+- [Contributing and support](#contributing-and-support)
+- [License and credits](#license-and-credits)
 
-The workflow in **.github/workflows/pages.yml** verifies pull requests, pushes to main and manual runs. To publish, enable GitHub Actions in Pages settings and run **Verify and publish AegisKey** manually on the default branch. Only **dist** is deployed. Use the contents of the AegisKey directory as the root of the **project** repository, including the dotfiles. GitHub provides the account name at build time. The workflow assembles the public address as `https://<owner>.github.io/project/`.
+## Getting started
 
-## Preview motion
+**Try the release offline.** Open `release/AegisKey-Preview.html` from the extracted release archive in a modern browser. The file includes the local vocabulary and strength checker. Contact messages stay in draft mode. Online word refresh and analytics are disabled.
 
-Below 850 px, open the menu and choose a page or tap the menu button again. The panel and menu icon animate both ways. Escape returns focus to the trigger. When the system requests reduced motion, controls go directly to their final state.
-
-On a fresh load, inline artwork can draw before the initial script or stylesheet arrives. The rings rotate around the shield until the first page is ready. Later, slow downloads of the support or checker page can show the same indicator. Loading follows the real requests, so the standalone preview or a warm cache may show it very briefly. To inspect it in development, serve the static build and reload with network throttling in browser developer tools. There is no artificial minimum wait.
-
-## Generate a result
-
-On the overview, adjust **Password length** and click **Generate password** to draw from 62 letters and digits. For more choices, open **Generators** and choose a tool. The four tabs let you switch directly between tools. Each page has a live estimate and a separate result panel.
-
-| Tool               | Set the rules                                                                            | What the engine does                                                                                                                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Character password | 1 to 74 characters, letter groups, digits, symbols, exclusions and required groups       | By default it draws a capital first, then lowercase letters or digits. Turn off **Capitalize first letter** for mixed case. **Include every selected group** guarantees coverage.                      |
-| Passphrase         | 1 to 20 words, case, separator, repeated words, extra digits and symbols                 | Draws from 7,772 built-in words by default. Choose up to four digits and four symbols per addition, at the end, in one random gap or in every gap. The result reports words and characters separately. |
-| Numeric PIN        | 1 to 64 digits, optional bans on adjacent repeats or an all-identical result             | Keeps leading zeroes. Generate at least two digits when banning all-identical results.                                                                                                                 |
-| Custom password    | 1 to 128 positions, literal allowed and excluded characters, presets and required groups | Normalizes and deduplicates the alphabet before drawing. Exclusions take priority. A pattern such as `[a-z]` supplies five literal characters.                                                         |
-
-Select **Quantity** from 1 to 20 and click **Generate**. **Show** reveals the current output. **Copy** works while masked. **Generate again** replaces the previous batch. Editing a rule or switching tools clears prior output. At zero length or with incompatible settings, the action stays disabled and explains why.
-
-**Clear** removes the app's current results. It cannot undo a clipboard write or delete a downloaded file. **Save .txt** offers a separate confirmation because the file is readable plain text. Keep results private.
-
-The standalone HTML contains everything needed for all four tools. The served build also offers an optional **Refresh online when generating** wordlist. This makes a fixed request to Random Word API for vocabulary only. The service can observe network metadata. The app validates the response, selects words locally, refreshes after seven results and falls back to the built-in list on failure. No generator sends results or settings to the provider.
-
-## Try the strength checker
-
-Open **Strength checker** in the navigation. On a phone, open the menu first. Enter a made-up sample and try repeating a short group of letters. Compare the estimate with a longer set of unrelated words. **Show** reveals the entry. **Clear** discards the entry and report, hides the field contents again and returns focus to it. Use samples throughout this development preview.
-
-The six levels describe estimated guessability. The checker can miss patterns in other languages and cannot detect reuse or an account breach. It never reports an exact crack time or a measured entropy for human input. Both the app and the single-file preview run the estimator on your device. The hosted build loads its static dictionary bundle when the checker opens.
-
-## Open the included build
-
-Extract the archive and run this command inside the AegisKey directory.
+**Run the source.** Use Node.js 24.x and npm. Open a terminal in the directory containing [package.json](package.json) and [package-lock.json](package-lock.json).
 
 ```sh
-node tests/serve-build.mjs
-```
-
-With Node 24 running, open [the local project site](http://127.0.0.1:4187/project/). Stop this server before running the browser or speed tests. The built site includes its font and icons and can be served without installing npm packages.
-
-## Develop
-
-Use Node 24 and npm 11. Run the following commands in the project directory.
-
-```sh
+node --version
 npm ci
 npm run dev
 ```
 
-Use the local URL printed by Vite. Development and single-file builds use hash links. The static site emits 12 page directories with clean paths and still accepts older hash links. The local build needs no environment variables. GitHub supplies `SITE_URL` for absolute metadata and the sitemap. Analytics stay disabled unless the optional public repository variable `AEGIS_ANALYTICS` is set to `plausible` and the visitor opts in.
+Open the local address Vite prints. Select **Generate password** on the home page. Reveal the masked result, then select **Clear**. You can repeat this check without configuring any external services.
 
-## Verify
+To inspect the production build and create a fresh offline copy, run the following commands.
 
 ```sh
-npm run typecheck
+npm run preview:export
+npm run check:release
+npm run preview
+```
+
+Serve `dist/` over HTTP on loopback for local testing or HTTPS in production. Use the standalone file when opening the toolkit directly from disk.
+
+## Choosing a generator
+
+| Tool               | Default       | Supported range | Best fit                                                  |
+| ------------------ | ------------- | --------------- | --------------------------------------------------------- |
+| Quick password     | 16 characters | 1-32            | A mix of uppercase letters, lowercase letters and digits  |
+| Character Password | 16 characters | 1-74            | Sites with letter case, digit or punctuation requirements |
+| Passphrase         | 5 words       | 1-20            | A value you expect to type by hand                        |
+| Numeric PIN        | 6 digits      | 1-64            | Numeric fields that may allow leading zeroes              |
+| Custom Password    | 20 characters | 1-128           | An explicit list of allowed characters and exclusions     |
+
+The ranges describe what the controls accept. A short PIN and a long random password offer very different search spaces. Choose a format and length appropriate to the destination.
+
+For a site that accepts only particular punctuation, choose **Custom Password**. Enter each allowed character literally, exclude any ambiguous characters, then require the groups the site checks. AegisKey flags requirements that the remaining alphabet cannot satisfy.
+
+## Generation workflow
+
+```mermaid
+flowchart LR
+    A[Rules and quantity] --> B{Valid settings?}
+    B -->|No| C[Correct the rule]
+    C --> A
+    B -->|Yes| D[Generate batch]
+    D -->|Success| E[Mask results]
+    D -->|Failure| F[Report the error]
+```
+
+Each dedicated generator can produce up to 20 results at once. Reveal the batch, copy individual values or clear the list. Editing a rule invalidates the current results. **Save .txt** requires confirmation because the file contains readable passwords.
+
+The generator estimates uncertainty from its rules. The **Strength checker** looks for patterns in a sample you enter separately. A high estimate cannot tell you whether a value has been reused or exposed. Try an invented sample when exploring the checker.
+
+## Architecture
+
+React 19 and TypeScript 6 drive the interface. Vite 8 builds the static site. Tailwind CSS 4 and the styles in [src/styles](src/styles) define layout, typography, controls and motion. Manrope and Font Awesome assets ship with the build.
+
+```mermaid
+flowchart LR
+    A[Page and router] --> B[Generator controls]
+    B --> C[Local generation engines]
+    C --> D[Web Crypto]
+    C --> E[Local vocabulary]
+    A --> F[Strength checker]
+    F --> G[Worker with zxcvbn-ts]
+    A --> H[Contact form]
+    H -->|Hosted submission| I[Formspree]
+```
+
+The [route catalog](src/app/pages.ts) supplies titles and descriptions to React and the static page builder. Development and the standalone preview use fragment links. Hosted pages support direct directory URLs, including `/project/generator/pin/` on a repository named `project`. Navigating between tools replaces the active page and discards its working state.
+
+The generators use `crypto.getRandomValues` with rejection sampling. Missing secure randomness stops generation. The checker loads its dictionaries in a worker so analysis can run separately from interface updates.
+
+## Project structure
+
+```text
+AegisKey/
+├── .github/workflows/pages.yml   Verification and manual publication
+├── docs/                         Seven focused guides
+├── public/                       Icons, share image, manifest and notices
+├── scripts/                      Page builder, export and release checks
+├── src/
+│   ├── app/                      Routes, metadata, theme and contact details
+│   ├── components/               Shared controls, layout and notifications
+│   ├── core/                     Randomness, engines, vocabulary and analysis
+│   ├── features/                 Generator, checker and service coordination
+│   ├── pages/                    Tool, support and policy screens
+│   ├── styles/                   Layout, controls and motion
+│   └── main.tsx                  Browser entry point
+├── tests/                        Unit, component and browser tests
+├── index.html                    Initial document
+├── package.json                  Commands and dependencies
+└── vite.config.ts                Build configuration and browser policy
+```
+
+## Configuration
+
+Local development works with no environment file. Set build variables in the shell or workflow that runs the build. Treat everything embedded in a static site as public.
+
+| Setting           | When to use it                                                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`        | Set the full public HTTPS base including the project directory. The Pages workflow derives it from the repository. Enables absolute metadata and the sitemap. |
+| `AEGIS_ANALYTICS` | Leave unset for the default. Set to `plausible` with a valid site URL to offer optional page counts.                                                          |
+| `CHROMIUM_PATH`   | Point browser checks at a compatible installed Chromium executable when using a custom installation.                                                          |
+
+The public contact endpoint lives in [Contact.tsx](src/pages/Contact.tsx). The build reads the same action for its network policy. Edit the email and developer link in [contactDetails.ts](src/app/contactDetails.ts). Keep provider credentials outside the repository.
+
+## Privacy and integrations
+
+- **Local data.** The app can remember the privacy choice and an allowed theme preference. It does not save generated values or checker samples in browser storage.
+- **Passphrase vocabulary.** The built-in list contains 7,772 words. Optional refresh requests a fixed public list, accepts only words from the bundled vocabulary and falls back locally if necessary.
+- **Support.** The hosted form validates name, email, topic, subject and message. It sends those fields, a reply preference and an empty spam trap to Formspree on submission. Keep credentials out of support messages.
+- **Analytics.** A configured build requires visitor permission and the matching public site. Global Privacy Control and Do Not Track suppress reporting. Visitors can revisit **Privacy choices** in the footer.
+
+Clipboard history, unencrypted downloads and browser extensions fall outside the app's control. See [Security](SECURITY.md) for boundaries and [Privacy and support](docs/05-privacy-and-support.md) for the request details.
+
+## Interface and accessibility
+
+The settings and results panels stack on small screens. The mobile menu animates in both directions. Shared dropdowns support keyboard navigation, and reduced-motion preferences limit animation. A fixed header keeps navigation accessible while scrolling.
+
+Use a current browser with JavaScript, Web Crypto and Web Workers. Clipboard availability depends on browser permissions and the page context. The automated browser suite targets Chromium. Test other browsers and assistive technologies used by your audience before release.
+
+## Commands
+
+| Command                                   | Purpose                                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------------------- |
+| `npm run dev`                             | Start the Vite development server                                                |
+| `npm run typecheck`                       | Check the TypeScript project                                                     |
+| `npm run lint` / `npm run lint:fix`       | Report warnings and errors or apply available Oxlint fixes                       |
+| `npm run format:check` / `npm run format` | Check or rewrite formatting with Prettier                                        |
+| `npm test` / `npm run test:watch`         | Run Vitest once or watch changes                                                 |
+| `npm run test:coverage`                   | Run tests with V8 coverage                                                       |
+| `npm run build`                           | Type-check and generate the static site in `dist/`                               |
+| `npm run preview`                         | Serve the latest build locally                                                   |
+| `npm run preview:export`                  | Build the site and export the standalone HTML                                    |
+| `npm run audit`                           | Check installed dependencies against npm advisories                              |
+| `npm run check:release`                   | Verify generated documents, assets, links and size budgets                       |
+| `npm run check:secrets`                   | Scan source, generated output and available Git history for known secret formats |
+| `npm run test:e2e`                        | Run Playwright against the built site and development server                     |
+| `npm run check:speed`                     | Measure local desktop and mobile loading in Chromium                             |
+
+## Testing
+
+After `npm ci`, run the checks in this order so browser tests have a fresh production build.
+
+```sh
 npm run lint
 npm run format:check
-npm test
 npm run test:coverage
-npm run audit
+npm audit --audit-level=high
 npm run preview:export
 npm run check:release
 npm run check:secrets
@@ -83,43 +187,50 @@ npm run test:e2e
 npm run check:speed
 ```
 
-For an existing compatible Chromium binary, set `CHROMIUM_PATH` instead of downloading a Playwright-managed browser. The E2E harness mounts dist under /project/ on loopback. Run the build before the browser tests.
+Vitest and Testing Library cover engines and interface behavior. Playwright exercises navigation, privacy choices, error handling and accessibility checks with axe. The speed report measures local runs. Collect separate measurements on the public host to assess real network conditions.
 
-## Source map
+## Deployment
 
-- **src/app** handles routes, titles, focus and theme changes.
-- **src/pages** implements the overview, four format routes, comparison, security, privacy, terms, support, strength checker and 404.
-- **src/core** contains the shared alphabet and the independently tested sampling, PIN, character, custom and passphrase modules. **src/core/wordlist** contains the offline vocabulary and refresh service. **src/core/strength** holds the estimator adapter, worker and display thresholds.
-- **src/features** contains the checker session, generator settings and preference API. **src/features/generators/ResultPanel.tsx** manages masking, batches, cancellation, copying, confirmed downloads and clearing.
-- **src/components** and **src/styles** contain the fixed header, footer, custom select menus, notifications, forms and theme styles.
-- **public/notices** carries acknowledgements for the bundled local assets and code.
-- **tests** contains unit, integration, privacy and built-site browser tests.
-- **docs** contains the seven project specifications. Start with **01-PRODUCT-REQUIREMENTS.md** for milestone boundaries, or **06-TESTING-AND-QUALITY-ASSURANCE.md** for verification.
-- **CHANGELOG.md** records what was implemented, checked and deferred.
-
-## Release status
-
-Version 5.3 uses package version 5.3.0. It includes a Pages workflow and a tested contact flow. The public form action is configured. Confirm the delivery inbox in Formspree. Review site ownership, data retention and licensing before publishing. No external deployment, live provider receipt or independent security review has been performed.
-
-## Running the strength checks
-
-Run these after installing dependencies. The browser suite uses the production build. The standalone preview also supports offline testing by opening the HTML file directly.
-
-```sh
-npm test -- tests/unit/strength.test.ts tests/integration/strength.test.tsx tests/unit/source-policy.test.ts
-npm run preview:export
-npm run test:e2e -- strength.spec.ts
+```mermaid
+flowchart LR
+    A[PR or push to main] --> B[Verify build]
+    C[Manual run] --> B
+    B -->|Pass| D{Manual run on default branch?}
+    B -->|Fail| E[Stop and review]
+    D -->|Yes| F[Deploy to Pages]
+    D -->|No| G[Finish checks]
 ```
 
-See **docs/02-TECHNICAL-ARCHITECTURE.md** for the display bands and **docs/04-SECURITY-AND-THREAT-MODEL.md** for the review and limitations. Code and dictionary notices are in **public/notices/strength.txt**.
+Choose **GitHub Actions** under **Settings > Pages**. Run **Verify and publish AegisKey** from the default branch. A normal push to `main` runs verification only. The [workflow](.github/workflows/pages.yml) publishes only `dist/`.
 
-## Running the passphrase checks
+The build creates twelve route documents, a custom 404 page, Open Graph and Twitter card metadata, icons, a web manifest and `robots.txt`. With `SITE_URL` it also writes `sitemap.xml`. Check HTTPS enforcement, direct links, the social card and support inbox using the [deployment guide](docs/07-deployment.md).
 
-The following focused checks exercise the real UI and individual engines. Browser tests use controlled vocabulary responses and require no provider credentials.
+## Troubleshooting
 
-```sh
-npm test -- tests/unit/passphrase.test.ts tests/unit/wordlist.test.ts tests/unit/refresh.test.ts tests/integration/planner.test.tsx tests/integration/generation.test.tsx
-npm run test:e2e -- wordlist.spec.ts generators.spec.ts
-```
+| Symptom                          | First check                                                                                           |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Direct links open the wrong page | Check that the hosting path matches `SITE_URL` and that the complete `dist/` tree was published.      |
+| The contact page offers a draft  | Check whether you opened the offline export. For a hosted build, inspect the form action and rebuild. |
+| Word refresh uses the local list | Check network availability and allow the retry delay to pass. Local generation remains available.     |
+| A browser check cannot start     | Install Chromium and free ports `4187` and `4188`.                                                    |
+| The sitemap is missing           | Confirm the build process received the final HTTPS site URL.                                          |
 
-**docs/02-TECHNICAL-ARCHITECTURE.md** describes the in-memory service and the offline-only path. See **docs/04-SECURITY-AND-THREAT-MODEL.md** for the probability model and trust boundaries. The filtered wordlist is committed as source data. Its attribution and license link are in **public/notices/wordlist.txt**.
+## Documentation
+
+| Guide                                                 | What it covers                                                |
+| ----------------------------------------------------- | ------------------------------------------------------------- |
+| [User guide](docs/01-user-guide.md)                   | Choosing settings, handling results and reading estimates     |
+| [Architecture](docs/02-architecture.md)               | Routes, component state, workers and output formats           |
+| [Interface](docs/03-interface.md)                     | Responsive layouts, motion, focus and brand assets            |
+| [Generation](docs/04-generation.md)                   | Random sampling, rule validation and probability calculations |
+| [Privacy and support](docs/05-privacy-and-support.md) | Storage choices, network requests and Formspree               |
+| [Testing](docs/06-testing.md)                         | Automated checks, manual scenarios and failure diagnosis      |
+| [Deployment](docs/07-deployment.md)                   | GitHub Pages, launch verification and rollback                |
+
+## Contributing and support
+
+Read [Contributing](CONTRIBUTING.md) before changing the engines or interface. Use [email](mailto:iubaidahmad303@gmail.com) for support or visit [About the developer](https://stackiid.github.io/portfolio/). Follow the [private reporting instructions](SECURITY.md) for suspected vulnerabilities.
+
+## License and credits
+
+The project has no declared license for its original code. The [third-party notices](public/notices/) cover the bundled libraries, typeface, icons, vocabulary, strength dictionaries and the supplied Phase 3 reference. See the [word list credits](public/notices/wordlist.txt) and [strength estimator credits](public/notices/strength.txt) for their sources and terms.
