@@ -1,0 +1,15 @@
+/* Shared by the startup screen, application and static error page. */
+@media (forced-colors: none) {
+  :root {
+    --selection-bg: var(--brand, #275b42);
+    --selection-ink: var(--bg, #fafbf7);
+  }
+  :root[data-theme="dark"] {
+    --selection-bg: var(--brand, #abe2ac);
+    --selection-ink: var(--bg, #101d19);
+  }
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-ink);
+  }
+}

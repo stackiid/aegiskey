@@ -1,4 +1,4 @@
-import { known, folder, descriptions, titleFor } from "./pages";
+import { known, folder, descriptions, titleFor, canonicalRoot } from "./pages";
 const mount =
   typeof document === "undefined"
     ? null
@@ -46,13 +46,12 @@ export function describe(path: string) {
   for (const key of ["og:title", "twitter:title"]) set(key, title);
   set("robots", known(path) ? "index,follow" : "noindex,follow");
   if (base) {
-    const canonical = new URL(known(path) ? folder(path) : "", base).href;
+    const canonical = new URL(known(path) ? folder(path) : "", canonicalRoot)
+      .href;
     const link = document.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]',
     );
     if (link) link.href = canonical;
     set("og:url", canonical);
-    set("og:image", new URL("social-preview.jpg", base).href);
-    set("twitter:image", new URL("social-preview.jpg", base).href);
   }
 }

@@ -13,7 +13,8 @@ import {
   folder,
   titleFor,
   descriptions,
-  tagline,
+  canonicalRoot,
+  socialCard,
 } from "../src/app/pages.ts";
 const text = (name) => read("dist/" + name, "utf8");
 const html = text("index.html");
@@ -21,11 +22,9 @@ const license = read("LICENSE", "utf8");
 assert.equal(JSON.parse(read("package.json", "utf8")).license, "MIT");
 assert(license.startsWith("MIT License"));
 assert.equal(text("notices/aegiskey.txt"), license);
-const site = html.match(/rel="canonical" href="(.*?)"/)?.[1];
-const hosted = site?.startsWith("https://");
-assert(hosted || site === "./", "Missing site URL");
-if (process.env.SITE_URL)
-  assert.equal(site, new URL(process.env.SITE_URL.replace(/\/?$/, "/")).href);
+const site = "https://aegiskeygen.vercel.app/";
+assert.equal(canonicalRoot, site);
+assert(html.includes(`rel="canonical" href="${site}"`));
 const routes = Object.keys(pages);
 const urls = routes.map((path) => site + folder(path));
 const encode = (value) =>
@@ -48,8 +47,8 @@ for (const path of routes) {
     summary = encode(descriptions[path]);
   titles.add(title);
   desc.add(summary);
-  const url = (hosted ? site : prefix) + sub;
-  const image = (hosted ? site : prefix) + "social-preview.jpg";
+  const url = site + sub;
+  const image = site + socialCard.file;
   for (const tag of [
     "<title>" + title + "</title>",
     'name="description" content="' + summary + '"',
@@ -58,12 +57,13 @@ for (const path of routes) {
     'property="og:description" content="' + summary + '"',
     'property="og:url" content="' + url + '"',
     'property="og:image" content="' + image + '"',
-    'property="og:image:alt" content="AegisKey shield and keyhole. ' +
-      tagline.join(" ") +
-      '"',
-    'name="twitter:image:alt" content="AegisKey shield and keyhole. ' +
-      tagline.join(" ") +
-      '"',
+    `property="og:image:width" content="${socialCard.width}"`,
+    `property="og:image:height" content="${socialCard.height}"`,
+    `property="og:image:alt" content="${encode(socialCard.alt)}"`,
+    `name="twitter:image:alt" content="${encode(socialCard.alt)}"`,
+    `name="twitter:title" content="${title}"`,
+    `name="twitter:description" content="${summary}"`,
+    'name="twitter:card" content="summary_large_image"',
     'name="twitter:image" content="' + image + '"',
     'property="og:type" content="website"',
     'name="robots" content="index,follow"',
@@ -73,7 +73,7 @@ for (const path of routes) {
   ])
     assert(file.includes(tag), path + " missing " + tag);
   for (const [, link] of file.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    if (link === url && hosted) continue;
+    if (link === url) continue;
     const target = resolve(
       "dist",
       sub,
@@ -94,13 +94,19 @@ assert(
   error.includes("noindex,follow") && error.includes("Return to AegisKey"),
 );
 assert(text("robots.txt").startsWith("User-agent: *"));
-if (hosted) {
-  assert(text("robots.txt").includes("Sitemap: " + site + "sitemap.xml"));
-  assert.deepEqual(
-    [...text("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]),
-    urls,
+assert(text("robots.txt").includes("Sitemap: " + site + "sitemap.xml"));
+assert.deepEqual(
+  [...text("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]),
+  urls,
+);
+const home = error.match(/<a href="([^"]+)">Return to AegisKey/)?.[1];
+assert(home && /^\/[\w./-]*$/.test(home) && home.endsWith("/"));
+assert(error.includes(`src="${home}favicon.svg"`));
+if (process.env.SITE_URL)
+  assert.equal(
+    home,
+    new URL(process.env.SITE_URL).pathname.replace(/\/?$/, "/"),
   );
-}
 for (const size of [16, 32, 180, 192, 512]) {
   const icon = read("dist/icons/icon-" + size + ".png");
   assert.equal(icon.toString("ascii", 1, 4), "PNG");
@@ -108,13 +114,14 @@ for (const size of [16, 32, 180, 192, 512]) {
   assert.equal(icon.readUInt32BE(20), size);
 }
 assert(text("favicon.svg").includes("viewBox"));
-const photo = read("dist/social-preview.jpg");
+const photo = read("dist/" + socialCard.file);
 const marker = photo.indexOf(Buffer.from([255, 192]));
 const frame = marker < 0 ? photo.indexOf(Buffer.from([255, 194])) : marker;
 assert(frame > 0);
-assert.equal(photo.readUInt16BE(frame + 5), 630);
-assert.equal(photo.readUInt16BE(frame + 7), 1200);
-assert(photo.length < 120 * 1024);
+assert.equal(photo.readUInt16BE(frame + 5), socialCard.height);
+assert.equal(photo.readUInt16BE(frame + 7), socialCard.width);
+assert(socialCard.width >= 1920 && socialCard.height >= 1080);
+assert(photo.length < 512 * 1024);
 const assets = entries("dist/assets");
 const size = (ext) =>
   assets
@@ -140,8 +147,5 @@ for (const [ext, limit] of [
   );
 }
 process.stdout.write(
-  routes.length +
-    " pages, links, metadata, 404, images, robots and startup hashes passed. " +
-    (hosted ? "Sitemap verified." : "Set SITE_URL for sitemap verification.") +
-    "\n",
+  `${routes.length} pages, links, metadata, 404, images, robots, startup hashes and sitemap passed.\n`,
 );

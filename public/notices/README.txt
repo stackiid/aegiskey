@@ -1,4 +1,7 @@
-AegisKey bundles Manrope, a typeface by the Manrope Project Authors, under the SIL Open Font License. Font Awesome Free vector icons by Fonticons, Inc. use CC BY 4.0. Original icon paths are scaled and colored in the interface. See https://fontawesome.com/license/free and the accompanying license texts.
-React, React DOM, Scheduler and Tailwind CSS retain their respective MIT notices. The AegisKey shield and measurement dial are project artwork. The original AegisKey source code and documentation use the MIT License. See aegiskey.txt in this build or LICENSE at the repository root. Third-party material remains subject to its respective terms.
-The offline estimator and its dictionary credits are in strength.txt.
-Generator workflows were informed by the supplied AegisKey Phase 3 reference. Its MIT notice is in phase-3-reference.txt.
+AegisKey notices
+
+The MIT License covers the original application and documentation. See LICENSE in the source tree or aegiskey.txt in the distributed site. AEGISKEY_REFERENCE.txt preserves the MIT notice for the original generator reference.
+
+React, React DOM, Scheduler and Tailwind CSS retain their MIT notices. Manrope is distributed under the SIL Open Font License. The interface scales and colors Font Awesome Free icons by Fonticons, Inc. under CC BY 4.0. See font-awesome.txt and https://fontawesome.com/license/free for attribution and terms.
+
+See wordlist.txt for the origin and filtering of the English vocabulary. See strength.txt for the estimator, dictionaries and associated credits.

@@ -3,6 +3,10 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve, sep, extname } from "node:path";
 const dir = fileURLToPath(new URL("../dist/", import.meta.url));
+// Exercise subdirectory navigation and the real, host-relative 404 return link.
+const missing = await readFile(resolve(dir, "404.html"), "utf8");
+const mount = missing.match(/<a href="([^"]+)">Return to AegisKey/)?.[1];
+if (!mount?.startsWith("/")) throw new Error("Missing 404 home path.");
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -17,7 +21,7 @@ const types = {
 };
 export const server = createServer(async (req, res) => {
   const pathname = new URL(req.url ?? "/", "http://localhost").pathname;
-  const prefix = "/project/";
+  const prefix = pathname.startsWith("/project/") ? "/project/" : mount;
   if (!pathname.startsWith(prefix)) {
     res.writeHead(404).end();
     return;
@@ -41,6 +45,6 @@ export const server = createServer(async (req, res) => {
   } catch {
     res
       .writeHead(404, { "Content-Type": "text/html; charset=utf-8" })
-      .end(await readFile(resolve(dir, "404.html")));
+      .end(missing);
   }
 }).listen(4187, "127.0.0.1");

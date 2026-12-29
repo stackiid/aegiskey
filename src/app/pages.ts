@@ -1,4 +1,11 @@
 // Shared by React and the static site builder. No values come from the current URL.
+export const canonicalRoot = "https://aegiskeygen.vercel.app/";
+export const socialCard = {
+  file: "social-preview.jpg",
+  width: 2400,
+  height: 1260,
+  alt: "AegisKey shield on a green dial. Password generator & strength checker. Runs in your browser.",
+} as const;
 export const tagline = [
   "Protection You Can Feel.",
   "Privacy You Can Trust.",

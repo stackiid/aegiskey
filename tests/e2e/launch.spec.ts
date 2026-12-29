@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
+  canonicalRoot,
   descriptions,
   folder,
   pages,
+  socialCard,
   titleFor,
   type Route,
 } from "../../src/app/pages";
@@ -33,7 +35,11 @@ test("all public directories, assets and rendered site links resolve under /proj
     await expect(page).toHaveTitle(titleFor(path));
     await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
       "href",
-      target.href,
+      new URL(folder(path), canonicalRoot).href,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      new URL(folder(path), canonicalRoot).href,
     );
     await expect(page.locator("meta[name=description]")).toHaveAttribute(
       "content",
@@ -41,7 +47,7 @@ test("all public directories, assets and rendered site links resolve under /proj
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      new URL("social-preview.jpg", baseURL).href,
+      new URL(socialCard.file, canonicalRoot).href,
     );
     const links = await page
       .locator("a[href]")
@@ -76,6 +82,18 @@ test("all public directories, assets and rendered site links resolve under /proj
       .locator("link[rel=manifest]")
       .evaluate((e) => (e as HTMLLinkElement).href),
   ).toBe(new URL("site.webmanifest", baseURL).href);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    canonicalRoot + "generator/character/",
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    canonicalRoot + "generator/character/",
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    canonicalRoot + socialCard.file,
+  );
   await page.reload();
   await expect(page.locator(".generator-tabs")).toBeVisible();
   await page.goBack();
@@ -95,20 +113,54 @@ test("a deeply nested missing file serves a real 404 and a working home link", a
     "content",
     /noindex/,
   );
-  await page.getByRole("link", { name: "Return to AegisKey" }).click();
-  await expect(page).toHaveURL(baseURL!);
+  const home = page.getByRole("link", { name: "Return to AegisKey" });
+  const target = new URL((await home.getAttribute("href"))!, baseURL);
+  expect(target.origin).toBe(new URL(baseURL!).origin);
+  await home.click();
+  await expect(page).toHaveURL(target.href);
   await expect(page.locator(".hero .generate-btn")).toHaveCount(1);
   await expect(page.locator(".hero h1")).toHaveText(
     "Protection You Can Feel. Privacy You Can Trust.",
   );
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
     "content",
-    /Protection You Can Feel\. Privacy You Can Trust\./,
+    socialCard.alt,
   );
   await expect(page.locator("main .action-link")).toHaveCount(0);
 });
 
 for (const colorScheme of ["dark", "light"] as const) {
+  test(
+    "text selection follows the " + colorScheme + " palette",
+    async ({ page }) => {
+      await page.emulateMedia({ colorScheme, forcedColors: "none" });
+      await page.goto("./");
+      const heading = page.locator(".hero h1");
+      await heading.selectText();
+      expect(
+        await page.evaluate(() => window.getSelection()?.toString()),
+      ).toContain("Protection You Can Feel.");
+      const colors =
+        colorScheme === "dark"
+          ? ["rgb(171, 226, 172)", "rgb(16, 29, 25)"]
+          : ["rgb(39, 91, 66)", "rgb(250, 251, 247)"];
+      for (const selector of [
+        ".hero h1 span",
+        ".hero h1 em",
+        ".site-footer a",
+      ]) {
+        const actual = await page
+          .locator(selector)
+          .first()
+          .evaluate((element) => {
+            const style = getComputedStyle(element, "::selection");
+            return [style.backgroundColor, style.color];
+          });
+        expect(actual).toEqual(colors);
+      }
+    },
+  );
+
   test(
     "consent can be refused, granted and revoked in " + colorScheme,
     async ({ page, context }) => {

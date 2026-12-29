@@ -83,7 +83,7 @@ export function category(c: string): Group {
 // Each required draw is tagged before the shuffle. For a particular output,
 // the number of possible tag placements is the product of its required-group
 // counts. This product is largest when those counts are as equal as possible.
-// See docs/04-generation.md for the probability calculation and assumptions.
+// See docs/GENERATION.md for the probability calculation and assumptions.
 function minEntropy(length: number, size: number, required: string[][]) {
   const k = required.length;
   if (length === 0) return 0;

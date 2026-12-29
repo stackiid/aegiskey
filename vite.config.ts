@@ -12,7 +12,7 @@ const action = contact.match(/<form\s+action="([^"]+)"/)?.[1];
 const destination = contactUrl(action ?? null);
 if (!destination && action !== "https://formspree.io/f/YOUR_FORM_ID")
   throw new Error(
-    "Expected a Formspree action URL in Contact.tsx. See docs/05-privacy-and-support.md.",
+    "Expected a Formspree action URL in Contact.tsx. See docs/INTEGRATIONS.md.",
   );
 const destinations = [
   destination,
@@ -46,10 +46,10 @@ export default defineConfig({
       transformIndexHtml: {
         order: "post",
         handler(html, ctx) {
-          const critical = inlineFile("./scripts/loader.css").replace(
-            /\s+/g,
-            " ",
-          );
+          const critical = (
+            inlineFile("./scripts/loader.css") +
+            inlineFile("./src/styles/selection.css")
+          ).replace(/\s+/g, " ");
           const development = ctx.server
             ? '<script id="boot" data-dev>' +
               inlineFile("./scripts/boot.js") +

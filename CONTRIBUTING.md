@@ -1,59 +1,38 @@
 # Contributing to AegisKey
 
-Start with the [user guide](docs/01-user-guide.md) and reproduce the behavior you want to change. For a security issue, use [private reporting](SECURITY.md) and keep sensitive details out of public discussions.
+For a bug, start with the shortest sequence that reproduces it. For a behavior change, identify the rule or control the user needs and the result they should see. Use the [security policy](SECURITY.md) if the issue could disclose a value or affect generation.
 
-## Set up a working copy
+## Local setup
 
-Use Node.js 24.x and npm from the directory containing the lockfile. Install from the lockfile so that your dependencies match the verification workflow.
+Install Node.js 24.x and use npm from the project root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Work on a focused branch. For a bug, write down the shortest path to reproduce it and add a test that fails before the change. Use invented samples and intercept service traffic. Never attach generated credentials or an unredacted browser recording to a report.
+Use disposable input. The configured support form can deliver a real message from a development server. Intercept provider requests in tests and use the standalone file to review a draft offline.
 
-## Choose the right layer
+## Find the implementation
 
-| Change                | Start here                       | Also inspect                                                          |
-| --------------------- | -------------------------------- | --------------------------------------------------------------------- |
-| Add a generation rule | [Engines](src/core/engine/)      | Planning, estimates, UI validation and error states                   |
-| Change a page URL     | [Page catalog](src/app/pages.ts) | Router, direct links, metadata, sitemap and 404                       |
-| Adjust a control      | [Components](src/components/)    | Themes, keyboard operation, mobile width and reduced motion           |
-| Change a service      | [Features](src/features/)        | Request allowlist, standalone behavior, build policy and privacy page |
-| Update brand copy     | [Page catalog](src/app/pages.ts) | Initial HTML, rendered home page, social image and image descriptions |
+| Change             | Start with                               | Check alongside it                                                                      |
+| ------------------ | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| Generator rule     | [Engines](src/core/engine/)              | [Generator controls](src/features/generators/), validation and the displayed estimate   |
+| New route or title | [Page catalog](src/app/pages.ts)         | [App](src/app/App.tsx), navigation, static output and sitemap                           |
+| Shared control     | [Components](src/components/)            | Keyboard input, both themes, reduced motion and narrow screens                          |
+| External request   | [Feature modules](src/features/)         | [Build policy](vite.config.ts), network tests, privacy disclosures and offline behavior |
+| Word list          | [Vocabulary modules](src/core/wordlist/) | Source attribution, accepted entries and fallback tests                                 |
 
-Keep a change to shared behavior in the shared component. Use the existing controls, notification messages and design tokens. Treat invalid settings, denied permissions and unavailable services as ordinary paths through the interface.
+Keep private values out of URLs, storage, logs, test reports and notification text. Use [the shared random source](src/core/crypto/random.ts) for every draw. When a rule changes which results are possible, update the [calculation notes](docs/GENERATION.md) and add a test for the estimate.
 
-## Preserve the data boundaries
+## Verify the change
 
-Keep secret values out of logs, links, persistent state, notifications, analytics and test reports. Route every random choice through the existing secure sampling functions. A new generator option needs an explanation of its effect on probability, including any case where the estimate should be unavailable.
+Run the checks that cover the affected area while editing. Use `npm run test:watch` for focused work. Use `npm run lint:fix` or `npm run format` only when you intend to rewrite files, then review the diff.
 
-Review a new dependency's purpose, license, browser behavior and effect on the initial bundle. Commit intentional manifest and lockfile changes together. Update [third-party credits](public/notices/) where required.
+Before review, follow the [test sequence](docs/TESTING.md). For UI changes, check focus after dismissing a dialog, switching tools and using browser history. For routing changes, open a nested URL directly and refresh it. For integration changes, exercise the failure path with the provider blocked.
 
-## Check a change
+## Submit for review
 
-```sh
-npm run typecheck
-npm run lint
-npm run format:check
-npm run test:coverage
-npm audit --audit-level=high
-npm run preview:export
-npm run check:release
-npm run check:secrets
-npx playwright install chromium
-npm run test:e2e
-```
+Describe the observable change, how to reproduce it and which checks you ran. Mention any change to storage, external requests or the handling of generated values. Update the affected guide in the same change.
 
-Run `npm run check:speed` after changing startup code, fonts, route imports or assets. See [Testing](docs/06-testing.md) for the local server ports, browser setup and manual checks.
-
-## License and attribution
-
-AegisKey uses the [MIT License](LICENSE) for original code and documentation. Submit contributions you have the right to share under these terms. For third-party material, identify the source and license in your review and include the required notices. The build copies the root license into the public notices directory and embeds it in the offline file.
-
-## Prepare the review
-
-Describe the user-visible result, affected pages, verification performed and remaining limitations. Include small, redacted light and dark screenshots for visual changes. Explain keyboard and narrow-screen behavior. Call out any change in what leaves the browser.
-
-Update the relevant existing guide and the [changelog](CHANGELOG.md). Keep generated output, test artifacts and dependencies out of source commits. The publication workflow rebuilds from source, and publishing requires a separate manual run on the default branch.
+Keep generated output, installed dependencies and local reports out of source commits. Include the lockfile when dependency changes require it. Preserve the [MIT notice](LICENSE) and add the relevant [third-party notices](public/notices/) when introducing a dependency or asset.
